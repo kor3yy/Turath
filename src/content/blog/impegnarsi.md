@@ -11,6 +11,10 @@ _Impegnarsi_ is an Italian word that translates to committing oneself, making an
 
 The brand is built around the idea that growth is ongoing. There is always something to work towards, something to improve, and another version of yourself to become. That philosophy carries through the clothing, the creative direction and the way Nafez approaches the business.
 
+<figure>
+  <img src="/images/IMG_8205.jpeg"/>
+</figure>
+
 What started as 902 Clothing eventually developed into something with a more defined identity. Impegnarsi became a way to communicate a message that extended beyond the clothes themselves.
 
 ## FROM 902 TO IMPEGNARSI
@@ -27,9 +31,20 @@ From there, each release became another opportunity to experiment, develop and r
 
 Nafez's upbringing played an important role in shaping his outlook. His father worked as an engineer, while his mother worked as a doctor. Growing up, he was exposed to the importance of education, discipline and working towards something.
 
+<figure>
+  <img src="/images/IMG_1722.JPG" />
+</figure>
+
 His family eventually moved from the UAE to Canada, with his mother and younger brothers making the move while his father remained in the UAE.
 
 The transition came with its own challenges. His mother worked long hours and took on multiple jobs to support the family. Watching that level of commitment had an impact on Nafez and influenced the way he approached his own ambitions.
+
+<figure>
+  <img src="/images/IMG_5680.JPG"/>
+  <img src="/images/IMG_5681.JPG"/>
+  <img src="/images/IMG_5685.JPG"/>
+  <figcaption> The Impegnarsi Classica Jersey (Home) </figcaption>
+</figure>
 
 He also wanted to earn his own money rather than constantly depend on others. One way he did that was by shovelling snow, charging around $15 per driveway. It was a small beginning, but it gave him a sense of independence and helped him put money towards building the brand.
 
@@ -38,6 +53,10 @@ That experience became part of the foundation behind Impegnarsi: putting in the 
 ## THE INFLUENCE OF ITALIAN FASHION
 
 Italian fashion has been a major influence on the identity of Impegnarsi. Nafez is drawn to the heritage, craftsmanship and visual language associated with Italian fashion, as well as the way established fashion houses create recognizable identities.
+
+<figure>
+  <img src="/images/IMG_1737.JPG" />
+</figure>
 
 Brands such as Gucci and Louis Vuitton are examples of how fashion can become bigger than individual garments. Their archives, patterns, silhouettes and visual identities have helped establish a lasting presence in the industry.
 
@@ -51,9 +70,17 @@ For Nafez, designing starts with what he finds interesting. His references come 
 
 He doesn't approach every release with the intention of following whatever is currently popular. Instead, he focuses on creating pieces that he would genuinely want to wear himself.
 
+<figure>
+  <img src="/images/IMG_1719.JPG" />
+</figure>
+
 Fit and silhouette are especially important. A design can look interesting on its own, but the way it sits on the body and how it comes together as an outfit matter just as much.
 
 Each release is treated as a capsule, giving it its own identity while still belonging to the wider world of Impegnarsi. He also leaves room for people to interpret the pieces in their own way. The clothing doesn't have to communicate exactly the same thing to everyone who wears it.
+
+<figure>
+  <img src="/images/IMG_1719.JPG" />
+</figure>
 
 One of the clearest examples of his attention to detail is the Classica Jersey (Home). Its design involved approximately a year of hand-drawing and developing the jersey's distinctive white lady illustration and pattern. The process began in 2024, with the piece eventually releasing in 2025.
 
@@ -66,6 +93,10 @@ Creating the designs is only one part of running a clothing brand. Behind every 
 Nafez has had to learn how to manage those areas while continuing to develop the creative side of Impegnarsi.
 
 Logistics were among the challenges he had to work through. Shipping times and costs can have a direct impact on the customer experience, especially for an independent brand. Over time, he worked on improving the process, reporting an approximately 70% improvement in shipping times and a 45% reduction in shipping costs.
+
+<figure>
+  <img src="/images/IMG_7593_Afterlight.JPG"/>
+</figure>
 
 He also looked at larger businesses, including Amazon, to understand how established fulfilment systems operate and what lessons could be applied to his own brand.
 
@@ -87,9 +118,20 @@ Community has become an important part of the brand's development. Through socia
 
 The streetwear community creates opportunities for people with different interests and backgrounds to come together. For Impegnarsi, those connections help give the brand a presence outside of its online releases.
 
+<figure>
+  <img src="/images/IMG_1721.JPG" />
+</figure>
+
 Pop-ups are particularly important because they allow people to experience the clothing in person, meet the person behind the brand and interact with others who share an interest in fashion.
 
 One example was the Vintage Vibe Dubai pop-up, where the Classica Jersey (Home) was featured. Experiences like these give the brand opportunities to reach new audiences and become part of different creative environments.
+
+<figure>
+  <img src="/images/IMG_5680.heic" />
+  <img src="/images/IMG_5681.heic" />
+  <img src="/images/IMG_5685.heic" />
+  <figcaption> The Impegnarsi Classica Jersey (Home), in a pop-up in Vintage Vibe, Duabi, UAE.</figcaption>
+</figure>
 
 Nafez also recognizes the importance of the people he has met along the way. Some of those relationships have developed through shared interests, conversations and watching others pursue their own ambitions.
 
@@ -97,11 +139,19 @@ Nafez also recognizes the importance of the people he has met along the way. Som
 
 When speaking about the people who influence him, Nafez mentions individuals whose journeys and personalities have left an impression on him.
 
-One person he talks about is Travis, a jeweller. Nafez recalls sitting down and speaking with him for hours. Hearing his story and seeing how he interacts with different people left an impression on him. It's the kind of experience that reminds Nafez how much he can learn from the people around him.
+One person he talks about is Travis, a jeweller and owner of Signature Jewellers in Halifax, Nova Scotia. Nafez recalls sitting down and speaking with him for hours. Hearing his story and seeing how he interacts with different people left an impression on him. It's the kind of experience that reminds Nafez how much he can learn from the people around him.
 
 He also speaks about Emmanuel Akmo, a friend he's known for a while. Nafez remembers first coming across Emmanuel when he had around five viewers. They started talking, eventually became friends, and Nafez has since watched him grow, reaching around 180,000 followers on Instagram.
 
+<figure>
+  <img src="/images/IMG_6421.JPG" />
+</figure>
+
 Another person he mentions is Marnz Malone. Nafez met him through a friend's apartment, and the two spent a long time going to the gym together. As they got to know each other, they would talk about what they were building, from music and upcoming releases to the clothing Nafez was creating.
+
+<figure>
+  <img src="/images/IMG_9875.JPG" />
+</figure>
 
 What connects these experiences is that Nafez met these people before they reached the recognition they have today. He got to know them as people, had conversations with them about their goals, and then watched them continue to grow.
 
@@ -110,6 +160,10 @@ Seeing that progression is inspiring to him. It reinforces the idea that the peo
 ## CLOTHING AS SELF-EXPRESSION
 
 At its core, Impegnarsi is about more than putting a logo on a garment. Clothing is a way for people to express themselves, communicate their interests and build their own identity.
+
+<figure>
+  <img src="/images/IMG_1721.JPG" />
+</figure>
 
 Nafez wants the pieces to have their own character without restricting the person wearing them. Each capsule has a direction and a story, but the final interpretation belongs to the individual.
 
@@ -120,6 +174,10 @@ That balance between a recognizable brand identity and personal expression is ce
 Every drop carries a different memory, but two releases stand out to Nafez for different reasons.
 
 His favourite release is the IMPG AUTO drop. Its inspiration came from the racing games he enjoyed, particularly titles from the Need for Speed series, including Rivals, Payback and Underground, as well as Midnight Club.
+
+<figure>
+  <img src="/images/IMG_8117.JPG" />
+</figure>
 
 Those games had a distinct visual atmosphere that he wanted to bring into the collection. The release gave him an opportunity to explore a different direction and draw from a part of his personal interests.
 
@@ -132,6 +190,10 @@ One release reflects his personal interests; the other represents the beginning 
 Looking ahead, Nafez wants to continue expanding what Impegnarsi can become. There is room to explore accessories, new silhouettes, different categories of clothing and collaborations with other creatives and brands.
 
 Among the names he has expressed interest in collaborating with are Clints, YG Studios and Nemzzz.
+
+<figure>
+  <img src="/images/IMG_1721.JPG" />
+</figure>
 
 He also has a list of people he'd like to see wearing Impegnarsi or giving the brand recognition. Names he mentions include Central Cee, Skepta, Drake and Brian Steel, the lawyer known for representing Young Thug. He also jokingly mentions Vladimir Putin.
 
@@ -205,7 +267,8 @@ The beginning of the journey, before the transition to Impegnarsi.
 <figure>
   <img src="/images/IMG_9051.jpeg" />
   <img src="/images/IMG_9052.jpeg" />
-  <img src="/images/viva la vita che merti.jpeg" />
+  <img src="/images/viva la vita che merti.jpeg"/>
+  <img src="/images/1977.jpeg"/>
   <figcaption>Impegnarsi 02 - World Wide, Viva La Vita Che Merti, & 1977 Tees, April 2024</figcaption>
 </figure>
 
