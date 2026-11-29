@@ -556,3 +556,46 @@ body:not(.home) a {
   color: var(--page-text);
   border-color: var(--border-color);
 }
+/* TURATH — blog image sliders */
+
+article,
+.post-content,
+.prose {
+  text-align: left;
+}
+
+figure {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(75%, 340px);
+  gap: 12px;
+  margin: 2rem 0;
+  padding: 0 0 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  text-align: left;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+figure img {
+  grid-row: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 8px;
+  scroll-snap-align: start;
+}
+
+figure figcaption {
+  grid-row: 2;
+  grid-column: 1;
+  position: sticky;
+  left: 0;
+  font-size: 0.85rem;
+  color: var(--muted-text);
+  text-align: left;
+}
