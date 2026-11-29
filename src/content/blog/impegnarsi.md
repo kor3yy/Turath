@@ -141,6 +141,43 @@ For Nafez, those ambitions are part of thinking about how far the brand could go
 
 From its first release in 2022 to its latest collection in 2026, Impegnarsi has developed through a series of drops, each marking another stage in the brand's evolution.
 
+<style>
+  figure {
+    display: grid !important;
+    grid-auto-flow: column !important;
+    grid-auto-columns: min(75%, 340px) !important;
+    gap: 12px !important;
+    margin: 1.5rem 0 2.5rem !important;
+    padding: 0 0 12px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    text-align: left !important;
+    scrollbar-width: thin;
+  }
+  figure img {
+    grid-row: 1 !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 8px;
+    scroll-snap-align: start;
+  }
+  figure figcaption {
+    grid-row: 2 !important;
+    grid-column: 1 !important;
+    position: sticky;
+    left: 0;
+    font-size: 0.85rem;
+    opacity: 0.7;
+    text-align: left !important;
+  }
+</style>
+
 ### 00. 902 Clothing — Drop 01
 **November 2022**
 
@@ -152,7 +189,6 @@ The beginning of the journey, before the transition to Impegnarsi.
   <figcaption>902 Clothing, November 2022</figcaption>
 </figure>
 
-
 ### 01. Impegnarsi — NGU (Never Give Up)
 **April 2023**
 
@@ -163,48 +199,43 @@ The beginning of the journey, before the transition to Impegnarsi.
   <figcaption>Impegnarsi 01 - NGU (Never Give Up), April 2023</figcaption>
 </figure>
 
-
 ### 02. Impegnarsi — World Wide
 **April 2024**
 
 <figure>
-  <img src="/images/IMG_9051.jpeg"/>
-  <img src="/images/IMG_9052.jpeg"/>
-  <img src="/images/viva la vita che merti.jpeg"/>
+  <img src="/images/IMG_9051.jpeg" />
+  <img src="/images/IMG_9052.jpeg" />
+  <img src="/images/viva la vita che merti.jpeg" />
   <figcaption>Impegnarsi 02 - World Wide, Viva La Vita Che Merti, & 1977 Tees, April 2024</figcaption>
 </figure>
-
 
 ### 03. Impegnarsi — Life Is An Illusion
 **July 2024**
 
 <figure>
-  <img src="/images/IMG_9104.jpeg"/>
-  <img src="/images/IMG_9055.jpeg"/>
-  <img src="/images/IMG_9056.jpeg"/>
+  <img src="/images/IMG_9104.jpeg" />
+  <img src="/images/IMG_9055.jpeg" />
+  <img src="/images/IMG_9056.jpeg" />
   <figcaption>Impegnarsi 03 - Life Is An Illusion, July 2024</figcaption>
 </figure>
-
 
 ### 04. Impegnarsi — Heather Grey V1
 **December 2024**
 
 <figure>
-  <img src="/images/IMG_9057.jpeg"/>
-  <img src="/images/IMG_9060.jpeg"/>
+  <img src="/images/IMG_9057.jpeg" />
+  <img src="/images/IMG_9060.jpeg" />
   <figcaption>Impegnarsi 04 - Heather Grey V1, December 2024</figcaption>
 </figure>
-
 
 ### 05. Impegnarsi — Obsidian V1
 **March 2025**
 
 <figure>
-  <img src="/images/IMG_9061.jpeg"/>
-  <img src="/images/IMG_9063.jpeg"/>
+  <img src="/images/IMG_9061.jpeg" />
+  <img src="/images/IMG_9063.jpeg" />
   <figcaption>Impegnarsi 05 - Obsidian V1, March 2025</figcaption>
 </figure>
-
 
 ### 06. Impegnarsi — Classica Jersey (Home)
 **July 2025**
@@ -212,57 +243,53 @@ The beginning of the journey, before the transition to Impegnarsi.
 One of the brand's more detailed projects, the Classica Jersey Home took approximately a year of hand-drawing and developing its design and pattern.
 
 <figure>
-  <img src="/images/IMG_9068.JPG"/>
-  <img src="/images/IMG_9070.JPG"/>
+  <img src="/images/IMG_9068.JPG" />
+  <img src="/images/IMG_9070.JPG" />
   <figcaption>Impegnarsi 06 - Classica Jersey (Home), July 2025</figcaption>
 </figure>
 
-
 ### 07. Impegnarsi — IMPG Auto
 **December 2025**
- 
+
 <figure>
-  <img src="/images/IMG_9072.JPG"/>
-  <img src="/images/IMG_9073.JPG"/>
-  <img src="/images/IMG_9074.JPG"/>
-  <img src="/images/IMG_9075.JPG"/>
-  <img src="/images/IMG_9076.JPG"/>
-  <img src="/images/IMG_9077.JPG"/>
-  <img src="/images/IMG_9078.JPG"/>
-  <img src="/images/IMG_9079.JPG"/>
-  <img src="/images/IMG_9080.JPG"/>
-  <img src="/images/IMG_9081.JPG"/>
-  
+  <img src="/images/IMG_9072.JPG" />
+  <img src="/images/IMG_9073.JPG" />
+  <img src="/images/IMG_9074.JPG" />
+  <img src="/images/IMG_9075.JPG" />
+  <img src="/images/IMG_9076.JPG" />
+  <img src="/images/IMG_9077.JPG" />
+  <img src="/images/IMG_9078.JPG" />
+  <img src="/images/IMG_9079.JPG" />
+  <img src="/images/IMG_9080.JPG" />
+  <img src="/images/IMG_9081.JPG" />
   <figcaption>Impegnarsi 07 - IMPG Auto, December 2025</figcaption>
 </figure>
-
 
 ### 08. Impegnarsi — Heather Grey V2
 **April 2026**
 
 <figure>
-  <img src="/images/IMG_9082.JPG"/>
-  <img src="/images/IMG_9083.JPG"/>
-  <img src="/images/IMG_9084.JPG"/>
-  <img src="/images/IMG_9085.JPG"/>
-  <img src="/images/IMG_9086.JPG"/>
+  <img src="/images/IMG_9082.JPG" />
+  <img src="/images/IMG_9083.JPG" />
+  <img src="/images/IMG_9084.JPG" />
+  <img src="/images/IMG_9085.JPG" />
+  <img src="/images/IMG_9086.JPG" />
   <figcaption>Impegnarsi 08 - Heather Grey V2, April 2026</figcaption>
 </figure>
 
-
-### 9. Impegnarsi — Classica Jersey (Away)
+### 09. Impegnarsi — Classica Jersey (Away)
 **October 2026**
 
 <figure>
-  <img src="/images/IMG_9087.JPG"/>
-  <img src="/images/IMG_9088.JPG"/>
-  <img src="/images/IMG_9089.JPG"/>
-  <img src="/images/IMG_9090.JPG"/>
-  <img src="/images/IMG_9091.JPG"/>
-  <img src="/images/IMG_9092.JPG"/>
-  <img src="/images/IMG_9093.JPG"/>
-  <img src="/images/IMG_9094.JPG"/>
-  <figcaption>Impegnarsi 9 - Classica Jersey (Away), October 2026</figcaption>
+  <img src="/images/IMG_9087.JPG" />
+  <img src="/images/IMG_9088.JPG" />
+  <img src="/images/IMG_9089.JPG" />
+  <img src="/images/IMG_9090.JPG" />
+  <img src="/images/IMG_9091.JPG" />
+  <img src="/images/IMG_9092.JPG" />
+  <img src="/images/IMG_9093.JPG" />
+  <img src="/images/IMG_9094.JPG" />
+  <figcaption>Impegnarsi 09 - Classica Jersey (Away), October 2026</figcaption>
 </figure>
 
 ## THE PURSUIT CONTINUES
