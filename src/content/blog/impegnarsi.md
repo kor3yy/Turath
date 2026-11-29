@@ -1,13 +1,13 @@
 ---
-title: "Impegnarsi: Striving, Creativity, "
+title: "Impegnarsi: An Italian inspired streetwear capsule"
 pubDate: 2026-11-28
-description: "An exploration of identity, ambition, culture and the journey behind Nafez Shaath's clothing brand."
-thumbnail: "/images/IMG_9104.jpeg"
+description: "An exploration of identity, ambition, culture and the journey behind Nafez Shaath's Impegnarsi."
+thumbnail: "/images/IMG_5303-modified.jpg"
 ---
 
 ## THE MEANING BEHIND THE NAME
 
-Impegnarsi is an Italian word that translates to committing oneself, making an effort, or striving towards something. For Nafez Shaath, it represents more than just a name. It reflects a mindset: the constant pursuit of becoming a better version of yourself.
+_Impegnarsi_ is an Italian word that translates to committing oneself, making an effort, or striving towards something. For Nafez Shaath, it represents more than just a name. It reflects a mindset: the constant pursuit of becoming a better version of yourself.
 
 The brand is built around the idea that growth is ongoing. There is always something to work towards, something to improve, and another version of yourself to become. That philosophy carries through the clothing, the creative direction and the way Nafez approaches the business.
 
