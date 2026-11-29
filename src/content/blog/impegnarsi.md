@@ -136,8 +136,8 @@ One person he talks about is Travis, a jeweller and owner of Signature Jewellers
 
 He also speaks about Emmanuel Akmo, a friend he's known for a while. Nafez remembers first coming across Emmanuel when he had around five viewers. They started talking, eventually became friends, and Nafez has since watched him grow, reaching around 180,000 followers on Instagram.
 
-<figure>
-  <img src="/images/IMG_6421.PNG"/>
+<figure style="grid-auto-columns: min(100%, 500px) !important;">
+  <img src="/images/IMG_6421.PNG" style="aspect-ratio: auto !important; object-fit: contain !important;" />
 </figure>
 
 Another person he mentions is Marnz Malone. Nafez met him through a friend's apartment, and the two spent a long time going to the gym together. As they got to know each other, they would talk about what they were building, from music and upcoming releases to the clothing Nafez was creating.
