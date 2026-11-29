@@ -38,6 +38,10 @@ const musicPosts = [
   findPost('pr0crastn8'),
 ].filter(Boolean);
 
+const entrepreneurPosts = [
+  findPost('impegnarsi'),
+].filter(Boolean);
+
 const uniquePosts = (posts) => {
   const seen = new Set();
 
@@ -72,6 +76,12 @@ const sections = [
     title: 'Music',
     subtitle: 'Sound, artists & creative expression',
     posts: uniqueMusicPosts,
+  },
+  {
+    id: 'entrepreneurs',
+    title: 'Entrepreneurs',
+    subtitle: 'Ideas, growth, businesses & movements',
+    posts: uniquePosts(entrepreneurPosts),
   },
 ];
 ---
