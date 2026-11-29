@@ -168,7 +168,9 @@ The first release under the Impegnarsi name, introducing the brand's new identit
 **April 2024**
 
 <figure>
-  <img src="/images/IMG_XXXX.jpeg" />
+  <img src="/images/IMG_9104.jpeg"/>
+  <img src="/images/IMG_9055.jpeg"/>
+  <img src="/images/IMG_9056.jpeg"/>
   <figcaption>Impegnarsi 02 - World Wide, April 2024</figcaption>
 </figure>
 
