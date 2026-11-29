@@ -5,7 +5,7 @@ description: "A look into Will Abbass's journey from basketball to photography, 
 thumbnail: "/images/ttttwill.jpeg"
 ---
 
-# Who is Will Abbass?
+# The story behind Will Abbass
 
 Born and raised in Halifax, Nova Scotia, Will Abbass has always been drawn to competitive environments. From an early age, basketball became a major part of his life, shaping not only his identity as an athlete but also the discipline, consistency, and work ethic he would eventually carry into his creative career.
 
