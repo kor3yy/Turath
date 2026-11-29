@@ -1,7 +1,7 @@
 ---
-title: "Impegnarsi: An Italian inspired streetwear capsule"
+title: "Impegnarsi: An Italian Inspired Streetwear Capsule"
 pubDate: 2026-11-28
-description: "An exploration of identity, ambition, culture and the journey behind Nafez Shaath's Impegnarsi."
+description: "An exploration of identity, ambition, culture and the journey behind Nafez Shaath's Impegnarsi. From Canada locally, to worldwide recognition internationally."
 thumbnail: "/images/IMG_5303-modified.jpg"
 ---
 
@@ -71,6 +71,16 @@ He also looked at larger businesses, including Amazon, to understand how establi
 
 Those improvements are part of the less visible work behind Impegnarsi. A clothing brand isn't built only through the products people see; it also depends on everything happening behind the scenes.
 
+### AN INTERNATIONAL REACH
+
+Although Impegnarsi began as an independent clothing brand in Canada, its reach has extended well beyond its starting point. Nafez has sold pieces to customers across Europe, North America, the Middle East, Asia and Australia.
+
+The brand has made sales in Italy, the United Kingdom, the United States, Canada, the United Arab Emirates, Qatar, Saudi Arabia, Australia, China, Bulgaria, Denmark, Spain and France.
+
+For an independent brand, reaching customers across that many different markets is a significant milestone. It shows that Impegnarsi is no longer limited to its local surroundings. People in different parts of the world are discovering the brand, connecting with its designs and choosing to wear its clothing.
+
+What started as an experiment has grown into something with an international customer base.
+
 ## CULTURE, COMMUNITY & CONNECTIONS
 
 Community has become an important part of the brand's development. Through social media, pop-ups, events and fundraisers, Nafez has found ways to connect with people beyond simply selling clothing.
@@ -136,21 +146,25 @@ From its first release in 2022 to its latest collection in 2026, Impegnarsi has 
 
 The beginning of the journey, before the transition to Impegnarsi.
 
-[Image 1]
+<figure> <figure> <figure>
+  <img src="/images/IMG_9043.jpeg" />
+  <img src="/images/IMG_9044.jpeg" />
+  <figcaption>902 Clothing, Drop 01, November 2022</figcaption>
+</figure> <figure> <figure>
 
-[Image 2]
-
----
 
 ### 02. Impegnarsi — NGU (Never Give Up)
 **April 2023**
 
 The first release under the Impegnarsi name, introducing the brand's new identity and its message of persistence.
 
-[Image 1]
-
-[Image 2]
-
+<figure> <figure> <figure>
+  <img src="/images/IMG_9047.jpeg" />
+  <img src="/images/IMG_9048.jpeg" />
+  <img src="/images/IMG_9049.jpeg" />
+  <figcaption>Never November 2022</figcaption>
+</figure> <figure> <figure>
+  
 ---
 
 ### 03. Impegnarsi — World Wide
