@@ -12,7 +12,7 @@ _Impegnarsi_ is an Italian word that translates to committing oneself, making an
 The brand is built around the idea that growth is ongoing. There is always something to work towards, something to improve, and another version of yourself to become. That philosophy carries through the clothing, the creative direction and the way Nafez approaches the business.
 
 <figure>
-  <img src="/images/IMG_8205.jpeg"/>
+  <img src="/images/image-removebg-preview.png"/> 
 </figure>
 
 What started as 902 Clothing eventually developed into something with a more defined identity. Impegnarsi became a way to communicate a message that extended beyond the clothes themselves.
@@ -31,7 +31,7 @@ From there, each release became another opportunity to experiment, develop and r
 
 Nafez's upbringing played an important role in shaping his outlook. His father worked as an engineer, while his mother worked as a doctor. Growing up, he was exposed to the importance of education, discipline and working towards something.
 
-figure style="grid-auto-columns: min(100%, 500px) !important;">
+<figure style="justify-content: start !important; margin-left: 0 !important;">
   <img src="/images/IMG_1722.JPG" style="aspect-ratio: auto !important; object-fit: contain !important;" />
 </figure>
 
@@ -63,11 +63,9 @@ For Nafez, designing starts with what he finds interesting. His references come 
 
 He doesn't approach every release with the intention of following whatever is currently popular. Instead, he focuses on creating pieces that he would genuinely want to wear himself.
 
-figure style="grid-auto-columns: min(100%, 500px) !important;">
+<figure style="justify-content: start !important; margin-left: 0 !important;">
   <img src="/images/IMG_1719.JPG" style="aspect-ratio: auto !important; object-fit: contain !important;" />
 </figure>
-
-
 Fit and silhouette are especially important. A design can look interesting on its own, but the way it sits on the body and how it comes together as an outfit matter just as much.
 
 Each release is treated as a capsule, giving it its own identity while still belonging to the wider world of Impegnarsi. He also leaves room for people to interpret the pieces in their own way. The clothing doesn't have to communicate exactly the same thing to everyone who wears it.
@@ -96,7 +94,7 @@ He also looked at larger businesses, including Amazon, to understand how establi
 
 Those improvements are part of the less visible work behind Impegnarsi. A clothing brand isn't built only through the products people see; it also depends on everything happening behind the scenes.
 
-### AN INTERNATIONAL REACH
+## AN INTERNATIONAL REACH
 
 Although Impegnarsi began as an independent clothing brand in Canada, its reach has extended well beyond its starting point. Nafez has sold pieces to customers across Europe, North America, the Middle East, Asia and Australia.
 
