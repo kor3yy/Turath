@@ -1,5 +1,5 @@
 ---
-title: "Onyx: Finding His Own Sound in the Fast Lane"
+title: "Onyx: A Different Kind of Noise"
 pubDate: 2026-10-29
 description: "From Trinidad to New Jersey, the 18-year-old artist is building a world of his own through melodic rap, experimental production, and music rooted in the emotions and experiences that shape him."
 thumbnail: "/images/15onyx-modified.JPG"
