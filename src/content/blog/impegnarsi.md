@@ -101,6 +101,10 @@ Although Impegnarsi began as an independent clothing brand in Canada, its reach 
 
 The brand has made sales in Italy, the United Kingdom, the United States, Canada, the United Arab Emirates, Qatar, Saudi Arabia, Australia, China, Bulgaria, Denmark, Spain and France.
 
+<figure>
+  <img src="/images/D9F9C566-EF89-4319-B9A1-5489D7E9C795.JPG"/>
+</figure>
+
 For an independent brand, reaching customers across that many different markets is a significant milestone. It shows that Impegnarsi is no longer limited to its local surroundings. People in different parts of the world are discovering the brand, connecting with its designs and choosing to wear its clothing.
 
 What started as an experiment has grown into something with an international customer base.
