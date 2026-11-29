@@ -39,13 +39,6 @@ His family eventually moved from the UAE to Canada, with his mother and younger 
 
 The transition came with its own challenges. His mother worked long hours and took on multiple jobs to support the family. Watching that level of commitment had an impact on Nafez and influenced the way he approached his own ambitions.
 
-<figure>
-  <img src="/images/IMG_5680.JPG"/>
-  <img src="/images/IMG_5681.JPG"/>
-  <img src="/images/IMG_5685.JPG"/>
-  <figcaption> The Impegnarsi Classica Jersey (Home) </figcaption>
-</figure>
-
 He also wanted to earn his own money rather than constantly depend on others. One way he did that was by shovelling snow, charging around $15 per driveway. It was a small beginning, but it gave him a sense of independence and helped him put money towards building the brand.
 
 That experience became part of the foundation behind Impegnarsi: putting in the work, finding ways to move forward and making something out of what you have.
@@ -55,7 +48,7 @@ That experience became part of the foundation behind Impegnarsi: putting in the 
 Italian fashion has been a major influence on the identity of Impegnarsi. Nafez is drawn to the heritage, craftsmanship and visual language associated with Italian fashion, as well as the way established fashion houses create recognizable identities.
 
 <figure>
-  <img src="/images/IMG_1737.JPG" />
+  <img src="/images/IMG_1737.jpeg" />
 </figure>
 
 Brands such as Gucci and Louis Vuitton are examples of how fashion can become bigger than individual garments. Their archives, patterns, silhouettes and visual identities have helped establish a lasting presence in the industry.
@@ -79,7 +72,7 @@ Fit and silhouette are especially important. A design can look interesting on it
 Each release is treated as a capsule, giving it its own identity while still belonging to the wider world of Impegnarsi. He also leaves room for people to interpret the pieces in their own way. The clothing doesn't have to communicate exactly the same thing to everyone who wears it.
 
 <figure>
-  <img src="/images/IMG_1719.JPG" />
+  <img src="/images/IMG_9449.jpeg" />
 </figure>
 
 One of the clearest examples of his attention to detail is the Classica Jersey (Home). Its design involved approximately a year of hand-drawing and developing the jersey's distinctive white lady illustration and pattern. The process began in 2024, with the piece eventually releasing in 2025.
@@ -118,10 +111,6 @@ Community has become an important part of the brand's development. Through socia
 
 The streetwear community creates opportunities for people with different interests and backgrounds to come together. For Impegnarsi, those connections help give the brand a presence outside of its online releases.
 
-<figure>
-  <img src="/images/IMG_1721.JPG" />
-</figure>
-
 Pop-ups are particularly important because they allow people to experience the clothing in person, meet the person behind the brand and interact with others who share an interest in fashion.
 
 One example was the Vintage Vibe Dubai pop-up, where the Classica Jersey (Home) was featured. Experiences like these give the brand opportunities to reach new audiences and become part of different creative environments.
@@ -144,13 +133,13 @@ One person he talks about is Travis, a jeweller and owner of Signature Jewellers
 He also speaks about Emmanuel Akmo, a friend he's known for a while. Nafez remembers first coming across Emmanuel when he had around five viewers. They started talking, eventually became friends, and Nafez has since watched him grow, reaching around 180,000 followers on Instagram.
 
 <figure>
-  <img src="/images/IMG_6421.JPG" />
+  <img src="/images/IMG_6421.PNG" />
 </figure>
 
 Another person he mentions is Marnz Malone. Nafez met him through a friend's apartment, and the two spent a long time going to the gym together. As they got to know each other, they would talk about what they were building, from music and upcoming releases to the clothing Nafez was creating.
 
 <figure>
-  <img src="/images/IMG_9875.JPG" />
+  <img src="/images/IMG_9875.jpeg" />
 </figure>
 
 What connects these experiences is that Nafez met these people before they reached the recognition they have today. He got to know them as people, had conversations with them about their goals, and then watched them continue to grow.
@@ -355,10 +344,13 @@ One of the brand's more detailed projects, the Classica Jersey Home took approxi
   <figcaption>Impegnarsi 09 - Classica Jersey (Away), October 2026</figcaption>
 </figure>
 
+
+Impegnarsi also has a new drop coming soon, titled "Militant Denim Set" With Nafez dropping hints that the designs are lazered on.
+
 ## THE PURSUIT CONTINUES
 
 Impegnarsi began as an idea and developed into a brand shaped by personal experiences, cultural influences and a commitment to growth.
 
-From the early days of 902 Clothing to the collections being released today, the journey has involved learning through experience, taking risks and figuring things out along the way.
+From the early days of 902 Clothing to the collections of Impegnarsi being released today, the journey has involved learning through experience, taking risks and figuring things out along the way.
 
-The name itself remains a reminder of what Nafez wants the brand to represent: the willingness to commit yourself to something, keep moving forward and never stop becoming.
+The name itself remains a reminder of what Nafez wants the brand to represent: the willingness to commit yourself to something, keep moving forward and never stop becoming. To strive to be the best version of himself.
