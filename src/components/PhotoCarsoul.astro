@@ -1,1 +1,256 @@
+---
+interface Image {
+  src: string;
+  alt: string;
+}
 
+interface Props {
+  images: Image[];
+  title?: string;
+}
+
+const { images, title } = Astro.props;
+---
+
+<section class="photo-carousel">
+  {title && <h2 class="carousel-title">{title}</h2>}
+
+  <div class="carousel-wrapper">
+    <button class="carousel-arrow prev" aria-label="Previous image">
+      &#8592;
+    </button>
+
+    <div class="carousel-track">
+      {images.map((image, index) => (
+        <div class={`carousel-slide ${index === 0 ? 'active' : ''}`}>
+          <img
+            src={image.src}
+            alt={image.alt}
+            loading="lazy"
+          />
+        </div>
+      ))}
+    </div>
+
+    <button class="carousel-arrow next" aria-label="Next image">
+      &#8594;
+    </button>
+  </div>
+
+  <div class="carousel-counter">
+    <span class="current">01</span>
+    <span class="counter-line"></span>
+    <span class="total">
+      {String(images.length).padStart(2, '0')}
+    </span>
+  </div>
+</section>
+
+<style>
+  .photo-carousel {
+    width: 100%;
+    padding: 50px 0;
+    overflow: hidden;
+  }
+
+  .carousel-title {
+    text-align: center;
+    margin-bottom: 35px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 13px;
+  }
+
+  .carousel-wrapper {
+    position: relative;
+    width: 100%;
+  }
+
+  .carousel-track {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding: 65px 0;
+  }
+
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carousel-slide {
+    flex: 0 0 62%;
+    scroll-snap-align: center;
+    opacity: 0.35;
+    filter: blur(5px);
+    transform: scale(0.82);
+    transition:
+      opacity 0.6s ease,
+      filter 0.6s ease,
+      transform 0.6s ease;
+  }
+
+  .carousel-slide.active {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+
+  .carousel-slide img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .carousel-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+    cursor: pointer;
+  }
+
+  .carousel-arrow.prev {
+    left: 20px;
+  }
+
+  .carousel-arrow.next {
+    right: 20px;
+  }
+
+  .carousel-counter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 15px;
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .counter-line {
+    width: 65px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.4;
+  }
+
+  @media (min-width: 768px) {
+    .carousel-slide {
+      flex-basis: 42%;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .carousel-track {
+      gap: 15px;
+      padding: 40px 0;
+    }
+
+    .carousel-slide {
+      flex-basis: 78%;
+    }
+
+    .carousel-arrow {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-track,
+    .carousel-slide {
+      scroll-behavior: auto;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll('.photo-carousel').forEach((carousel) => {
+    const track = carousel.querySelector('.carousel-track');
+    const slides = Array.from(
+      carousel.querySelectorAll('.carousel-slide')
+    );
+
+    const current = carousel.querySelector('.current');
+    const prev = carousel.querySelector('.prev');
+    const next = carousel.querySelector('.next');
+
+    if (!track || !slides.length) return;
+
+    let activeIndex = 0;
+    let scrollFrame = 0;
+
+    function updateActive() {
+      const center = track.getBoundingClientRect().left +
+        track.clientWidth / 2;
+
+      let closest = 0;
+      let distance = Infinity;
+
+      slides.forEach((slide, index) => {
+        const rect = slide.getBoundingClientRect();
+        const slideCenter = rect.left + rect.width / 2;
+        const difference = Math.abs(center - slideCenter);
+
+        if (difference < distance) {
+          distance = difference;
+          closest = index;
+        }
+      });
+
+      activeIndex = closest;
+
+      slides.forEach((slide, index) => {
+        slide.classList.toggle('active', index === closest);
+      });
+
+      if (current) {
+        current.textContent = String(closest + 1).padStart(2, '0');
+      }
+    }
+
+    function goTo(index) {
+      const slide = slides[index];
+      if (!slide) return;
+
+      const left =
+        slide.offsetLeft -
+        (track.clientWidth - slide.offsetWidth) / 2;
+
+      track.scrollTo({
+        left,
+        behavior: 'smooth'
+      });
+    }
+
+    track.addEventListener('scroll', () => {
+      if (scrollFrame) return;
+
+      scrollFrame = requestAnimationFrame(() => {
+        updateActive();
+        scrollFrame = 0;
+      });
+    }, { passive: true });
+
+    prev?.addEventListener('click', () => {
+      goTo(Math.max(0, activeIndex - 1));
+    });
+
+    next?.addEventListener('click', () => {
+      goTo(Math.min(slides.length - 1, activeIndex + 1));
+    });
+
+    updateActive();
+  });
+</script>
