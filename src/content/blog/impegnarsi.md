@@ -186,83 +186,83 @@ The beginning of the journey, before the transition to Impegnarsi.
 </figure>
 
 
-### 05. Impegnarsi — Heather Grey V1
+### 04. Impegnarsi — Heather Grey V1
 **December 2024**
 
 <figure>
   <img src="/images/IMG_9057.jpeg"/>
   <img src="/images/IMG_9060.jpeg"/>
-  <figcaption>Impegnarsi 05 - Heather Grey V1, December 2024</figcaption>
+  <figcaption>Impegnarsi 04 - Heather Grey V1, December 2024</figcaption>
 </figure>
 
 
-### 06. Impegnarsi — Obsidian V1
+### 05. Impegnarsi — Obsidian V1
 **March 2025**
 
 <figure>
   <img src="/images/IMG_9061.jpeg"/>
   <img src="/images/IMG_9063.jpeg"/>
-  <figcaption>Impegnarsi 06 - Obsidian V1, March 2025</figcaption>
+  <figcaption>Impegnarsi 05 - Obsidian V1, March 2025</figcaption>
 </figure>
 
 
-### 07. Impegnarsi — Classica Jersey (Home)
+### 06. Impegnarsi — Classica Jersey (Home)
 **July 2025**
 
 One of the brand's more detailed projects, the Classica Jersey Home took approximately a year of hand-drawing and developing its design and pattern.
 
 <figure>
-  <img src="/images/IMG_9068.jpeg"/>
-  <img src="/images/IMG_9070.jpeg"/>
-  <figcaption>Impegnarsi 07 - Classica Jersey (Home), July 2025</figcaption>
+  <img src="/images/IMG_9068.JPG"/>
+  <img src="/images/IMG_9070.JPG"/>
+  <figcaption>Impegnarsi 06 - Classica Jersey (Home), July 2025</figcaption>
 </figure>
 
 
-### 08. Impegnarsi — IMPG Auto
+### 07. Impegnarsi — IMPG Auto
 **December 2025**
  
 <figure>
-  <img src="/images/IMG_9072.jpeg"/>
-  <img src="/images/IMG_9073.jpeg"/>
-  <img src="/images/IMG_9074.jpeg"/>
-  <img src="/images/IMG_9075.jpeg"/>
-  <img src="/images/IMG_9076.jpeg"/>
-  <img src="/images/IMG_9077.jpeg"/>
-  <img src="/images/IMG_9078.jpeg"/>
-  <img src="/images/IMG_9079.jpeg"/>
-  <img src="/images/IMG_9080.jpeg"/>
-  <img src="/images/IMG_9081.jpeg"/>
+  <img src="/images/IMG_9072.JPG"/>
+  <img src="/images/IMG_9073.JPG"/>
+  <img src="/images/IMG_9074.JPG"/>
+  <img src="/images/IMG_9075.JPG"/>
+  <img src="/images/IMG_9076.JPG"/>
+  <img src="/images/IMG_9077.JPG"/>
+  <img src="/images/IMG_9078.JPG"/>
+  <img src="/images/IMG_9079.JPG"/>
+  <img src="/images/IMG_9080.JPG"/>
+  <img src="/images/IMG_9081.JPG"/>
   
-  <figcaption>Impegnarsi 08 - IMPG Auto, December 2025</figcaption>
+  <figcaption>Impegnarsi 07 - IMPG Auto, December 2025</figcaption>
 </figure>
 
 
-### 09. Impegnarsi — Heather Grey V2
+### 08. Impegnarsi — Heather Grey V2
 **April 2026**
 
 <figure>
-  <img src="/images/IMG_9082.jpeg"/>
-  <img src="/images/IMG_9083.jpeg"/>
-  <img src="/images/IMG_9084.jpeg"/>
-  <img src="/images/IMG_9085.jpeg"/>
-  <img src="/images/IMG_9086.jpeg"/>
-  <figcaption>Impegnarsi 09 - Heather Grey V2, April 2026</figcaption>
+  <img src="/images/IMG_9082.JPG"/>
+  <img src="/images/IMG_9083.JPG"/>
+  <img src="/images/IMG_9084.JPG"/>
+  <img src="/images/IMG_9085.JPG"/>
+  <img src="/images/IMG_9086.JPG"/>
+  <figcaption>Impegnarsi 08 - Heather Grey V2, April 2026</figcaption>
 </figure>
 
 
-### 10. Impegnarsi — Classica Jersey (Away)
+### 9. Impegnarsi — Classica Jersey (Away)
 **October 2026**
 
 <figure>
-  <img src="/images/IMG_9087.jpeg"/>
-  <img src="/images/IMG_9088.jpeg"/>
-  <img src="/images/IMG_9089.jpeg"/>
-  <img src="/images/IMG_9090.jpeg"/>
-  <img src="/images/IMG_9091.jpeg"/>
-  <img src="/images/IMG_9092.jpeg"/>
-  <img src="/images/IMG_9093.jpeg"/>
-  <img src="/images/IMG_9094.jpeg"/>
-  <figcaption>Impegnarsi 10 - Classica Jersey (Away), October 2026</figcaption>
+  <img src="/images/IMG_9087.JPG"/>
+  <img src="/images/IMG_9088.JPG"/>
+  <img src="/images/IMG_9089.JPG"/>
+  <img src="/images/IMG_9090.JPG"/>
+  <img src="/images/IMG_9091.JPG"/>
+  <img src="/images/IMG_9092.JPG"/>
+  <img src="/images/IMG_9093.JPG"/>
+  <img src="/images/IMG_9094.JPG"/>
+  <figcaption>Impegnarsi 9 - Classica Jersey (Away), October 2026</figcaption>
 </figure>
 
 ## THE PURSUIT CONTINUES
