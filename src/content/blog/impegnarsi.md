@@ -1,6 +1,9 @@
-# IMPEGNARSI: THE PURSUIT OF BECOMING
-
-*An exploration of identity, ambition, culture and the journey behind Nafez Shaath's clothing brand.*
+---
+title: "Impegnarsi: Striving, Creativity, "
+pubDate: 2026-11-28
+description: "An exploration of identity, ambition, culture and the journey behind Nafez Shaath's clothing brand."
+thumbnail: "/images/IMG_9104.jpeg"
+---
 
 ## THE MEANING BEHIND THE NAME
 
