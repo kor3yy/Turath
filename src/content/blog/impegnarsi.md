@@ -31,8 +31,8 @@ From there, each release became another opportunity to experiment, develop and r
 
 Nafez's upbringing played an important role in shaping his outlook. His father worked as an engineer, while his mother worked as a doctor. Growing up, he was exposed to the importance of education, discipline and working towards something.
 
-<figure>
-  <img src="/images/IMG_1722.JPG" />
+figure style="grid-auto-columns: min(100%, 500px) !important;">
+  <img src="/images/IMG_1722.JPG" style="aspect-ratio: auto !important; object-fit: contain !important;" />
 </figure>
 
 His family eventually moved from the UAE to Canada, with his mother and younger brothers making the move while his father remained in the UAE.
@@ -63,9 +63,10 @@ For Nafez, designing starts with what he finds interesting. His references come 
 
 He doesn't approach every release with the intention of following whatever is currently popular. Instead, he focuses on creating pieces that he would genuinely want to wear himself.
 
-<figure>
-  <img src="/images/IMG_1719.JPG" />
+figure style="grid-auto-columns: min(100%, 500px) !important;">
+  <img src="/images/IMG_1719.JPG" style="aspect-ratio: auto !important; object-fit: contain !important;" />
 </figure>
+
 
 Fit and silhouette are especially important. A design can look interesting on its own, but the way it sits on the body and how it comes together as an outfit matter just as much.
 
@@ -120,9 +121,9 @@ Pop-ups are particularly important because they allow people to experience the c
 One example was the Vintage Vibe Dubai pop-up, where the Classica Jersey (Home) was featured. Experiences like these give the brand opportunities to reach new audiences and become part of different creative environments.
 
 <figure>
-  <img src="/images/IMG_5680.heic" />
-  <img src="/images/IMG_5681.heic" />
-  <img src="/images/IMG_5685.heic" />
+  <img src="/images/IMG_5680.jpg" />
+  <img src="/images/IMG_5681.jpg" />
+  <img src="/images/IMG_5685.jpg" />
   <figcaption> The Impegnarsi Classica Jersey (Home), in a pop-up in Vintage Vibe, Duabi, UAE.</figcaption>
 </figure>
 
