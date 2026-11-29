@@ -133,7 +133,7 @@ When speaking about the people who influence him, Nafez mentions individuals who
 
 One person he talks about is Travis, a jeweller and owner of Signature Jewellers in Halifax, Nova Scotia. Nafez recalls sitting down and speaking with him for hours. Hearing his story and seeing how he interacts with different people left an impression on him. It's the kind of experience that reminds Nafez how much he can learn from the people around him.
 
-He also speaks about Emmanuel Akmo, a friend he's known for a while. Nafez remembers first coming across Emmanuel when he had around five viewers. They started talking, eventually became friends, and Nafez has since watched him grow, reaching around 180,000 followers on Instagram.
+He also speaks about Emmanuel Achamar, a friend he's known for a while. Nafez remembers first coming across Emmanuel when he had around five viewers. They started talking, eventually became friends, and Nafez has since watched him grow, reaching around 180,000 followers on Instagram.
 
 <figure style="grid-auto-columns: min(100%, 500px) !important;">
   <img src="/images/IMG_6421.PNG" style="aspect-ratio: auto !important; object-fit: contain !important;" />
@@ -168,7 +168,13 @@ Every drop carries a different memory, but two releases stand out to Nafez for d
 His favourite release is the IMPG AUTO drop. Its inspiration came from the racing games he enjoyed, particularly titles from the Need for Speed series, including Rivals, Payback and Underground, as well as Midnight Club.
 
 <figure>
-  <img src="/images/IMG_8117.JPG" />
+  <img src="/images/IMG_9073.JPG" />
+  <img src="/images/IMG_9074.JPG" />
+  <img src="/images/IMG_9075.JPG" />
+  <img src="/images/IMG_9076.JPG" />
+  <img src="/images/IMG_9079.JPG" />
+  <img src="/images/IMG_9081.JPG" />
+  <figcaption>Impegnarsi 07 - IMPG Auto, December 2025</figcaption>
 </figure>
 
 Those games had a distinct visual atmosphere that he wanted to bring into the collection. The release gave him an opportunity to explore a different direction and draw from a part of his personal interests.
