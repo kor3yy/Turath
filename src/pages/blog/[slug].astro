@@ -247,6 +247,12 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
         display: none;
       }
 
+      :global(.article-photo-carousel::before),
+      :global(.article-photo-carousel::after) {
+        content: "";
+        flex: 0 0 14%;
+      }
+
       :global(.article-photo-slide) {
         flex: 0 0 72%;
         min-width: 0;
@@ -288,6 +294,11 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
           gap: 0.75rem;
           margin: 1.5rem 0;
           padding: 1.5rem 0;
+        }
+
+        :global(.article-photo-carousel::before),
+        :global(.article-photo-carousel::after) {
+          flex-basis: 7.5%;
         }
 
         :global(.article-photo-slide) {
@@ -393,7 +404,10 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
 
         <TableOfContents />
 
-        <div class="article-body">
+        <div
+          class="article-body"
+          data-acknowledgments={isAcknowledgments ? 'true' : 'false'}
+        >
           <Content />
         </div>
       </article>
@@ -431,7 +445,10 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
 
         /* Article photo carousels */
 
-        if (articleBody && !${isAcknowledgments}) {
+        if (
+          articleBody &&
+          articleBody.dataset.acknowledgments !== 'true'
+        ) {
           const elements = Array.from(articleBody.children);
           let imageGroup = [];
 
