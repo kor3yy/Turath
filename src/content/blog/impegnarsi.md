@@ -66,17 +66,17 @@ He doesn't approach every release with the intention of following whatever is cu
 <figure style="justify-content: start !important; margin-left: 0 !important;">
   <img src="/images/IMG_1719.JPG" style="aspect-ratio: auto !important; object-fit: contain !important;" />
 </figure>
-Fit and silhouette are especially important. A design can look interesting on its own, but the way it sits on the body and how it comes together as an outfit matter just as much.
 
+Fit and silhouette are especially important. A design can look interesting on its own, but the way it sits on the body and how it comes together as an outfit matter just as much.
 Each release is treated as a capsule, giving it its own identity while still belonging to the wider world of Impegnarsi. He also leaves room for people to interpret the pieces in their own way. The clothing doesn't have to communicate exactly the same thing to everyone who wears it.
 
 <figure style="justify-content: start !important; margin-left: 0 !important;">
   <img src="/images/IMG_9449.jpeg" style="aspect-ratio: auto !important; object-fit: contain !important;" />
 </figure>
 
-One of the clearest examples of his attention to detail is the Classica Jersey (Home). Its design involved approximately a year of hand-drawing and developing the jersey's distinctive white lady illustration and pattern. The process began in 2024, with the piece eventually releasing in 2025.
+One of the clearest examples of his attention to detail is the Classica Jersey (Home). Its design involved approximately a year of hand-drawing and developing the jersey's distinctive white lily illustration and pattern. The process began in 2024, with the piece eventually releasing in 2025. However, the jersey represents more than just a finished product. It is part of an entire capsule, and in his opinion, one of the brand's best-selling and most meaningful releases. The year-long process of developing the lily and its pattern was only the foundation, before additional elements, logos, and colours were introduced. It reflects the amount of time and consideration Nafez is willing to put into a single garment.
 
-It reflects the amount of time and consideration Nafez is willing to put into a single garment.
+He encourages people to look at each drop not simply as a clothing collection, but as a capsule, something that carries its own meaning and can be interpreted differently by everyone. He compares this to the symbolism of a white dove: while some may associate it with peace, others may associate it with death. In the same way, each piece can hold a different meaning depending on the person wearing it. Beyond the designs themselves, Impegnarsi represents a community built around appreciation for the work, time, and thought invested in each piece. 
 
 ## BUILDING THE BUSINESS
 
@@ -183,7 +183,7 @@ Looking ahead, Nafez wants to continue expanding what Impegnarsi can become. The
 
 Among the names he has expressed interest in collaborating with are Clints, YG Studios and Nemzzz.
 
-He also has a list of people he'd like to see wearing Impegnarsi or giving the brand recognition. Names he mentions include Central Cee, Skepta, Drake and Brian Steel, the lawyer known for representing Young Thug. He also jokingly mentions Vladimir Putin.
+He also has a list of people he'd like to see wearing Impegnarsi or giving the brand recognition. Names he mentions include Central Cee, Skepta, Drake and Brian Steel, the lawyer known for representing Young Thug. He even jokingly brought up Vladimir Putin, saying it would be amusing to claim that he was the only person in the world who could say Putin had worn his brand
 
 For Nafez, those ambitions are part of thinking about how far the brand could go. But the focus remains on continuing to develop the product, improving the business and creating something with a lasting identity.
 
@@ -316,7 +316,7 @@ One of the brand's more detailed projects, the Classica Jersey Home took approxi
   <figcaption>Impegnarsi 07 - IMPG Auto, December 2025</figcaption>
 </figure>
 
-### 08. Impegnarsi — Heather Grey V2
+### 08. Impegnarsi — Heather Grey V2 - It's the world's only double hood zip up. 
 **April 2026**
 
 <figure>
