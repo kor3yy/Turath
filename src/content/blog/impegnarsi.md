@@ -11,8 +11,8 @@ _Impegnarsi_ is an Italian word that translates to committing oneself, making an
 
 The brand is built around the idea that growth is ongoing. There is always something to work towards, something to improve, and another version of yourself to become. That philosophy carries through the clothing, the creative direction and the way Nafez approaches the business.
 
-<figure>
-  <img src="/images/image-removebg-preview.png"/> 
+<figure style="justify-content: start !important; margin-left: 0 !important;">
+  <img src="/images/image-removebg-preview.png" style="aspect-ratio: auto !important; object-fit: contain !important;" />
 </figure>
 
 What started as 902 Clothing eventually developed into something with a more defined identity. Impegnarsi became a way to communicate a message that extended beyond the clothes themselves.
@@ -70,8 +70,8 @@ Fit and silhouette are especially important. A design can look interesting on it
 
 Each release is treated as a capsule, giving it its own identity while still belonging to the wider world of Impegnarsi. He also leaves room for people to interpret the pieces in their own way. The clothing doesn't have to communicate exactly the same thing to everyone who wears it.
 
-<figure>
-  <img src="/images/IMG_9449.jpeg" />
+<figure style="justify-content: start !important; margin-left: 0 !important;">
+  <img src="/images/IMG_9449.JPG" style="aspect-ratio: auto !important; object-fit: contain !important;" />
 </figure>
 
 One of the clearest examples of his attention to detail is the Classica Jersey (Home). Its design involved approximately a year of hand-drawing and developing the jersey's distinctive white lady illustration and pattern. The process began in 2024, with the piece eventually releasing in 2025.
