@@ -147,8 +147,7 @@ From its first release in 2022 to its latest collection in 2026, Impegnarsi has 
 The beginning of the journey, before the transition to Impegnarsi.
 
 <figure> <figure> <figure>
-  <img src="/images/IMG_9043.jpeg" />
-  <img src="/images/IMG_9044.jpeg" />
+  <img src="/images/IMG_9043.jpg" /> <img src="/images/IMG_9044.jpg" />
   <figcaption>902 Clothing, Drop 01, November 2022</figcaption>
 </figure> <figure> <figure>
 
@@ -159,13 +158,10 @@ The beginning of the journey, before the transition to Impegnarsi.
 The first release under the Impegnarsi name, introducing the brand's new identity and its message of persistence.
 
 <figure> <figure> <figure>
-  <img src="/images/IMG_9047.jpeg" />
-  <img src="/images/IMG_9048.jpeg" />
-  <img src="/images/IMG_9049.jpeg" />
-  <figcaption>Never November 2022</figcaption>
+  <img src="/images/IMG_9047.jpeg" /> <img src="/images/IMG_9048.jpeg" /> <img src="/images/IMG_9049.jpeg" />
+  <figcaption>Impegnarsi 01 - NGU (Never Give Up), April 2023 </figcaption>
 </figure> <figure> <figure>
   
----
 
 ### 03. Impegnarsi — World Wide
 **April 2024**
