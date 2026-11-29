@@ -4,18 +4,15 @@ import LiquidCursor from '../components/LiquidCursor.astro';
 import { ClientRouter } from 'astro:transitions';
 import BackgroundPhotoFlash from '../components/backgroundphotoflash.astro';
 ---
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-
     <ClientRouter />
-
     <title>About — Turath</title>
     <link rel="stylesheet" href="/styles/global.css" />
-    <link rel="icon" type="image/png" href="/images/favicon2.png" />
+    <link rel="icon" type="image/png" href="/images/newfavicon2.png" />
 
     <style is:global>
       header {
@@ -56,8 +53,8 @@ import BackgroundPhotoFlash from '../components/backgroundphotoflash.astro';
         if (favicon) {
           favicon.href =
             theme === 'dark'
-              ? '/images/favicon1.png'
-              : '/images/favicon2.png';
+              ? '/images/newfavicon.png'
+              : '/images/newfavicon2.png';
         }
       }
 
