@@ -48,7 +48,7 @@ That experience became part of the foundation behind Impegnarsi: putting in the 
 Italian fashion has been a major influence on the identity of Impegnarsi. Nafez is drawn to the heritage, craftsmanship and visual language associated with Italian fashion, as well as the way established fashion houses create recognizable identities.
 
 <figure>
-  <img src="/images/IMG_1737.jpeg" />
+  <img src="/images/IMG_7373.jpeg" />
 </figure>
 
 Brands such as Gucci and Louis Vuitton are examples of how fashion can become bigger than individual garments. Their archives, patterns, silhouettes and visual identities have helped establish a lasting presence in the industry.
@@ -137,7 +137,7 @@ One person he talks about is Travis, a jeweller and owner of Signature Jewellers
 He also speaks about Emmanuel Akmo, a friend he's known for a while. Nafez remembers first coming across Emmanuel when he had around five viewers. They started talking, eventually became friends, and Nafez has since watched him grow, reaching around 180,000 followers on Instagram.
 
 <figure>
-  <img src="/images/IMG_6421.PNG" />
+  <img src="/images/IMG_6421.PNG"/>
 </figure>
 
 Another person he mentions is Marnz Malone. Nafez met him through a friend's apartment, and the two spent a long time going to the gym together. As they got to know each other, they would talk about what they were building, from music and upcoming releases to the clothing Nafez was creating.
@@ -183,10 +183,6 @@ One release reflects his personal interests; the other represents the beginning 
 Looking ahead, Nafez wants to continue expanding what Impegnarsi can become. There is room to explore accessories, new silhouettes, different categories of clothing and collaborations with other creatives and brands.
 
 Among the names he has expressed interest in collaborating with are Clints, YG Studios and Nemzzz.
-
-<figure>
-  <img src="/images/IMG_1721.JPG" />
-</figure>
 
 He also has a list of people he'd like to see wearing Impegnarsi or giving the brand recognition. Names he mentions include Central Cee, Skepta, Drake and Brian Steel, the lawyer known for representing Young Thug. He also jokingly mentions Vladimir Putin.
 
