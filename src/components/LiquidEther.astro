@@ -1,0 +1,203 @@
+
+---
+const {
+  colors = ['#5227FF', '#FF9FFC', '#B497CF'],
+  intensity = 1,
+  mouseForce = 20,
+  cursorSize = 100,
+  persistence = 0.75,
+  autoDemo = true,
+  autoSpeed = 0.5,
+  backgroundColor = 'transparent',
+  className = '',
+} = Astro.props;
+---
+
+<div class:list={['liquid-ether', className]} data-liquid-ether>
+  <canvas class="liquid-ether__canvas" aria-hidden="true"></canvas>
+</div>
+
+<style>
+  .liquid-ether {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: transparent;
+  }
+
+  .liquid-ether__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>
+
+<script define:vars={{ colors, intensity, mouseForce, cursorSize, persistence, autoDemo, autoSpeed, backgroundColor }}>
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+
+  const vertex = `#version 300 es
+  const vec2 p[3] = vec2[3](vec2(-1.,-1.),vec2(3.,-1.),vec2(-1.,3.));
+  out vec2 uv;
+  void main(){ uv=p[gl_VertexID]*.5+.5; gl_Position=vec4(p[gl_VertexID],0.,1.); }`;
+
+  const fragment = `#version 300 es
+  precision highp float;
+  in vec2 uv;
+  out vec4 color;
+  uniform sampler2D field;
+  uniform vec2 texel;
+  uniform vec3 palette[3];
+  uniform float strength;
+  void main(){
+    vec2 v=texture(field,uv).xy;
+    float speed=length(v)*strength;
+    float a=clamp(speed,0.,1.);
+    vec3 c=mix(palette[0],palette[1],smoothstep(0.,.6,a));
+    c=mix(c,palette[2],smoothstep(.6,1.,a));
+    color=vec4(c*a,a);
+  }`;
+
+  const shader = (gl, type, source) => {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, source);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+      console.error(gl.getShaderInfoLog(s));
+      gl.deleteShader(s);
+      return null;
+    }
+    return s;
+  };
+
+  const initialize = () => {
+    document.querySelectorAll('[data-liquid-ether]').forEach((container) => {
+      if (container.dataset.initialized) return;
+      container.dataset.initialized = 'true';
+
+      const canvas = container.querySelector('canvas');
+      const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true });
+      if (!gl) return;
+
+      const vs = shader(gl, gl.VERTEX_SHADER, vertex);
+      const fs = shader(gl, gl.FRAGMENT_SHADER, fragment);
+      if (!vs || !fs) return;
+
+      const program = gl.createProgram();
+      gl.attachShader(program, vs);
+      gl.attachShader(program, fs);
+      gl.linkProgram(program);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        console.error(gl.getProgramInfoLog(program));
+        return;
+      }
+
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      gl.useProgram(program);
+
+      const paletteLocation = gl.getUniformLocation(program, 'palette[0]');
+      const strengthLocation = gl.getUniformLocation(program, 'strength');
+      const fieldLocation = gl.getUniformLocation(program, 'field');
+
+      const parsed = colors.map((value) => {
+        const hex = value.replace('#', '');
+        const full = hex.length === 3 ? hex.split('').map(x => x + x).join('') : hex;
+        return [0, 2, 4].map(i => parseInt(full.slice(i, i + 2), 16) / 255);
+      });
+
+      const palette = [...parsed, ...parsed, ...parsed].slice(0, 3).flat();
+      gl.uniform3fv(paletteLocation, palette);
+      gl.uniform1f(strengthLocation, intensity * 2);
+      gl.uniform1i(fieldLocation, 0);
+
+      const texture = gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+      let width = 0;
+      let height = 0;
+      let pointer = { x: 0.5, y: 0.5, active: false };
+      let last = performance.now();
+      let animation = 0;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const resize = () => {
+        const rect = container.getBoundingClientRect();
+        const ratio = Math.min(devicePixelRatio || 1, 1.5);
+        canvas.width = Math.max(1, Math.round(rect.width * ratio));
+        canvas.height = Math.max(1, Math.round(rect.height * ratio));
+        width = canvas.width;
+        height = canvas.height;
+
+        const data = new Uint8Array(4 * 4 * 4);
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 4, 4, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
+        gl.viewport(0, 0, width, height);
+      };
+
+      const onMove = (event) => {
+        const rect = container.getBoundingClientRect();
+        pointer.x = (event.clientX - rect.left) / rect.width;
+        pointer.y = 1 - (event.clientY - rect.top) / rect.height;
+        pointer.active = true;
+      };
+
+      const onLeave = () => { pointer.active = false; };
+
+      const render = (now) => {
+        const dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+
+        gl.viewport(0, 0, width, height);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+
+        const x = pointer.active ? pointer.x : 0.5 + Math.sin(now * 0.0003 * autoSpeed) * 0.25;
+        const y = pointer.active ? pointer.y : 0.5 + Math.cos(now * 0.0004 * autoSpeed) * 0.2;
+
+        const pixels = new Uint8Array(4 * 4 * 4);
+        for (let i = 0; i < 16; i++) {
+          const px = (i % 4) / 3;
+          const py = Math.floor(i / 4) / 3;
+          const distance = Math.hypot(px - x, py - y);
+          const amount = Math.exp(-distance * distance * 12) * mouseForce * 0.15;
+          pixels[i * 4] = clamp(amount * 100, 0, 255);
+          pixels[i * 4 + 1] = clamp(amount * 150, 0, 255);
+          pixels[i * 4 + 2] = clamp(amount * 200, 0, 255);
+          pixels[i * 4 + 3] = 255;
+        }
+
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 4, 4, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+        if (!reduced) animation = requestAnimationFrame(render);
+      };
+
+      resize();
+      container.addEventListener('pointermove', onMove);
+      container.addEventListener('pointerleave', onLeave);
+      window.addEventListener('resize', resize);
+      render(performance.now());
+
+      document.addEventListener('astro:before-swap', () => {
+        cancelAnimationFrame(animation);
+        container.removeEventListener('pointermove', onMove);
+        container.removeEventListener('pointerleave', onLeave);
+        window.removeEventListener('resize', resize);
+      }, { once: true });
+    });
+  };
+
+  initialize();
+  document.addEventListener('astro:page-load', initialize);
+</script>
