@@ -225,84 +225,109 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
         }
       }
 
-      /* Article photo carousel */
+      /* 3D Article Photo Cylinder */
 
       :global(.article-photo-carousel) {
         position: relative;
+        width: 100%;
+        margin: 3rem 0;
+        perspective: 1400px;
+        overflow: hidden;
+      }
+
+      :global(.article-photo-stage) {
+        position: relative;
+        width: 100%;
+        height: clamp(350px, 42vw, 500px);
         display: flex;
         align-items: center;
-        gap: 1.5rem;
+        justify-content: center;
+        transform-style: preserve-3d;
+        touch-action: pan-y;
+        cursor: grab;
+      }
+
+      :global(.article-photo-stage:active) {
+        cursor: grabbing;
+      }
+
+      :global(.article-photo-ring) {
+        position: relative;
         width: 100%;
-        margin: 2.5rem 0;
-        padding: 2rem 0;
-        overflow-x: auto;
-        overflow-y: hidden;
-        scroll-snap-type: x mandatory;
-        scroll-behavior: smooth;
-        scrollbar-width: none;
-        overscroll-behavior-x: contain;
-      }
-
-      :global(.article-photo-carousel::-webkit-scrollbar) {
-        display: none;
-      }
-
-      :global(.article-photo-carousel::before),
-      :global(.article-photo-carousel::after) {
-        content: "";
-        flex: 0 0 14%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 800ms cubic-bezier(.2, .7, .2, 1);
       }
 
       :global(.article-photo-slide) {
-        flex: 0 0 72%;
-        min-width: 0;
-        scroll-snap-align: center;
-        opacity: 0.3;
-        filter: blur(6px);
-        transform: scale(0.84);
-        transition:
-          opacity 500ms ease,
-          filter 500ms ease,
-          transform 500ms ease;
-      }
-
-      :global(.article-photo-slide.is-active) {
-        opacity: 1;
-        filter: blur(0);
-        transform: scale(1);
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: var(--slide-width, 340px);
+        height: 460px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: calc(var(--slide-width, 340px) / -2);
+        margin-top: -230px;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
       }
 
       :global(.article-photo-slide img) {
         display: block;
         width: 100%;
-        max-height: 620px;
+        height: 100%;
+        max-height: 460px;
         object-fit: contain;
         border-radius: 10px;
+        user-select: none;
+        -webkit-user-drag: none;
+        pointer-events: none;
+      }
+
+      :global(.article-photo-controls) {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1.5rem;
+        margin-top: 1rem;
+      }
+
+      :global(.article-photo-controls button) {
+        width: 38px;
+        height: 38px;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+        background: transparent;
+        color: inherit;
+        font-size: 1.2rem;
+        cursor: pointer;
+        opacity: .7;
+        transition: opacity 200ms ease, transform 200ms ease;
+      }
+
+      :global(.article-photo-controls button:hover) {
+        opacity: 1;
+        transform: scale(1.1);
       }
 
       @media (max-width: 650px) {
-        .article-opening-image {
-          margin: 1.25rem 0 2rem;
-          border-radius: 8px;
-        }
-
-        .article-opening-image img {
-          max-height: 380px;
-        }
-
         :global(.article-photo-carousel) {
-          gap: 0.75rem;
-          margin: 1.5rem 0;
-          padding: 1.5rem 0;
+          margin: 2rem 0;
         }
 
-        :global(.article-photo-carousel::before),
-        :global(.article-photo-carousel::after) {
-          flex-basis: 7.5%;
+        :global(.article-photo-stage) {
+          height: 350px;
         }
 
         :global(.article-photo-slide) {
-          flex-basis: 85%;
+          height: 340px;
+          margin-top: -170px;
+        }
+
+        :global(.article-photo-slide img) {
+          max-height: 340px;
         }
       }
 
@@ -322,7 +347,7 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
           opacity: 1 !important;
         }
 
-        :global(.article-photo-slide) {
+        :global(.article-photo-ring) {
           transition: none !important;
         }
       }
@@ -431,6 +456,7 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
         ).matches;
 
         let progressFrame = 0;
+        const carouselCleanups = [];
 
         /* Staggered article reveal effects */
 
@@ -443,7 +469,7 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
           });
         }
 
-        /* Article photo carousels */
+        /* 3D Article Photo Cylinders */
 
         if (
           articleBody &&
@@ -458,7 +484,35 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
             const carousel = document.createElement('div');
             carousel.className = 'article-photo-carousel';
             carousel.setAttribute('role', 'region');
-            carousel.setAttribute('aria-label', 'Article photo gallery');
+            carousel.setAttribute(
+              'aria-label',
+              '3D article photo gallery'
+            );
+
+            const stage = document.createElement('div');
+            stage.className = 'article-photo-stage';
+
+            const ring = document.createElement('div');
+            ring.className = 'article-photo-ring';
+
+            stage.appendChild(ring);
+            carousel.appendChild(stage);
+
+            const controls = document.createElement('div');
+            controls.className = 'article-photo-controls';
+
+            const previous = document.createElement('button');
+            previous.type = 'button';
+            previous.textContent = '‹';
+            previous.setAttribute('aria-label', 'Previous image');
+
+            const next = document.createElement('button');
+            next.type = 'button';
+            next.textContent = '›';
+            next.setAttribute('aria-label', 'Next image');
+
+            controls.append(previous, next);
+            carousel.appendChild(controls);
 
             group[0].before(carousel);
 
@@ -471,46 +525,127 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
               slide.className = 'article-photo-slide';
 
               slide.appendChild(img);
-              carousel.appendChild(slide);
+              ring.appendChild(slide);
               paragraph.remove();
             });
 
             const slides = Array.from(
-              carousel.querySelectorAll('.article-photo-slide')
+              ring.querySelectorAll('.article-photo-slide')
             );
 
-            function updateActiveSlide() {
-              const carouselCenter =
-                carousel.getBoundingClientRect().left +
-                carousel.clientWidth / 2;
-
-              let closestSlide = null;
-              let closestDistance = Infinity;
-
-              slides.forEach((slide) => {
-                const rect = slide.getBoundingClientRect();
-                const slideCenter = rect.left + rect.width / 2;
-                const distance = Math.abs(slideCenter - carouselCenter);
-
-                if (distance < closestDistance) {
-                  closestDistance = distance;
-                  closestSlide = slide;
-                }
-              });
-
-              slides.forEach((slide) => {
-                slide.classList.toggle(
-                  'is-active',
-                  slide === closestSlide
-                );
-              });
+            if (slides.length < 2) {
+              carousel.remove();
+              return;
             }
 
-            carousel.addEventListener('scroll', updateActiveSlide, {
-              passive: true
+            const step = 360 / slides.length;
+
+            let rotation = 0;
+            let autoplay = null;
+            let startX = 0;
+            let startRotation = 0;
+            let dragging = false;
+
+            function updateCylinder() {
+              const mobile = window.innerWidth <= 650;
+
+              const cardWidth = Math.min(
+                carousel.clientWidth * (mobile ? 0.68 : 0.52),
+                mobile ? 300 : 360
+              );
+
+              const radius =
+                slides.length === 2
+                  ? cardWidth * 0.65
+                  : cardWidth / (2 * Math.tan(Math.PI / slides.length));
+
+              carousel.style.setProperty(
+                '--slide-width',
+                `${cardWidth}px`
+              );
+
+              slides.forEach((slide, index) => {
+                slide.style.transform =
+                  `rotateY(${index * step}deg) translateZ(${radius}px)`;
+              });
+
+              ring.style.transform = `rotateY(${rotation}deg)`;
+            }
+
+            function rotate(amount) {
+              rotation += amount;
+              ring.style.transform = `rotateY(${rotation}deg)`;
+            }
+
+            function stopAutoplay() {
+              if (autoplay !== null) {
+                window.clearInterval(autoplay);
+                autoplay = null;
+              }
+            }
+
+            function startAutoplay() {
+              stopAutoplay();
+
+              if (reduceMotion) return;
+
+              autoplay = window.setInterval(() => {
+                if (!dragging) {
+                  rotate(-step);
+                }
+              }, 3500);
+            }
+
+            previous.addEventListener('click', () => {
+              rotate(step);
+              startAutoplay();
             });
 
-            requestAnimationFrame(updateActiveSlide);
+            next.addEventListener('click', () => {
+              rotate(-step);
+              startAutoplay();
+            });
+
+            stage.addEventListener('pointerdown', (event) => {
+              if (event.button !== undefined && event.button !== 0) return;
+
+              dragging = true;
+              startX = event.clientX;
+              startRotation = rotation;
+
+              stopAutoplay();
+
+              stage.setPointerCapture(event.pointerId);
+            });
+
+            stage.addEventListener('pointermove', (event) => {
+              if (!dragging) return;
+
+              rotation =
+                startRotation + (event.clientX - startX) * 0.45;
+
+              ring.style.transform = `rotateY(${rotation}deg)`;
+            });
+
+            function endDrag() {
+              if (!dragging) return;
+
+              dragging = false;
+              startAutoplay();
+            }
+
+            stage.addEventListener('pointerup', endDrag);
+            stage.addEventListener('pointercancel', endDrag);
+
+            window.addEventListener('resize', updateCylinder);
+
+            updateCylinder();
+            startAutoplay();
+
+            carouselCleanups.push(() => {
+              stopAutoplay();
+              window.removeEventListener('resize', updateCylinder);
+            });
           }
 
           function flushImageGroup() {
@@ -519,13 +654,15 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
           }
 
           elements.forEach((element) => {
-            const isImageOnlyParagraph =
-              element.tagName === 'P' &&
-              element.children.length === 1 &&
-              element.children[0].tagName === 'IMG' &&
-              element.textContent.trim() === '';
+            const isImageOnlyBlock =
+              ['P', 'FIGURE'].includes(element.tagName) &&
+              element.querySelectorAll('img').length === 1 &&
+              Array.from(element.children).every((child) =>
+                ['IMG', 'FIGCAPTION'].includes(child.tagName)
+              ) &&
+              !element.textContent.trim();
 
-            if (isImageOnlyParagraph) {
+            if (isImageOnlyBlock) {
               imageGroup.push(element);
             } else {
               flushImageGroup();
@@ -573,6 +710,9 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
           window.removeEventListener('resize', updateReadingProgress);
 
           cancelAnimationFrame(progressFrame);
+
+          carouselCleanups.forEach((cleanup) => cleanup());
+          carouselCleanups.length = 0;
 
           cleanupArticlePage = () => {};
         };
