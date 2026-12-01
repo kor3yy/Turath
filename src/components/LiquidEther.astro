@@ -256,7 +256,7 @@ vec2 velocityAt(vec2 uv) {
   vec2 f2 = f * f;
   vec2 f3 = f2 * f;
   vec2 w0 = (-f3 + 3.*f2 - 3.*f + 1.) / 6.;
-  vec2 w1 = (3.*f3 - 6.*f2 + 4.*f + 4.) / 6.;
+  vec2 w1 = (3.*f3 - 6.*f2 + 4.) / 6.;
   vec2 w2 = (-3.*f3 + 3.*f2 + 3.*f + 1.) / 6.;
   vec2 w3 = f3 / 6.;
   vec2 g0 = w0 + w1;
