@@ -123,6 +123,22 @@ const sections = [
     <ClientRouter />
 
     <style is:global>
+
+body.home {
+  position: relative;
+  isolation: isolate;
+}
+
+body.home > .liquid-ether {
+  z-index: -1;
+}
+
+body.home > header,
+body.home > main,
+body.home > footer {
+  position: relative;
+  z-index: 1;
+}
       @font-face {
         font-family: 'Queen Sheila Free';
         src: url('/fonts/queen-sheila-free.ttf') format('truetype');
