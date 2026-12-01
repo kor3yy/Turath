@@ -6,11 +6,40 @@ const {
   mouseForce = 20,
   cursorSize = 100,
   persistence = 0.75,
+  viscosity = 0,
+  resolution = 0.5,
+  bounceEdges = false,
+  clickBurst = true,
   autoDemo = true,
   autoSpeed = 0.5,
+  autoIntensity = 2.2,
+  autoResumeDelay = 1000,
+  intro = true,
+  lightMode = false,
   backgroundColor = 'transparent',
+  maxDevicePixelRatio = 2,
   className = '',
 } = Astro.props;
+
+const settings = {
+  colors: Array.isArray(colors) ? colors : [colors],
+  intensity: Math.max(0, intensity),
+  force: Math.max(0, mouseForce),
+  radius: Math.min(600, Math.max(4, cursorSize)),
+  persistence: Math.min(1, Math.max(0, persistence)),
+  viscosity: Math.min(1, Math.max(0, viscosity)),
+  resolution: Math.min(1, Math.max(0.05, resolution)),
+  walls: bounceEdges,
+  clickBurst,
+  autoDemo,
+  autoSpeed: Math.max(0, autoSpeed),
+  autoIntensity: Math.max(0, autoIntensity),
+  autoResumeDelay: Math.max(0, autoResumeDelay),
+  intro,
+  light: lightMode,
+  backgroundColor,
+  maxRatio: Math.min(3, Math.max(0.5, maxDevicePixelRatio)),
+};
 ---
 
 <div class:list={['liquid-ether', className]} data-liquid-ether>
@@ -34,170 +63,876 @@ const {
   }
 </style>
 
-<script define:vars={{ colors, intensity, mouseForce, cursorSize, persistence, autoDemo, autoSpeed, backgroundColor }}>
-  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+<script define:vars={{ settings }}>
+  (() => {
+    const PIXEL_BUDGET = 2.4e6;
+    const MAX_CELLS = 140000;
+    const PRESSURE_STEPS = 32;
+    const PALETTE_SIZE = 256;
 
-  const vertex = `#version 300 es
-  const vec2 p[3] = vec2[3](vec2(-1.,-1.),vec2(3.,-1.),vec2(-1.,3.));
-  out vec2 uv;
-  void main(){ uv=p[gl_VertexID]*.5+.5; gl_Position=vec4(p[gl_VertexID],0.,1.); }`;
+    const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+    const keepFor = (p, dt) => Math.pow(0.5, dt / (0.35 + p * p * 12));
 
-  const fragment = `#version 300 es
-  precision highp float;
-  in vec2 uv;
-  out vec4 color;
-  uniform sampler2D field;
-  uniform vec2 texel;
-  uniform vec3 palette[3];
-  uniform float strength;
-  void main(){
-    vec2 v=texture(field,uv).xy;
-    float speed=length(v)*strength;
-    float a=clamp(speed,0.,1.);
-    vec3 c=mix(palette[0],palette[1],smoothstep(0.,.6,a));
-    c=mix(c,palette[2],smoothstep(.6,1.,a));
-    color=vec4(c*a,a);
-  }`;
+    const parseColor = value => {
+      const text = String(value || '').trim();
+      const hex = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(text);
 
-  const shader = (gl, type, source) => {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, source);
-    gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-      console.error(gl.getShaderInfoLog(s));
-      gl.deleteShader(s);
-      return null;
-    }
-    return s;
-  };
+      if (hex) {
+        const full = hex[1].length === 3
+          ? hex[1].replace(/./g, d => d + d)
+          : hex[1];
 
-  const initialize = () => {
-    document.querySelectorAll('[data-liquid-ether]').forEach((container) => {
-      if (container.dataset.initialized) return;
-      container.dataset.initialized = 'true';
-
-      const canvas = container.querySelector('canvas');
-      const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true });
-      if (!gl) return;
-
-      const vs = shader(gl, gl.VERTEX_SHADER, vertex);
-      const fs = shader(gl, gl.FRAGMENT_SHADER, fragment);
-      if (!vs || !fs) return;
-
-      const program = gl.createProgram();
-      gl.attachShader(program, vs);
-      gl.attachShader(program, fs);
-      gl.linkProgram(program);
-      gl.deleteShader(vs);
-      gl.deleteShader(fs);
-
-      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-        console.error(gl.getProgramInfoLog(program));
-        return;
+        return [0, 2, 4].map(i => parseInt(full.slice(i, i + 2), 16) / 255);
       }
 
-      const vao = gl.createVertexArray();
-      gl.bindVertexArray(vao);
-      gl.useProgram(program);
+      const rgb = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(text);
+      if (rgb) return [rgb[1], rgb[2], rgb[3]].map(v => clamp(Number(v) / 255, 0, 1));
 
-      const paletteLocation = gl.getUniformLocation(program, 'palette[0]');
-      const strengthLocation = gl.getUniformLocation(program, 'strength');
-      const fieldLocation = gl.getUniformLocation(program, 'field');
+      return null;
+    };
 
-      const parsed = colors.map((value) => {
-        const hex = value.replace('#', '');
-        const full = hex.length === 3 ? hex.split('').map(x => x + x).join('') : hex;
-        return [0, 2, 4].map(i => parseInt(full.slice(i, i + 2), 16) / 255);
-      });
+    const toLinear = c =>
+      c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
 
-      const palette = [...parsed, ...parsed, ...parsed].slice(0, 3).flat();
-      gl.uniform3fv(paletteLocation, palette);
-      gl.uniform1f(strengthLocation, intensity * 2);
-      gl.uniform1i(fieldLocation, 0);
+    const buildPalette = colors => {
+      const stops = colors.map(parseColor).filter(Boolean);
+      if (!stops.length) stops.push([1, 1, 1]);
 
-      const texture = gl.createTexture();
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, texture);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      const values = stops.map(color => color.map(toLinear));
+      const data = new Uint8Array(PALETTE_SIZE * 4);
 
-      let width = 0;
-      let height = 0;
-      let pointer = { x: 0.5, y: 0.5, active: false };
-      let last = performance.now();
-      let animation = 0;
-      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      for (let i = 0; i < PALETTE_SIZE; i++) {
+        const t = clamp((i / (PALETTE_SIZE - 1)) * values.length - 0.5, 0, values.length - 1);
+        const from = Math.min(Math.floor(t), Math.max(values.length - 2, 0));
+        const to = Math.min(from + 1, values.length - 1);
+        const k = t - from;
+        const eased = k * k * (3 - 2 * k);
 
-      const resize = () => {
-        const rect = container.getBoundingClientRect();
-        const ratio = Math.min(devicePixelRatio || 1, 1.5);
-        canvas.width = Math.max(1, Math.round(rect.width * ratio));
-        canvas.height = Math.max(1, Math.round(rect.height * ratio));
-        width = canvas.width;
-        height = canvas.height;
-
-        const data = new Uint8Array(4 * 4 * 4);
-        gl.bindTexture(gl.TEXTURE_2D, texture);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 4, 4, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
-        gl.viewport(0, 0, width, height);
-      };
-
-      const onMove = (event) => {
-        const rect = container.getBoundingClientRect();
-        pointer.x = (event.clientX - rect.left) / rect.width;
-        pointer.y = 1 - (event.clientY - rect.top) / rect.height;
-        pointer.active = true;
-      };
-
-      const onLeave = () => { pointer.active = false; };
-
-      const render = (now) => {
-        const dt = Math.min((now - last) / 1000, 0.05);
-        last = now;
-
-        gl.viewport(0, 0, width, height);
-        gl.clearColor(0, 0, 0, 0);
-        gl.clear(gl.COLOR_BUFFER_BIT);
-
-        const x = pointer.active ? pointer.x : 0.5 + Math.sin(now * 0.0003 * autoSpeed) * 0.25;
-        const y = pointer.active ? pointer.y : 0.5 + Math.cos(now * 0.0004 * autoSpeed) * 0.2;
-
-        const pixels = new Uint8Array(4 * 4 * 4);
-        for (let i = 0; i < 16; i++) {
-          const px = (i % 4) / 3;
-          const py = Math.floor(i / 4) / 3;
-          const distance = Math.hypot(px - x, py - y);
-          const amount = Math.exp(-distance * distance * 12) * mouseForce * 0.15;
-          pixels[i * 4] = clamp(amount * 100, 0, 255);
-          pixels[i * 4 + 1] = clamp(amount * 150, 0, 255);
-          pixels[i * 4 + 2] = clamp(amount * 200, 0, 255);
-          pixels[i * 4 + 3] = 255;
+        for (let c = 0; c < 3; c++) {
+          const value = values[from][c] + (values[to][c] - values[from][c]) * eased;
+          data[i * 4 + c] = Math.round(clamp(value, 0, 1) * 255);
         }
 
-        gl.bindTexture(gl.TEXTURE_2D, texture);
-        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 4, 4, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        data[i * 4 + 3] = 255;
+      }
 
-        if (!reduced) animation = requestAnimationFrame(render);
-      };
+      return data;
+    };
 
-      resize();
-      container.addEventListener('pointermove', onMove);
-      container.addEventListener('pointerleave', onLeave);
-      window.addEventListener('resize', resize);
-      render(performance.now());
+    const VERTEX = `#version 300 es
+const vec2 corners[3] = vec2[3](vec2(-1.,-1.),vec2(3.,-1.),vec2(-1.,3.));
+out vec2 vUv;
+void main() {
+  vUv = corners[gl_VertexID] * 0.5 + 0.5;
+  gl_Position = vec4(corners[gl_VertexID], 0., 1.);
+}`;
 
-      document.addEventListener('astro:before-swap', () => {
-        cancelAnimationFrame(animation);
-        container.removeEventListener('pointermove', onMove);
-        container.removeEventListener('pointerleave', onLeave);
-        window.removeEventListener('resize', resize);
-      }, { once: true });
-    });
-  };
+    const HEADER = `#version 300 es
+precision highp float;
+precision highp sampler2D;
+in vec2 vUv;
+out vec4 fragColor;
+uniform vec2 uTexel;
+`;
 
-  initialize();
-  document.addEventListener('astro:page-load', initialize);
+    const SPLAT = `${HEADER}
+uniform sampler2D uVelocity;
+uniform vec2 uSize;
+uniform vec4 uSegment;
+uniform vec2 uForce;
+uniform float uRadius;
+
+float segmentDistance(vec2 p, vec2 a, vec2 b) {
+  vec2 ab = b - a;
+  float t = clamp(dot(p - a, ab) / max(dot(ab, ab), 1e-4), 0., 1.);
+  return length(p - a - ab * t);
+}
+
+void main() {
+  float d = segmentDistance(vUv * uSize, uSegment.xy, uSegment.zw) / uRadius;
+  vec2 velocity = texture(uVelocity, vUv).xy + uForce * exp(-d * d * 6.);
+  fragColor = vec4(velocity, 0., 1.);
+}`;
+
+    const SMOOTH = `${HEADER}
+uniform sampler2D uVelocity;
+uniform float uAmount;
+void main() {
+  vec2 center = texture(uVelocity, vUv).xy;
+  vec2 around =
+    texture(uVelocity, vUv - vec2(uTexel.x, 0.)).xy +
+    texture(uVelocity, vUv + vec2(uTexel.x, 0.)).xy +
+    texture(uVelocity, vUv - vec2(0., uTexel.y)).xy +
+    texture(uVelocity, vUv + vec2(0., uTexel.y)).xy;
+  fragColor = vec4(mix(center, around * .25, uAmount), 0., 1.);
+}`;
+
+    const DIVERGENCE = `${HEADER}
+uniform sampler2D uVelocity;
+uniform float uWalls;
+void main() {
+  vec2 center = texture(uVelocity, vUv).xy;
+  float left = texture(uVelocity, vUv - vec2(uTexel.x, 0.)).x;
+  float right = texture(uVelocity, vUv + vec2(uTexel.x, 0.)).x;
+  float down = texture(uVelocity, vUv - vec2(0., uTexel.y)).y;
+  float up = texture(uVelocity, vUv + vec2(0., uTexel.y)).y;
+  float edge = uWalls > .5 ? -1. : 0.;
+  if (vUv.x - uTexel.x < 0.) left = edge * center.x;
+  if (vUv.x + uTexel.x > 1.) right = edge * center.x;
+  if (vUv.y - uTexel.y < 0.) down = edge * center.y;
+  if (vUv.y + uTexel.y > 1.) up = edge * center.y;
+  fragColor = vec4(.5 * (right - left + up - down), 0., 0., 1.);
+}`;
+
+    const EDGE = `
+uniform float uWalls;
+float pressureAt(sampler2D field, vec2 uv) {
+  vec2 inside = step(vec2(0.), uv) * step(uv, vec2(1.));
+  return texture(field, uv).x * mix(inside.x * inside.y, 1., uWalls);
+}`;
+
+    const PRESSURE = `${HEADER}
+uniform sampler2D uPressure;
+uniform sampler2D uDivergence;
+${EDGE}
+void main() {
+  vec2 reach = uTexel * 2.;
+  float sum =
+    pressureAt(uPressure, vUv - vec2(reach.x, 0.)) +
+    pressureAt(uPressure, vUv + vec2(reach.x, 0.)) +
+    pressureAt(uPressure, vUv - vec2(0., reach.y)) +
+    pressureAt(uPressure, vUv + vec2(0., reach.y));
+  fragColor = vec4(sum * .25 - texture(uDivergence, vUv).x, 0., 0., 1.);
+}`;
+
+    const PROJECT = `${HEADER}
+uniform sampler2D uPressure;
+uniform sampler2D uVelocity;
+${EDGE}
+void main() {
+  float left = pressureAt(uPressure, vUv - vec2(uTexel.x, 0.));
+  float right = pressureAt(uPressure, vUv + vec2(uTexel.x, 0.));
+  float down = pressureAt(uPressure, vUv - vec2(0., uTexel.y));
+  float up = pressureAt(uPressure, vUv + vec2(0., uTexel.y));
+  vec2 velocity = texture(uVelocity, vUv).xy - .5 * vec2(right-left, up-down);
+  fragColor = vec4(velocity, 0., 1.);
+}`;
+
+    const ADVECT = `${HEADER}
+uniform sampler2D uVelocity;
+uniform vec2 uStep;
+uniform float uKeep;
+uniform float uWalls;
+vec2 at(vec2 uv) {
+  vec2 outside = max(-uv, uv - 1.) / uTexel;
+  float open = clamp(1. - max(outside.x, outside.y) / 1.5, 0., 1.);
+  return texture(uVelocity, uv).xy * mix(open, 1., uWalls);
+}
+void main() {
+  vec2 start = vUv - at(vUv) * uStep;
+  vec2 back = start + at(start) * uStep;
+  vec2 corrected = vUv - (back - vUv) * .5;
+  vec2 origin = corrected - at(corrected) * uStep;
+  vec2 a = at(origin + vec2(-.5,-.5) * uTexel);
+  vec2 b = at(origin + vec2(.5,-.5) * uTexel);
+  vec2 c = at(origin + vec2(-.5,.5) * uTexel);
+  vec2 d = at(origin + vec2(.5,.5) * uTexel);
+  vec2 velocity = clamp(at(origin), min(min(a,b),min(c,d)), max(max(a,b),max(c,d)));
+  fragColor = vec4(velocity * uKeep, 0., 1.);
+}`;
+
+    const DISPLAY = `${HEADER}
+uniform sampler2D uVelocity;
+uniform sampler2D uPalette;
+uniform vec2 uSimSize;
+uniform float uSpeedScale;
+uniform float uLight;
+uniform vec4 uBackground;
+
+vec2 velocityAt(vec2 uv) {
+  vec2 st = uv * uSimSize - .5;
+  vec2 i = floor(st);
+  vec2 f = st - i;
+  vec2 f2 = f * f;
+  vec2 f3 = f2 * f;
+  vec2 w0 = (-f3 + 3.*f2 - 3.*f + 1.) / 6.;
+  vec2 w1 = (3.*f3 - 6.*f2 + 4.*f + 4.) / 6.;
+  vec2 w2 = (-3.*f3 + 3.*f2 + 3.*f + 1.) / 6.;
+  vec2 w3 = f3 / 6.;
+  vec2 g0 = w0 + w1;
+  vec2 g1 = w2 + w3;
+  vec2 h0 = (i - .5 + w1 / g0) / uSimSize;
+  vec2 h1 = (i + 1.5 + w3 / g1) / uSimSize;
+  vec2 a = texture(uVelocity, vec2(h0.x,h0.y)).xy;
+  vec2 b = texture(uVelocity, vec2(h1.x,h0.y)).xy;
+  vec2 c = texture(uVelocity, vec2(h0.x,h1.y)).xy;
+  vec2 d = texture(uVelocity, vec2(h1.x,h1.y)).xy;
+  return g0.y * (g0.x*a + g1.x*b) + g1.y * (g0.x*c + g1.x*d);
+}
+
+void main() {
+  float speed = length(velocityAt(vUv)) * uSpeedScale;
+  float level = speed < .75 ? speed : .75 + .25 * tanh((speed-.75)*4.);
+  vec3 ink = texture(uPalette, vec2(level,.5)).rgb;
+  float alpha = level;
+
+  if (uLight > .5) {
+    float hollow = smoothstep(.7,1.6,speed);
+    alpha = smoothstep(.08,.5,level) * mix(.85,.1,hollow);
+  } else {
+    float hot = 1. - exp(-max(speed-.75,0.)*1.2);
+    ink = mix(ink,min(ink*1.8+.06,vec3(1.)),hot);
+  }
+
+  vec3 color = ink*alpha + uBackground.rgb*uBackground.a*(1.-alpha);
+  float coverage = alpha + uBackground.a*(1.-alpha);
+  float grain = fract(52.9829189 * fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+  color += (grain-.5)/255. * step(.002,coverage);
+  fragColor = vec4(clamp(color,vec3(0.),vec3(coverage)),coverage);
+}`;
+
+    const compile = (gl, type, source) => {
+      const shader = gl.createShader(type);
+      if (!shader) return null;
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        console.error('LiquidEther shader error:', gl.getShaderInfoLog(shader));
+        gl.deleteShader(shader);
+        return null;
+      }
+
+      return shader;
+    };
+
+    const link = (gl, fragmentSource) => {
+      const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
+      const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource);
+      const program = vertex && fragment ? gl.createProgram() : null;
+
+      if (!vertex || !fragment || !program) {
+        if (vertex) gl.deleteShader(vertex);
+        if (fragment) gl.deleteShader(fragment);
+        return null;
+      }
+
+      gl.attachShader(program, vertex);
+      gl.attachShader(program, fragment);
+      gl.linkProgram(program);
+      gl.deleteShader(vertex);
+      gl.deleteShader(fragment);
+
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        console.error('LiquidEther program error:', gl.getProgramInfoLog(program));
+        gl.deleteProgram(program);
+        return null;
+      }
+
+      const uniforms = {};
+      const count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
+
+      for (let i = 0; i < count; i++) {
+        const info = gl.getActiveUniform(program, i);
+        if (info) uniforms[info.name] = gl.getUniformLocation(program, info.name);
+      }
+
+      return { program, uniforms };
+    };
+
+    const initialize = () => {
+      document.querySelectorAll('[data-liquid-ether]').forEach(container => {
+        if (container.dataset.initialized === 'true') return;
+        container.dataset.initialized = 'true';
+
+        const canvas = container.querySelector('canvas');
+        if (!canvas) return;
+
+        const gl = canvas.getContext('webgl2', {
+          alpha: true,
+          premultipliedAlpha: true,
+          antialias: false,
+          depth: false,
+          stencil: false,
+          powerPreference: 'high-performance'
+        });
+
+        if (!gl) {
+          console.warn('LiquidEther requires WebGL2.');
+          return;
+        }
+
+        if (
+          !gl.getExtension('EXT_color_buffer_float') &&
+          !gl.getExtension('EXT_color_buffer_half_float')
+        ) {
+          console.warn('LiquidEther requires floating-point framebuffer support.');
+          return;
+        }
+
+        const programs = {
+          splat: link(gl, SPLAT),
+          smooth: link(gl, SMOOTH),
+          divergence: link(gl, DIVERGENCE),
+          pressure: link(gl, PRESSURE),
+          project: link(gl, PROJECT),
+          advect: link(gl, ADVECT),
+          display: link(gl, DISPLAY)
+        };
+
+        if (Object.values(programs).some(p => !p)) return;
+
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const vao = gl.createVertexArray();
+        const size = { width: 1, height: 1 };
+        const grid = { width: 0, height: 0 };
+        const targets = {};
+
+        const pointer = {
+          x: 0, y: 0, fromX: 0, fromY: 0,
+          dx: 0, dy: 0, inside: false,
+          ready: false, moved: false, last: 0
+        };
+
+        const auto = {
+          phase: Math.random() * 100,
+          x: 0, y: 0, ready: false, ramp: 0
+        };
+
+        const opening = {
+          active: settings.intro && !reduced,
+          time: 0
+        };
+
+        const splats = [];
+        const puffs = [];
+
+        let energy = 1;
+        let lastInput = -Infinity;
+        let raf = 0;
+        let last = 0;
+        let visible = true;
+        let pageVisible = document.visibilityState !== 'hidden';
+        let lost = false;
+        let paletteKey = '';
+        let destroyed = false;
+
+        const paletteTexture = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, paletteTexture);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+        const updatePalette = () => {
+          const key = settings.colors.join(',');
+          if (key === paletteKey) return;
+          paletteKey = key;
+          gl.bindTexture(gl.TEXTURE_2D, paletteTexture);
+          gl.texImage2D(
+            gl.TEXTURE_2D, 0, gl.RGBA8,
+            PALETTE_SIZE, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE,
+            buildPalette(settings.colors)
+          );
+        };
+
+        const makeTarget = (width, height, channels) => {
+          const texture = gl.createTexture();
+          gl.bindTexture(gl.TEXTURE_2D, texture);
+          gl.texImage2D(
+            gl.TEXTURE_2D, 0,
+            channels === 2 ? gl.RG16F : gl.R16F,
+            width, height, 0,
+            channels === 2 ? gl.RG : gl.RED,
+            gl.HALF_FLOAT, null
+          );
+
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+          const framebuffer = gl.createFramebuffer();
+          gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+          gl.framebufferTexture2D(
+            gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0
+          );
+
+          if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
+            console.error('LiquidEther framebuffer is incomplete.');
+          }
+
+          gl.clearColor(0, 0, 0, 0);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+
+          return { texture, framebuffer };
+        };
+
+        const dropTargets = () => {
+          Object.keys(targets).forEach(key => {
+            gl.deleteTexture(targets[key].texture);
+            gl.deleteFramebuffer(targets[key].framebuffer);
+            delete targets[key];
+          });
+        };
+
+        const resize = () => {
+          const rect = container.getBoundingClientRect();
+          const cssWidth = Math.max(1, rect.width);
+          const cssHeight = Math.max(1, rect.height);
+
+          const ratio = Math.min(
+            window.devicePixelRatio || 1,
+            settings.maxRatio,
+            Math.sqrt(PIXEL_BUDGET / (cssWidth * cssHeight))
+          );
+
+          const width = Math.max(1, Math.round(cssWidth * ratio));
+          const height = Math.max(1, Math.round(cssHeight * ratio));
+
+          if (canvas.width !== width || canvas.height !== height) {
+            canvas.width = width;
+            canvas.height = height;
+          }
+
+          size.width = cssWidth;
+          size.height = cssHeight;
+
+          const base = settings.resolution * 0.5;
+          const scale = base * Math.min(
+            1,
+            Math.sqrt(MAX_CELLS / (cssWidth * cssHeight * base * base))
+          );
+
+          const gridWidth = clamp(Math.round(cssWidth * scale), 16, 1024);
+          const gridHeight = clamp(Math.round(cssHeight * scale), 16, 1024);
+
+          if (gridWidth === grid.width && gridHeight === grid.height) return;
+
+          dropTargets();
+          grid.width = gridWidth;
+          grid.height = gridHeight;
+
+          gl.viewport(0, 0, gridWidth, gridHeight);
+
+          targets.velocity = makeTarget(gridWidth, gridHeight, 2);
+          targets.velocityNext = makeTarget(gridWidth, gridHeight, 2);
+          targets.divergence = makeTarget(gridWidth, gridHeight, 1);
+          targets.pressure = makeTarget(gridWidth, gridHeight, 1);
+          targets.pressureNext = makeTarget(gridWidth, gridHeight, 1);
+
+          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        };
+
+        const swap = (a, b) => {
+          const held = targets[a];
+          targets[a] = targets[b];
+          targets[b] = held;
+        };
+
+        const bindTexture = (unit, texture, location) => {
+          gl.activeTexture(gl.TEXTURE0 + unit);
+          gl.bindTexture(gl.TEXTURE_2D, texture);
+          gl.uniform1i(location, unit);
+        };
+
+        const run = (entry, output, bind) => {
+          gl.useProgram(entry.program);
+          gl.uniform2f(entry.uniforms.uTexel, 1 / grid.width, 1 / grid.height);
+          bind(entry.uniforms);
+          gl.bindFramebuffer(gl.FRAMEBUFFER, output ? output.framebuffer : null);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        };
+
+        const simulate = dt => {
+          gl.viewport(0, 0, grid.width, grid.height);
+          const walls = settings.walls ? 1 : 0;
+
+          splats.forEach(splat => {
+            run(programs.splat, targets.velocityNext, u => {
+              bindTexture(0, targets.velocity.texture, u.uVelocity);
+              gl.uniform2f(u.uSize, size.width, size.height);
+              gl.uniform4f(u.uSegment, splat.ax, splat.ay, splat.bx, splat.by);
+              gl.uniform2f(u.uForce, splat.vx, splat.vy);
+              gl.uniform1f(u.uRadius, splat.radius);
+            });
+            swap('velocity', 'velocityNext');
+          });
+
+          splats.length = 0;
+
+          const passes = Math.ceil(settings.viscosity * 4);
+
+          for (let pass = 0; pass < passes; pass++) {
+            run(programs.smooth, targets.velocityNext, u => {
+              bindTexture(0, targets.velocity.texture, u.uVelocity);
+              gl.uniform1f(
+                u.uAmount,
+                Math.min(1, settings.viscosity * 4 - pass) * 0.9
+              );
+            });
+            swap('velocity', 'velocityNext');
+          }
+
+          run(programs.divergence, targets.divergence, u => {
+            bindTexture(0, targets.velocity.texture, u.uVelocity);
+            gl.uniform1f(u.uWalls, walls);
+          });
+
+          for (let i = 0; i < PRESSURE_STEPS; i++) {
+            run(programs.pressure, targets.pressureNext, u => {
+              bindTexture(0, targets.pressure.texture, u.uPressure);
+              bindTexture(1, targets.divergence.texture, u.uDivergence);
+              gl.uniform1f(u.uWalls, walls);
+            });
+            swap('pressure', 'pressureNext');
+          }
+
+          run(programs.project, targets.velocityNext, u => {
+            bindTexture(0, targets.pressure.texture, u.uPressure);
+            bindTexture(1, targets.velocity.texture, u.uVelocity);
+            gl.uniform1f(u.uWalls, walls);
+          });
+          swap('velocity', 'velocityNext');
+
+          run(programs.advect, targets.velocityNext, u => {
+            bindTexture(0, targets.velocity.texture, u.uVelocity);
+            gl.uniform2f(u.uStep, dt / size.width, dt / size.height);
+            gl.uniform1f(u.uKeep, keepFor(settings.persistence, dt));
+            gl.uniform1f(u.uWalls, walls);
+          });
+          swap('velocity', 'velocityNext');
+        };
+
+        const render = () => {
+          if (!grid.width || !targets.velocity) return;
+
+          gl.viewport(0, 0, canvas.width, canvas.height);
+
+          run(programs.display, null, u => {
+            bindTexture(0, targets.velocity.texture, u.uVelocity);
+            bindTexture(1, paletteTexture, u.uPalette);
+            gl.uniform2f(u.uSimSize, grid.width, grid.height);
+            gl.uniform1f(
+              u.uSpeedScale,
+              (1.25 * settings.intensity) / (0.84 * Math.max(size.width, size.height))
+            );
+            gl.uniform1f(u.uLight, settings.light ? 1 : 0);
+
+            const bg = settings.backgroundColor === 'transparent'
+              ? [0, 0, 0, 0]
+              : [...(parseColor(settings.backgroundColor) || [0, 0, 0]), 1];
+
+            gl.uniform4f(u.uBackground, bg[0], bg[1], bg[2], bg[3]);
+          });
+        };
+
+        const wander = t => {
+          const x = 0.62 * Math.sin(t * 0.83 + 1.3) + 0.38 * Math.sin(t * 1.71 + 0.4);
+          const y = 0.6 * Math.sin(t * 1.07 + 2.1) + 0.4 * Math.cos(t * 0.61 + 0.7);
+          return [
+            (0.5 + 0.41 * x) * size.width,
+            (0.5 + 0.41 * y) * size.height
+          ];
+        };
+
+        const sweep = t => {
+          const k = clamp(t / 1.4, 0, 1);
+          const eased = 1 - Math.pow(1 - k, 3);
+          const angle = -0.6 + eased * 3.6;
+          const reach = 0.08 + 0.3 * eased;
+
+          return [
+            (0.5 + Math.cos(angle) * reach * 1.1) * size.width,
+            (0.5 + Math.sin(angle) * reach * (size.width / size.height) * 0.75) * size.height
+          ];
+        };
+
+        const addStroke = (from, to, dt, scale, radius) => {
+          splats.push({
+            ax: from[0],
+            ay: from[1],
+            bx: to[0],
+            by: to[1],
+            vx: clamp(((to[0] - from[0]) / dt) * scale, -6000, 6000),
+            vy: clamp(((to[1] - from[1]) / dt) * scale, -6000, 6000),
+            radius
+          });
+        };
+
+        const frame = now => {
+          raf = 0;
+          if (lost || destroyed) return;
+
+          updatePalette();
+
+          const dt = clamp((now - last) / 1000 || 0, 0, 1 / 30);
+          last = Math.max(last, now);
+          const pace = Math.min(1, dt * 60);
+          const idle = now - lastInput > settings.autoResumeDelay && !pointer.inside;
+
+          if (opening.active && dt > 0) {
+            const from = sweep(opening.time);
+            opening.time += dt;
+            const fade = Math.sin(Math.min(1, opening.time / 1.4) * Math.PI);
+            addStroke(from, sweep(opening.time), dt, 0.2 * fade, settings.radius);
+            energy = 1;
+            if (opening.time > 1.4) opening.active = false;
+          } else if (settings.autoDemo && !reduced && idle && dt > 0) {
+            auto.ramp = Math.min(1, auto.ramp + dt / 0.8);
+            auto.phase += dt * settings.autoSpeed * 1.6;
+
+            const spot = wander(auto.phase);
+
+            if (auto.ready) {
+              const gust = 0.3 + 0.7 * Math.pow(
+                0.5 + 0.5 * Math.sin(auto.phase * 2.6), 2
+              );
+
+              const scale =
+                (settings.force / 20) *
+                0.45 *
+                settings.autoIntensity *
+                auto.ramp *
+                auto.ramp *
+                gust *
+                pace;
+
+              addStroke([auto.x, auto.y], spot, dt, scale, settings.radius);
+            }
+
+            auto.x = spot[0];
+            auto.y = spot[1];
+            auto.ready = true;
+            energy = 1;
+          } else {
+            auto.ramp = 0;
+          }
+
+          if (pointer.moved && dt > 0) {
+            pointer.moved = false;
+            const span = Math.max(now - pointer.last, 8) / 1000;
+
+            addStroke(
+              [pointer.fromX, pointer.fromY],
+              [pointer.x, pointer.y],
+              span,
+              (settings.force / 20) * 0.15 * pace,
+              settings.radius
+            );
+
+            pointer.fromX = pointer.x;
+            pointer.fromY = pointer.y;
+            pointer.last = now;
+            energy = 1;
+          }
+
+          const puff = puffs.shift();
+          if (puff) splats.push(puff);
+
+          gl.bindVertexArray(vao);
+          gl.disable(gl.BLEND);
+
+          if (dt > 0) simulate(dt);
+          render();
+
+          energy *= keepFor(settings.persistence, dt);
+
+          const busy =
+            opening.active ||
+            (settings.autoDemo && !reduced) ||
+            energy > 0.002 ||
+            puffs.length > 0 ||
+            pointer.moved;
+
+          if (busy && visible && pageVisible) {
+            raf = requestAnimationFrame(frame);
+          }
+        };
+
+        const wake = () => {
+          if (raf || lost || destroyed || !visible || !pageVisible) return;
+          last = performance.now();
+          raf = requestAnimationFrame(frame);
+        };
+
+        const locate = event => {
+          const rect = container.getBoundingClientRect();
+
+          return {
+            x: event.clientX - rect.left,
+            y: rect.bottom - event.clientY,
+            inside:
+              event.clientX >= rect.left &&
+              event.clientX <= rect.right &&
+              event.clientY >= rect.top &&
+              event.clientY <= rect.bottom
+          };
+        };
+
+        const onPointerMove = event => {
+          const spot = locate(event);
+          pointer.inside = spot.inside;
+
+          if (!spot.inside) {
+            pointer.ready = false;
+            return;
+          }
+
+          lastInput = performance.now();
+          opening.active = false;
+
+          if (!pointer.ready) {
+            pointer.fromX = spot.x;
+            pointer.fromY = spot.y;
+            pointer.x = spot.x;
+            pointer.y = spot.y;
+            pointer.last = lastInput;
+            pointer.ready = true;
+          }
+
+          const travelX = spot.x - pointer.x;
+          const travelY = spot.y - pointer.y;
+
+          if (Math.hypot(travelX, travelY) > 0.5) {
+            pointer.dx = pointer.dx * 0.7 + travelX * 0.3;
+            pointer.dy = pointer.dy * 0.7 + travelY * 0.3;
+          }
+
+          pointer.x = spot.x;
+          pointer.y = spot.y;
+          pointer.moved = true;
+          wake();
+        };
+
+        const onPointerDown = event => {
+          const spot = locate(event);
+          if (!spot.inside) return;
+
+          lastInput = performance.now();
+          if (!settings.clickBurst || reduced) return;
+
+          const angle = Math.hypot(pointer.dx, pointer.dy) > 1
+            ? Math.atan2(pointer.dy, pointer.dx)
+            : Math.random() * Math.PI * 2;
+
+          const dirX = Math.cos(angle);
+          const dirY = Math.sin(angle);
+          const reach = settings.radius * 0.5;
+          const push = 1400 * (settings.force / 20);
+
+          puffs.push({
+            ax: spot.x - dirX * reach,
+            ay: spot.y - dirY * reach,
+            bx: spot.x + dirX * reach,
+            by: spot.y + dirY * reach,
+            vx: dirX * push,
+            vy: dirY * push,
+            radius: settings.radius * 0.9
+          });
+
+          if (puffs.length > 4) puffs.shift();
+          energy = 1;
+          wake();
+        };
+
+        const onLeave = () => {
+          pointer.inside = false;
+          pointer.ready = false;
+        };
+
+        const onPointerUp = event => {
+          if (event.pointerType !== 'mouse') onLeave();
+        };
+
+        const onLost = event => {
+          event.preventDefault();
+          lost = true;
+          cancelAnimationFrame(raf);
+          raf = 0;
+        };
+
+        const onRestored = () => {
+          window.location.reload();
+        };
+
+        const onVisibility = () => {
+          pageVisible = document.visibilityState !== 'hidden';
+          wake();
+        };
+
+        const resizeObserver = new ResizeObserver(() => {
+          resize();
+          render();
+          wake();
+        });
+
+        const intersection = new IntersectionObserver(entries => {
+          visible = entries.some(entry => entry.isIntersecting);
+          wake();
+        });
+
+        const cleanup = () => {
+          if (destroyed) return;
+          destroyed = true;
+
+          cancelAnimationFrame(raf);
+          resizeObserver.disconnect();
+          intersection.disconnect();
+
+          window.removeEventListener('pointermove', onPointerMove);
+          window.removeEventListener('pointerdown', onPointerDown);
+          window.removeEventListener('pointerup', onPointerUp);
+          window.removeEventListener('pointercancel', onPointerUp);
+          document.documentElement.removeEventListener('pointerleave', onLeave);
+          document.removeEventListener('visibilitychange', onVisibility);
+
+          canvas.removeEventListener('webglcontextlost', onLost);
+          canvas.removeEventListener('webglcontextrestored', onRestored);
+
+          container.dataset.initialized = 'false';
+
+          if (!gl.isContextLost()) {
+            dropTargets();
+            gl.deleteTexture(paletteTexture);
+            gl.deleteVertexArray(vao);
+            Object.values(programs).forEach(entry => {
+              gl.deleteProgram(entry.program);
+            });
+          }
+        };
+
+        window.addEventListener('pointermove', onPointerMove, { passive: true });
+        window.addEventListener('pointerdown', onPointerDown, { passive: true });
+        window.addEventListener('pointerup', onPointerUp, { passive: true });
+        window.addEventListener('pointercancel', onPointerUp, { passive: true });
+        document.documentElement.addEventListener('pointerleave', onLeave);
+
+        canvas.addEventListener('webglcontextlost', onLost);
+        canvas.addEventListener('webglcontextrestored', onRestored);
+
+        document.addEventListener('visibilitychange', onVisibility);
+
+        resizeObserver.observe(container);
+        intersection.observe(container);
+
+        updatePalette();
+        resize();
+        wake();
+
+        container._liquidEtherCleanup = cleanup;
+      });
+    };
+
+    const cleanupAll = () => {
+      document.querySelectorAll('[data-liquid-ether]').forEach(container => {
+        container._liquidEtherCleanup?.();
+      });
+    };
+
+    initialize();
+
+    document.addEventListener('astro:page-load', initialize);
+    document.addEventListener('astro:before-swap', cleanupAll);
+  })();
 </script>
