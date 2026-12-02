@@ -167,15 +167,9 @@ Every drop carries a different memory, but two releases stand out to Nafez for d
 
 His favourite release is the IMPG AUTO drop. Its inspiration came from the racing games he enjoyed, particularly titles from the Need for Speed series, including Rivals, Payback and Underground, as well as Midnight Club.
 
-<figure>
-  <img src="/images/IMG_9073.JPG" />
-  <img src="/images/IMG_9074.JPG" />
-  <img src="/images/IMG_9075.JPG" />
-  <img src="/images/IMG_9076.JPG" />
-  <img src="/images/IMG_9079.JPG" />
-  <img src="/images/IMG_9081.JPG" />
-  <figcaption>Impegnarsi 07 - IMPG Auto, December 2025</figcaption>
-</figure>
+<video autoplay loop muted playsinline disablepictureinpicture>
+  <source src="/images/animo-showcase-stream-720p.webm" type="video/webm" />
+</video>
 
 Those games had a distinct visual atmosphere that he wanted to bring into the collection. The release gave him an opportunity to explore a different direction and draw from a part of his personal interests.
 
@@ -323,7 +317,7 @@ One of the brand's more detailed projects, the Classica Jersey Home took approxi
 </figure>
 
 <video autoplay loop muted playsinline disablepictureinpicture>
-  <source src={showcaseVideo} type="video/webm" />
+  <source src="/images/animo-showcase-stream-720p.webm" type="video/webm" />
 </video>
 
 ### 08. Impegnarsi — Heather Grey V2 - It's the world's only double hood zip up. 
