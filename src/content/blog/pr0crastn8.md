@@ -1,5 +1,5 @@
 ---
-title: "PR0CRASTN8: PR0CRASTN8: New Frequencies"
+title: "PR0CRASTN8: New Frequencies"
 pubDate: 2026-11-11
 description: "Blending cloud rap, electronic experimentation, and nostalgia, Los Angeles bred artist PR0CRASTN8 is building a creative identity rooted in authenticity, reinvention, and the freedom to do things his own way."
 thumbnail: "/images/8CE88825-EF97-4873-92A5-3733DD3975C8-modified.JPG"
