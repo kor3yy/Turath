@@ -1,14 +1,5 @@
-
 ---
-import showcaseVideo from '../images/animo-showcase-stream-720p.webm';
-import { getCollection } from 'astro:content';
-import LiquidCursor from '../../components/LiquidCursor.astro';
-import { ClientRouter } from 'astro:transitions';
-import LiquidEther from '../../components/LiquidEther.astro';
-import TableOfContents from '../../components/TablesOfContents.astro';
-import BackgroundPhotoFlash from '../../components/backgroundphotoflash.astro';
-
-export async function getStaticPaths() {
+import showcaseVideo from '../../images/animo-showcase-stream-720p.webm';
 import { getCollection } from 'astro:content';
 import LiquidCursor from '../../components/LiquidCursor.astro';
 import { ClientRouter } from 'astro:transitions';
@@ -25,6 +16,21 @@ export async function getStaticPaths() {
   }));
 }
 
+const { post } = Astro.props;
+
+const isAcknowledgments = `${post.slug} ${post.data.title}`
+  .toLowerCase()
+  .includes('acknowledg');
+
+const { Content } = await post.render();
+
+const wordCount = (post.body ?? '')
+  .trim()
+  .split(/\s+/)
+  .filter(Boolean).length;
+
+const readingTime = Math.max(1, Math.ceil(wordCount / 200));
+---
 const { post } = Astro.props;
 
 const isAcknowledgments = `${post.slug} ${post.data.title}`
