@@ -322,6 +322,10 @@ One of the brand's more detailed projects, the Classica Jersey Home took approxi
   <figcaption>Impegnarsi 07 - IMPG Auto, December 2025</figcaption>
 </figure>
 
+<video autoplay loop muted playsinline disablepictureinpicture>
+  <source src={showcaseVideo} type="video/webm" />
+</video>
+
 ### 08. Impegnarsi — Heather Grey V2 - It's the world's only double hood zip up. 
 **April 2026**
 
