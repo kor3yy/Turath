@@ -31,21 +31,6 @@ const wordCount = (post.body ?? '')
 
 const readingTime = Math.max(1, Math.ceil(wordCount / 200));
 ---
-const { post } = Astro.props;
-
-const isAcknowledgments = `${post.slug} ${post.data.title}`
-  .toLowerCase()
-  .includes('acknowledg');
-
-const { Content } = await post.render();
-
-const wordCount = (post.body ?? '')
-  .trim()
-  .split(/\s+/)
-  .filter(Boolean).length;
-
-const readingTime = Math.max(1, Math.ceil(wordCount / 200));
----
 
 <!doctype html>
 <html lang="en">
@@ -396,7 +381,7 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
   </head>
 
   <body>
-   <LiquidEther />
+    <LiquidEther />
 
     <div class="reading-progress-track" aria-hidden="true">
       <div class="reading-progress-bar"></div>
