@@ -175,7 +175,7 @@ His favourite release is the IMPG AUTO drop. Its inspiration came from the racin
   disablepictureinpicture
   style="display: block; width: 100%; max-width: 700px; height: auto; margin: 40px auto;"
 >
-  <source src="/images/animo-showcase-stream-720p (1).webm" type="video/webm" />
+  <source src="/images/animo-showcase-stream-720p%20(1).webm" type="video/webm" />
 </video>
 
 Those games had a distinct visual atmosphere that he wanted to bring into the collection. The release gave him an opportunity to explore a different direction and draw from a part of his personal interests.
@@ -322,10 +322,6 @@ One of the brand's more detailed projects, the Classica Jersey Home took approxi
   <img src="/images/IMG_9081.JPG" />
   <figcaption>Impegnarsi 07 - IMPG Auto, December 2025</figcaption>
 </figure>
-
-<video autoplay loop muted playsinline disablepictureinpicture>
-  <source src="/images/animo-showcase-stream-720p.webm" type="video/webm" />
-</video>
 
 ### 08. Impegnarsi — Heather Grey V2 - It's the world's only double hood zip up. 
 **April 2026**
