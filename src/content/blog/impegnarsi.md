@@ -127,7 +127,7 @@ One example was the Vintage Vibe Dubai pop-up, where the Classica Jersey (Home) 
 
 Nafez also recognizes the importance of the people he has met along the way. Some of those relationships have developed through shared interests, conversations and watching others pursue their own ambitions.
 
-### THE PEOPLE WHO INSPIRE HIM
+## THE PEOPLE WHO INSPIRE HIM
 
 When speaking about the people who influence him, Nafez mentions individuals whose journeys and personalities have left an impression on him.
 
@@ -167,7 +167,14 @@ Every drop carries a different memory, but two releases stand out to Nafez for d
 
 His favourite release is the IMPG AUTO drop. Its inspiration came from the racing games he enjoyed, particularly titles from the Need for Speed series, including Rivals, Payback and Underground, as well as Midnight Club.
 
-<video autoplay loop muted playsinline disablepictureinpicture>
+<video
+  autoplay
+  loop
+  muted
+  playsinline
+  disablepictureinpicture
+  style="display: block; width: 100%; max-width: 700px; height: auto; margin: 40px auto;"
+>
   <source src="/images/animo-showcase-stream-720p (1).webm" type="video/webm" />
 </video>
 
