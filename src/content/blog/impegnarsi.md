@@ -167,15 +167,8 @@ Every drop carries a different memory, but two releases stand out to Nafez for d
 
 His favourite release is the IMPG AUTO drop. Its inspiration came from the racing games he enjoyed, particularly titles from the Need for Speed series, including Rivals, Payback and Underground, as well as Midnight Club.
 
-<video
-  autoplay
-  loop
-  muted
-  playsinline
-  disablepictureinpicture
-  style="display: block; width: 100%; max-width: 700px; height: auto; margin: 40px auto;"
->
-  <source src="/images/animo-showcase-stream-720p%20(1).webm" type="video/webm" />
+<video autoplay loop muted playsinline disablepictureinpicture style="display: block; width: 100%; max-width: 700px; height: auto; margin: 40px auto;">
+  <source src="/images/animo-showcase-stream-720p%20(1).webm" type="video/webm">
 </video>
 
 Those games had a distinct visual atmosphere that he wanted to bring into the collection. The release gave him an opportunity to explore a different direction and draw from a part of his personal interests.
