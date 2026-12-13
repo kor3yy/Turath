@@ -2,15 +2,10 @@
 title: "Razi: The Art of Versatility"
 pubDate: 2026-08-03
 description: "From hard-hitting trap to genre-defying artistry — how Toronto's Razi built a career defined by constant evolution."
-thumbnail: "/images/tttrazi.jpg"
+thumbnail: "/images/dundas.jpg"
 ---
 
 Few artists develop as dramatically as Razi. Originally performing under the moniker 2x Smokie, the Toronto, Ontario artist has built a reputation by refusing to remain in one lane. Since beginning his musical journey, Razi has consistently reinvented both his sound and artistic identity, evolving from hard-hitting trap records to emotionally driven melodic music, R&B, house, Afrobeats, and multilingual performances. Throughout every era of his career, one quality has remained constant: versatility.
-
-<figure>
-  <img src="/images/dundas.jpg" alt="Razi at Sankofa Square" />
-  <figcaption>Razi at Sankofa Square (formerly Yonge-Dundas Square) in downtown Toronto.</figcaption>
-</figure>
 
 Unlike much of Toronto's modern rap scene, which often centers on drill production and themes of violence, survival, and street life, Razi has always approached music differently. While he occasionally explored similar aesthetics and themes early in his career, his focus quickly shifted toward themes of ambition, luxury, personal growth, emotional vulnerability, culture, and self-reflection. His music has become known for its carefully selected production, increasingly sophisticated lyricism, and an ability to move effortlessly between genres without sacrificing authenticity.
 
