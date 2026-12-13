@@ -19,6 +19,8 @@ Farah, sister of Leen. For being the sister of my favourite lost soul, my guardi
 
 My mother. 
 
+My cousin Saif.
+
 My great uncle Ahmad, my great uncle Harb & my uncle Zain. Allah yrhamkom.
 
 Gizelle. For every moral, every lesson, and every piece of wisdom you taught me. Without you being there for me and pushing me throughout all these years, I don't know if any of this would have ever come out of me if it wasn't for you being there. I love you with my entire soul. You'll never understand the capacity of love and I have for you.
@@ -32,7 +34,9 @@ Toren Berios. For the creative mind, and the humour we share. That studio in Mis
 
 Bianca Morelli. For being one of my biggest inspirations. I love you. You're great and utterly divine. For reminding me that beauty exists both within a person and in the way they make others feel. Your influence will always live within me and mean the world to me.
 
-Hashim. Omar Aljokhadar. Gassan AlKurdi. M.M. Nabulsi. Azooz. Eissa Rehan. Persian Boy. Idris. Kenshi & Rocky. Waleed Musa. Sabir Hirsi. Baby Draco.
+Ariah Karma. For always advising, making me laugh & being an influence.
+
+Savia Ashby. Hashim. Omar Aljokhadar. Gassan AlKurdi. M.M. Nabulsi. Azooz. Eissa Rehan. Persian Boy. Idris. Kenshi & Rocky. Waleed Musa. Sabir Hirsi. Baby Draco.
 
 Influenced by the works and artistry of: Madonna Ciccone, Christopher Breaux, Aubrey Graham, Rakim Mayers, Solána Imani Rowe, Bill Kapri. Sami Hamed, Jacques Webber II, Jahron Brathwaite, Rakim Allen, Josiah Ramel, Calvin Scruby, Toren Berios, Killaxbeats, Mohamed Salama, Ibrahim Skaik, Abel Tesfaye, Nayvadius Cash, Tyler-Justin Sharpe, Laith Hasan, Miles McCollum, Razi Derrick, and Tione Merritt.
 
