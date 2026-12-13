@@ -2,7 +2,7 @@
 title: "Impegnarsi: An Italian Inspired Streetwear Capsule"
 pubDate: 2026-11-28
 description: "An exploration of identity, ambition, culture and the journey behind Nafez Shaath's Impegnarsi. From Canada locally, to worldwide recognition internationally."
-thumbnail: "/images/IMG_5303.jpg"
+thumbnail: "/images/IMG_5303(1).jpg"
 ---
 
 ## THE MEANING BEHIND THE NAME
