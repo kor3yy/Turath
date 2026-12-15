@@ -13,22 +13,22 @@
 
     <main class="archive-stage">
       <button class="navigation-arrow previous" id="previous-album" type="button" aria-label="Previous album">
-        <span>←</span>
+        <span></span>
       </button>
 
       <section class="album-display">
-        <div class="album-frame" id="album-frame">
-          <video id="archive-video-a" class="archive-video is-active" autoplay muted loop playsinline preload="auto" crossorigin="anonymous"></video>
-          <video id="archive-video-b" class="archive-video" autoplay muted loop playsinline preload="none" crossorigin="anonymous"></video>
+        <div class="album-frame">
+          <video id="archive-video-a" class="archive-video is-active" muted loop playsinline preload="auto" crossorigin="anonymous"></video>
+          <video id="archive-video-b" class="archive-video" muted loop playsinline preload="none" crossorigin="anonymous"></video>
         </div>
 
         <div class="album-caption">
-          <h2 id="album-title">7220 Deluxe</h2>
+          <h2 id="album-title">loading archives</h2>
         </div>
       </section>
 
       <button class="navigation-arrow next" id="next-album" type="button" aria-label="Next album">
-        <span>→</span>
+        <span></span>
       </button>
     </main>
 
@@ -42,9 +42,7 @@
       <h2>moodboard</h2>
     </header>
 
-    <div class="moodboard-space">
-      <!-- Your mood board content will go here. -->
-    </div>
+    <div class="moodboard-space"></div>
   </section>
 </div>
 
@@ -110,6 +108,7 @@
   const videoB = document.querySelector('#archive-video-b');
   const title = document.querySelector('#album-title');
   const canvas = document.querySelector('#ambient-background');
+  const hero = document.querySelector('#archive-hero');
   const context = canvas.getContext('2d');
 
   let activeVideo = videoA;
@@ -132,15 +131,18 @@
 
   function resizeCanvas() {
     const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-    canvas.width = Math.round(window.innerWidth * ratio);
-    canvas.height = Math.round(window.innerHeight * ratio);
+    const bounds = hero.getBoundingClientRect();
+
+    canvas.width = Math.round(bounds.width * ratio);
+    canvas.height = Math.round(bounds.height * ratio);
   }
 
   function updateBackground(timestamp) {
     if (
       timestamp - lastBackgroundFrame > 100 &&
       activeVideo.readyState >= 2 &&
-      activeVideo.videoWidth > 0
+      activeVideo.videoWidth > 0 &&
+      canvas.width > 0
     ) {
       lastBackgroundFrame = timestamp;
 
@@ -167,7 +169,7 @@
           0, 0, canvas.width, canvas.height
         );
       } catch (error) {
-        // Retain the previous background frame if sampling fails.
+        // CORS must permit canvas access for the ambient background.
       }
     }
 
@@ -183,41 +185,63 @@
     }, 150);
   }
 
+  function prepareVideo(video, album, version) {
+    return new Promise((resolve, reject) => {
+      let finished = false;
+
+      const cleanup = () => {
+        video.removeEventListener('canplay', onReady);
+        video.removeEventListener('error', onError);
+      };
+
+      const onReady = () => {
+        if (finished || version !== requestVersion) return;
+
+        finished = true;
+        cleanup();
+        resolve();
+      };
+
+      const onError = () => {
+        if (finished) return;
+
+        finished = true;
+        cleanup();
+        reject(new Error(`Unable to load ${album.file}`));
+      };
+
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+
+      video.addEventListener('canplay', onReady);
+      video.addEventListener('error', onError);
+
+      // Attach listeners BEFORE assigning the source.
+      video.src = getVideoURL(album);
+      video.load();
+    });
+  }
+
   async function selectAlbum(index) {
     currentIndex = (index + shuffledAlbums.length) % shuffledAlbums.length;
 
     const album = shuffledAlbums[currentIndex];
     const version = ++requestVersion;
 
-    standbyVideo.pause();
-    standbyVideo.removeAttribute('src');
-    standbyVideo.load();
+    try {
+      await prepareVideo(standbyVideo, album, version);
 
-    standbyVideo.src = getVideoURL(album);
-    standbyVideo.load();
-
-    const onReady = async () => {
       if (version !== requestVersion) return;
 
-      standbyVideo.removeEventListener('canplay', onReady);
-
-      const previousVideo = activeVideo;
-
-      // Pause the current video before starting the next one.
-      previousVideo.pause();
-
-      try {
-        await standbyVideo.play();
-      } catch (error) {
-        // Keep the previous frame visible if playback cannot start.
-        previousVideo.play().catch(() => {});
-        return;
-      }
+      await standbyVideo.play();
 
       if (version !== requestVersion) {
         standbyVideo.pause();
         return;
       }
+
+      const previousVideo = activeVideo;
 
       standbyVideo.classList.add('is-active');
       previousVideo.classList.remove('is-active');
@@ -227,7 +251,6 @@
 
       updateTitle(album);
 
-      // Release the old video after the visual transition.
       window.setTimeout(() => {
         if (version !== requestVersion) return;
 
@@ -235,33 +258,35 @@
         standbyVideo.removeAttribute('src');
         standbyVideo.load();
       }, 450);
-    };
 
-    standbyVideo.addEventListener('canplay', onReady);
-
-    standbyVideo.addEventListener('error', () => {
-      if (version !== requestVersion) return;
-      console.error(`Could not load album video: ${album.file}`);
-    }, { once: true });
+    } catch (error) {
+      if (version === requestVersion) {
+        console.error('Album video failed:', album.file, error);
+      }
+    }
   }
 
-  function loadFirstAlbum() {
+  async function loadFirstAlbum() {
     const album = shuffledAlbums[0];
     const version = ++requestVersion;
 
-    activeVideo.src = getVideoURL(album);
-    activeVideo.load();
+    try {
+      await prepareVideo(activeVideo, album, version);
 
-    activeVideo.addEventListener('canplay', async () => {
       if (version !== requestVersion) return;
 
-      try {
-        await activeVideo.play();
-        updateTitle(album);
-      } catch (error) {
-        console.error('Could not start the first album video.', error);
+      await activeVideo.play();
+
+      if (version !== requestVersion) return;
+
+      updateTitle(album);
+
+    } catch (error) {
+      if (version === requestVersion) {
+        title.textContent = 'unable to load album';
+        console.error('First album failed:', album.file, error);
       }
-    }, { once: true });
+    }
   }
 
   document
@@ -313,7 +338,7 @@
     color: #f0ede7;
   }
 
-  /* FIRST SECTION — ALBUM ARCHIVES */
+  /* ALBUM ARCHIVES */
 
   .archive-hero {
     position: relative;
@@ -330,18 +355,19 @@
 
   #ambient-background {
     position: absolute;
-    z-index: -3;
+    z-index: 0;
     inset: -12%;
     width: 124%;
     height: 124%;
     filter: blur(90px) saturate(1.55) brightness(0.62);
     opacity: 0.9;
     transform: scale(1.12);
+    pointer-events: none;
   }
 
   .background-overlay {
     position: absolute;
-    z-index: -2;
+    z-index: 1;
     inset: 0;
     pointer-events: none;
     background:
@@ -359,7 +385,7 @@
     left: 0;
     width: 100%;
     text-align: center;
-    z-index: 5;
+    z-index: 3;
   }
 
   .archives-header h1 {
@@ -373,6 +399,7 @@
 
   .archive-stage {
     position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -441,6 +468,8 @@
     opacity: 0;
   }
 
+  /* NAVIGATION */
+
   .navigation-arrow {
     position: absolute;
     top: 50%;
@@ -461,10 +490,19 @@
   }
 
   .navigation-arrow span {
-    font-family: Arial, sans-serif;
-    font-size: 38px;
-    font-weight: 200;
-    line-height: 1;
+    display: block;
+    width: 15px;
+    height: 15px;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+  }
+
+  .navigation-arrow.previous span {
+    transform: rotate(-135deg);
+  }
+
+  .navigation-arrow.next span {
+    transform: rotate(45deg);
   }
 
   .navigation-arrow:hover {
@@ -487,8 +525,11 @@
     transform: translate(4px, -50%);
   }
 
+  /* SCROLL INDICATOR */
+
   .scroll-indicator {
     position: absolute;
+    z-index: 3;
     bottom: 25px;
     left: 50%;
     transform: translateX(-50%);
@@ -515,7 +556,7 @@
     }
   }
 
-  /* SECOND SECTION — MOOD BOARD */
+  /* MOODBOARD */
 
   .moodboard-section {
     position: relative;
@@ -597,7 +638,8 @@
     }
 
     .navigation-arrow span {
-      font-size: 27px;
+      width: 12px;
+      height: 12px;
     }
 
     .navigation-arrow.previous {
