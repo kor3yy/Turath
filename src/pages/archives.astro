@@ -7,8 +7,8 @@ const videos = [
   { file: '7220.mp4', title: '7220' },
   { file: 'PlanA.mp4', title: 'Plan A' },
   { file: 'almost healed-compressed.mp4', title: 'Almost Healed' },
-  { file: 'aternal etake.mp4', title: 'Eternal Etake' },
-  { file: 'atlonglastasap.mp4', title: 'At Long Last ASAP' },
+  { file: 'aternal etake.mp4', title: 'Aternal Etake' },
+  { file: 'atlonglastasap.mp4', title: 'At Long Last A$AP' },
   { file: 'bad cameo.mp4', title: 'Bad Cameo' },
   { file: 'bad time-compressed.mp4', title: 'Bad Time' },
   { file: 'bluewaterroad kehlani.mp4', title: 'Blue Water Road' },
@@ -28,53 +28,65 @@ const videos = [
   { file: 'gangstaart2.mp4', title: 'Gangsta Art 2' },
   { file: 'giftncurse.mp4', title: 'Gift N Curse' },
   { file: 'gmfuoffset.mp4', title: 'GMFU' },
-
-  // Add the remaining video filenames here.
-  // Keep the exact spelling and capitalization used in R2.
+  { file: 'hoodieszn.mp4', title: 'Hoodie SZN' },
+  { file: 'itsonlyme.mp4', title: "It's Only Me" },
+  { file: 'just getting started.mp4', title: 'Just Getting Started' },
+  { file: "l'angelo del male.mp4", title: "L'Angelo Del Male" },
+  { file: 'lastdayofsummer.mp4', title: 'Last Day of Summer' },
+  { file: 'maverick.mp4', title: 'Maverick' },
+  { file: 'neverloseme.mp4', title: 'Never Lose Me' },
+  { file: 'one of wun.mp4', title: 'One of Wun' },
+  { file: 'p4.mp4', title: 'P4' },
+  { file: 'pinktapes.mp4', title: 'Pink Tapes' },
+  { file: 'rapgameawful.mp4', title: 'Rap Game Awful' },
+  { file: 'setitoff.mp4', title: 'Set It Off' },
+  { file: 'somedaysimgoodsomedaysimnot.mp4', title: 'Some Days I'm Good, Some Days I'm Not' },
+  { file: 'sos-compressed.mp4', title: 'SOS' },
+  { file: 'stilloverit.mp4', title: 'Still Over It' },
+  { file: 'take care.mp4', title: 'Take Care' },
+  { file: 'thankgod.mp4', title: 'Thank God' },
+  { file: 'theyjustaintyou.mp4', title: 'They Just Ain't You' },
+  { file: 'tooyoungtobesad.mp4', title: 'Too Young to Be Sad' },
+  { file: 'true2myself.mp4', title: 'True 2 Myself' },
+  { file: 'umademeast4r-compressed.mp4', title: 'U Made Me a Star' },
+  { file: 'utopia.mp4', title: 'Utopia' },
+  { file: 'views.mp4', title: 'Views' },
+  { file: 'wasteland.mp4', title: 'Wasteland' },
+  { file: 'weloveyoutecca2-compressed.mp4', title: 'We Love You Tecca 2' },
+  { file: 'wheniwasdead.mp4', title: 'When I Was Dead' },
+  { file: 'whoisnardowick.mp4', title: 'Who Is Nardo Wick' },
+  { file: 'xperiment.mp4', title: 'Xperiment' },
+  { file: 'young genius.mp4', title: 'Young Genius' },
 ];
 
-const layouts = [
-  'tile-wide',
-  'tile-tall',
-  'tile-small',
-  'tile-large',
-  'tile-medium',
-  'tile-small',
-  'tile-tall',
-  'tile-wide',
-];
-
-const rotations = [
-  'tilt-left',
-  'tilt-right',
-  'tilt-none',
-  'tilt-slight-left',
-  'tilt-slight-right',
-];
+const records = videos.map((video, index) => ({
+  ...video,
+  number: String(index + 1).padStart(2, '0'),
+  url: `${mediaDomain}/${encodeURIComponent(video.file)}`,
+}));
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#111111" />
     <title>archives — turath</title>
     <meta
       name="description"
-      content="An ongoing collection of images, moving pictures, fragments and visual records by Turath."
+      content="An ongoing visual archive by Turath."
     />
   </head>
 
   <body>
     <header class="topbar">
-      <a href="/" class="brand" aria-label="Turath homepage">
-        <img src="/images/favicon1.png" alt="Turath" />
-      </a>
+      <a href="/" class="brand">TURATH</a>
 
-      <nav>
+      <nav aria-label="Main navigation">
         <a href="/">home</a>
         <a href="/about">about</a>
+        <a href="/archives" aria-current="page">archives</a>
       </nav>
 
       <span class="topbar-label">INDEPENDENT VISUAL ARCHIVE</span>
@@ -90,23 +102,17 @@ const rotations = [
         <h1>archives<span>.</span></h1>
 
         <div class="intro-bottom">
-          <p>
-            Fragments, memories, moving images and things worth keeping.
-          </p>
-          <span>{videos.length.toString().padStart(2, '0')} RECORDS LOADED</span>
+          <p>Fragments, memories, moving images and things worth keeping.</p>
+          <span>{records.length} RECORDS</span>
         </div>
       </section>
 
       <div class="archive-rule"></div>
 
-      <section class="gallery" aria-label="Visual archive">
-        {videos.map((video, index) => (
+      <section class="gallery" id="archive-gallery" aria-label="Visual archive">
+        {records.map((video) => (
           <button
-            class:list={[
-              'archive-tile',
-              layouts[index % layouts.length],
-              rotations[index % rotations.length],
-            ]}
+            class="archive-tile"
             type="button"
             aria-label={`Reveal ${video.title}`}
             aria-pressed="false"
@@ -115,32 +121,25 @@ const rotations = [
             <span class="tile-inner">
               <video
                 class="tile-media"
-                src={`${mediaDomain}/${encodeURIComponent(video.file)}`}
-                autoplay
+                data-src={video.url}
                 muted
                 loop
                 playsinline
-                preload="metadata"
+                preload="none"
                 tabindex="-1"
                 aria-hidden="true"
               ></video>
 
-              <span class="tile-shade"></span>
-
-              <span class="tile-index">
-                {(index + 1).toString().padStart(2, '0')}
-              </span>
+              <span class="tile-index">{video.number}</span>
+              <span class="tile-hint">CLICK TO REVEAL</span>
 
               <span class="tile-copy">
                 <span class="tile-copy-small">TURATH ARCHIVE</span>
                 <span class="tile-title">{video.title}</span>
-                <span class="tile-copy-bottom">
-                  <span>VISUAL RECORD</span>
-                  <span>↗</span>
-                </span>
+                <span class="tile-copy-bottom">VISUAL RECORD</span>
               </span>
 
-              <span class="tile-hint">CLICK TO REVEAL</span>
+              <span class="tile-error">VIDEO UNAVAILABLE</span>
             </span>
           </button>
         ))}
@@ -154,46 +153,77 @@ const rotations = [
     </main>
 
     <script>
-      const tiles = document.querySelectorAll<HTMLButtonElement>(
-        '[data-archive-tile]'
-      );
+      const gallery = document.querySelector<HTMLElement>('#archive-gallery');
 
-      tiles.forEach((tile) => {
-        tile.addEventListener('click', () => {
-          const flipped = tile.classList.toggle('is-flipped');
-          tile.setAttribute('aria-pressed', String(flipped));
-        });
-      });
+      if (gallery) {
+        const tiles = Array.from(
+          gallery.querySelectorAll<HTMLButtonElement>('[data-archive-tile]')
+        );
 
-      const videos = document.querySelectorAll<HTMLVideoElement>(
-        '.tile-media'
-      );
+        // Shuffle the visual order while keeping every record.
+        for (let i = tiles.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
+        }
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            const video = entry.target as HTMLVideoElement;
+        tiles.forEach((tile) => gallery.appendChild(tile));
 
-            if (entry.isIntersecting) {
-              video.play().catch(() => {});
-            } else {
-              video.pause();
-            }
+        // Flip interaction.
+        tiles.forEach((tile) => {
+          tile.addEventListener('click', () => {
+            const flipped = tile.classList.toggle('is-flipped');
+            tile.setAttribute('aria-pressed', String(flipped));
           });
-        },
-        { rootMargin: '250px 0px', threshold: 0.01 }
-      );
+        });
 
-      videos.forEach((video) => observer.observe(video));
+        // Load videos only when they approach the viewport.
+        const videoObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const video = entry.target as HTMLVideoElement;
+              const tile = video.closest('.archive-tile');
+
+              if (entry.isIntersecting) {
+                if (!video.src && video.dataset.src) {
+                  video.src = video.dataset.src;
+                  video.load();
+                }
+
+                video.play().catch(() => {
+                  // Playback can be retried when the video re-enters view.
+                });
+              } else {
+                video.pause();
+              }
+            });
+          },
+          {
+            rootMargin: '500px 0px',
+            threshold: 0.01,
+          }
+        );
+
+        tiles.forEach((tile) => {
+          const video = tile.querySelector<HTMLVideoElement>('.tile-media');
+
+          if (video) {
+            video.muted = true;
+            video.addEventListener('error', () => {
+              tile.classList.add('video-error');
+            });
+            videoObserver.observe(video);
+          }
+        });
+      }
     </script>
 
     <style>
       :root {
         color-scheme: dark;
-        --archive-bg: #111;
+        --archive-bg: #111111;
         --archive-text: #e9e6df;
         --archive-muted: #77746e;
-        --archive-line: rgba(233, 230, 223, 0.19);
+        --archive-line: rgba(233, 230, 223, 0.18);
       }
 
       * {
@@ -219,36 +249,33 @@ const rotations = [
       }
 
       .topbar {
-        min-height: 76px;
-        padding: 0 5vw;
+        min-height: 72px;
+        padding: 0 4vw;
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 24px;
         border-bottom: 1px solid var(--archive-line);
       }
 
-      .brand img {
-        width: 39px;
-        height: 39px;
-        object-fit: contain;
+      .brand {
+        font-family: monospace;
+        font-size: 13px;
+        letter-spacing: 0.16em;
       }
 
       .topbar nav {
         display: flex;
-        gap: 28px;
-        font-size: 11px;
+        align-items: center;
+        gap: 26px;
+        font-family: monospace;
+        font-size: 10px;
+        letter-spacing: 0.13em;
         text-transform: uppercase;
-        letter-spacing: 0.14em;
       }
 
-      .topbar nav a,
-      .archive-footer a {
-        transition: opacity 0.2s ease;
-      }
-
-      .topbar nav a:hover,
-      .archive-footer a:hover {
-        opacity: 0.55;
+      .topbar nav a[aria-current="page"] {
+        color: var(--archive-muted);
       }
 
       .topbar-label {
@@ -259,13 +286,13 @@ const rotations = [
       }
 
       main {
-        width: min(1500px, 100%);
+        width: 100%;
         margin: 0 auto;
-        padding: 0 5vw;
+        padding: 0 4vw;
       }
 
       .intro {
-        padding: clamp(70px, 12vw, 160px) 0 45px;
+        padding: clamp(65px, 10vw, 130px) 0 38px;
       }
 
       .intro-top,
@@ -274,16 +301,16 @@ const rotations = [
         justify-content: space-between;
         align-items: center;
         gap: 20px;
+        color: var(--archive-muted);
         font-family: monospace;
         font-size: 9px;
         letter-spacing: 0.13em;
-        color: var(--archive-muted);
       }
 
       .intro h1 {
-        margin: 30px 0 20px -8px;
+        margin: 28px 0 22px -7px;
         font-family: "Courier New", monospace;
-        font-size: clamp(76px, 15vw, 190px);
+        font-size: clamp(76px, 14vw, 180px);
         font-weight: 400;
         letter-spacing: -0.105em;
         line-height: 0.9;
@@ -296,55 +323,53 @@ const rotations = [
       .intro-bottom p {
         max-width: 390px;
         margin: 0;
+        color: var(--archive-text);
         font-family: Georgia, serif;
         font-size: clamp(13px, 1.5vw, 17px);
         letter-spacing: 0;
         line-height: 1.6;
-        color: var(--archive-text);
       }
 
       .archive-rule {
         height: 1px;
+        margin-bottom: 24px;
         background: var(--archive-line);
-        margin-bottom: 75px;
       }
 
+      /* Every record uses the exact same square footprint. */
       .gallery {
         display: grid;
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        grid-auto-flow: dense;
-        grid-auto-rows: 48px;
-        gap: clamp(17px, 3vw, 42px);
-        align-items: center;
-        padding-bottom: 120px;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 3px;
+        align-items: start;
+        padding-bottom: 90px;
       }
 
       .archive-tile {
         position: relative;
         display: block;
         width: 100%;
-        height: 100%;
+        aspect-ratio: 1 / 1;
         min-width: 0;
         padding: 0;
-        overflow: visible;
+        overflow: hidden;
         border: 0;
-        background: transparent;
+        border-radius: 0;
+        background: #242321;
         color: inherit;
         cursor: pointer;
-        perspective: 1200px;
+        perspective: 1000px;
         -webkit-tap-highlight-color: transparent;
       }
 
       .tile-inner {
-        position: relative;
+        position: absolute;
+        inset: 0;
         display: block;
-        width: 100%;
-        height: 100%;
         overflow: hidden;
         background: #242321;
         transform-style: preserve-3d;
-        transition: transform 850ms cubic-bezier(0.2, 0.75, 0.2, 1);
-        backface-visibility: hidden;
+        transition: transform 750ms cubic-bezier(0.2, 0.75, 0.2, 1);
       }
 
       .archive-tile.is-flipped .tile-inner {
@@ -354,53 +379,40 @@ const rotations = [
       .tile-media {
         position: absolute;
         inset: 0;
+        display: block;
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transform: translateZ(1px);
-        transition: filter 850ms ease, transform 850ms ease;
+        background: #242321;
         backface-visibility: hidden;
       }
 
+      /* Counter-rotate the media so it remains visible on the reverse side. */
       .archive-tile.is-flipped .tile-media {
         transform: rotateY(180deg) scaleX(-1);
-        filter: invert(1) blur(8px) brightness(0.65);
+        filter: invert(1) blur(7px) brightness(0.7);
       }
 
-      .tile-shade {
+      .tile-index,
+      .tile-hint {
         position: absolute;
-        inset: 0;
+        z-index: 2;
+        color: rgba(255, 255, 255, 0.9);
+        font-family: monospace;
+        font-size: 9px;
+        letter-spacing: 0.1em;
         pointer-events: none;
-        background: linear-gradient(
-          180deg,
-          rgba(0, 0, 0, 0.16),
-          transparent 35%,
-          rgba(0, 0, 0, 0.35)
-        );
-        transition: opacity 500ms ease;
       }
 
       .tile-index {
-        position: absolute;
-        top: 13px;
-        left: 14px;
-        z-index: 2;
-        font-family: monospace;
-        font-size: 10px;
-        letter-spacing: 0.1em;
-        color: white;
+        top: 10px;
+        left: 11px;
       }
 
       .tile-hint {
-        position: absolute;
-        right: 13px;
-        bottom: 13px;
-        z-index: 2;
-        font-family: monospace;
+        right: 11px;
+        bottom: 10px;
         font-size: 8px;
-        letter-spacing: 0.12em;
-        color: rgba(255, 255, 255, 0.8);
-        transition: opacity 250ms ease;
       }
 
       .tile-copy {
@@ -409,24 +421,24 @@ const rotations = [
         z-index: 3;
         display: flex;
         flex-direction: column;
-        justify-content: center;
         align-items: center;
-        gap: 13px;
-        padding: 20px;
+        justify-content: center;
+        gap: 12px;
+        padding: 14px;
         opacity: 0;
         transform: rotateY(180deg);
         backface-visibility: hidden;
         text-align: center;
-        transition: opacity 450ms ease 250ms;
+        pointer-events: none;
+        transition: opacity 350ms ease 180ms;
       }
 
       .archive-tile.is-flipped .tile-copy {
         opacity: 1;
       }
 
-      .archive-tile.is-flipped .tile-hint,
       .archive-tile.is-flipped .tile-index,
-      .archive-tile.is-flipped .tile-shade {
+      .archive-tile.is-flipped .tile-hint {
         opacity: 0;
       }
 
@@ -439,66 +451,33 @@ const rotations = [
 
       .tile-title {
         font-family: Georgia, serif;
-        font-size: clamp(19px, 3vw, 35px);
+        font-size: clamp(16px, 2vw, 29px);
         font-weight: 400;
+        line-height: 1.15;
       }
 
-      .tile-copy-bottom {
+      .tile-error {
         position: absolute;
-        right: 15px;
-        bottom: 14px;
-        left: 15px;
+        inset: 0;
+        z-index: 4;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        background: #242321;
+        color: #aaa49a;
+        font-family: monospace;
+        font-size: 9px;
+        letter-spacing: 0.12em;
+        text-align: center;
+      }
+
+      .archive-tile.video-error .tile-error {
         display: flex;
-        justify-content: space-between;
-      }
-
-      .tile-wide {
-        grid-column: span 7;
-        grid-row: span 6;
-      }
-
-      .tile-tall {
-        grid-column: span 4;
-        grid-row: span 8;
-      }
-
-      .tile-small {
-        grid-column: span 4;
-        grid-row: span 5;
-      }
-
-      .tile-large {
-        grid-column: span 8;
-        grid-row: span 8;
-      }
-
-      .tile-medium {
-        grid-column: span 5;
-        grid-row: span 6;
-      }
-
-      .tilt-left {
-        transform: rotate(-1.4deg);
-      }
-
-      .tilt-right {
-        transform: rotate(1.3deg);
-      }
-
-      .tilt-slight-left {
-        transform: rotate(-0.7deg);
-      }
-
-      .tilt-slight-right {
-        transform: rotate(0.7deg);
-      }
-
-      .tilt-none {
-        transform: rotate(0);
       }
 
       .archive-footer {
-        min-height: 90px;
+        min-height: 85px;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -510,22 +489,37 @@ const rotations = [
         letter-spacing: 0.12em;
       }
 
-      @media (max-width: 760px) {
+      @media (max-width: 900px) {
+        .gallery {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 600px) {
         .topbar {
-          min-height: 65px;
-          padding: 0 6vw;
+          min-height: 62px;
+          padding: 0 5vw;
         }
 
         .topbar-label {
           display: none;
         }
 
+        .topbar nav {
+          gap: 17px;
+          font-size: 9px;
+        }
+
         main {
-          padding: 0 6vw;
+          padding: 0 5vw;
         }
 
         .intro {
-          padding-top: 100px;
+          padding-top: 90px;
+        }
+
+        .intro h1 {
+          font-size: 22vw;
         }
 
         .intro-top,
@@ -538,70 +532,33 @@ const rotations = [
         }
 
         .intro-bottom p {
-          max-width: 230px;
-        }
-
-        .archive-rule {
-          margin-bottom: 45px;
+          max-width: 220px;
         }
 
         .gallery {
-          grid-template-columns: repeat(6, minmax(0, 1fr));
-          grid-auto-rows: 38px;
-          gap: 22px 13px;
-          padding-bottom: 80px;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 3px;
+          padding-bottom: 65px;
         }
 
-        .tile-wide,
-        .tile-large {
-          grid-column: span 6;
-          grid-row: span 6;
+        .tile-hint {
+          font-size: 7px;
         }
 
-        .tile-tall {
-          grid-column: span 3;
-          grid-row: span 7;
-        }
-
-        .tile-small {
-          grid-column: span 3;
-          grid-row: span 5;
-        }
-
-        .tile-medium {
-          grid-column: span 3;
-          grid-row: span 6;
+        .tile-title {
+          font-size: clamp(13px, 4vw, 20px);
         }
 
         .archive-footer {
           flex-wrap: wrap;
-          padding: 22px 0;
+          padding: 20px 0;
           font-size: 8px;
         }
       }
 
-      @media (max-width: 430px) {
-        .topbar nav {
-          gap: 17px;
-          font-size: 9px;
-        }
-
-        .intro h1 {
-          font-size: 23vw;
-        }
-
-        .intro-bottom p {
-          max-width: 190px;
-          font-size: 12px;
-        }
-
+      @media (max-width: 380px) {
         .gallery {
-          gap: 17px 10px;
-        }
-
-        .tile-wide,
-        .tile-large {
-          grid-column: span 6;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
 
