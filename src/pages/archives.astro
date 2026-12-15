@@ -19,7 +19,8 @@
       <section class="album-display">
         <div class="album-frame">
           <video id="archive-video-a" class="archive-video is-active" muted loop playsinline preload="auto" crossorigin="anonymous"></video>
-          <video id="archive-video-b" class="archive-video" muted loop playsinline preload="none" crossorigin="anonymous"></video>
+          <video id="archive-video-b" class="archive-video" muted loop playsinline preload="auto" crossorigin="anonymous"></video>
+          <video id="archive-video-c" class="archive-video preloader" muted loop playsinline preload="auto" crossorigin="anonymous"></video>
         </div>
 
         <div class="album-caption">
@@ -106,6 +107,7 @@
 
   const videoA = document.querySelector('#archive-video-a');
   const videoB = document.querySelector('#archive-video-b');
+  const videoC = document.querySelector('#archive-video-c');
   const title = document.querySelector('#album-title');
   const canvas = document.querySelector('#ambient-background');
   const hero = document.querySelector('#archive-hero');
@@ -113,9 +115,14 @@
 
   let activeVideo = videoA;
   let standbyVideo = videoB;
-  let currentIndex = 0;
-  let requestVersion = 0;
+  let preloadVideo = videoC;
+
+  let displayedIndex = 0;
+  let desiredIndex = 0;
+  let navigationBusy = false;
   let lastBackgroundFrame = 0;
+
+  const loadTokens = new WeakMap();
 
   const shuffledAlbums = [...albums];
 
@@ -123,6 +130,10 @@
     const j = Math.floor(Math.random() * (i + 1));
     [shuffledAlbums[i], shuffledAlbums[j]] =
       [shuffledAlbums[j], shuffledAlbums[i]];
+  }
+
+  function wrapIndex(index) {
+    return (index + shuffledAlbums.length) % shuffledAlbums.length;
   }
 
   function getVideoURL(album) {
@@ -139,7 +150,7 @@
 
   function updateBackground(timestamp) {
     if (
-      timestamp - lastBackgroundFrame > 100 &&
+      timestamp - lastBackgroundFrame > 65 &&
       activeVideo.readyState >= 2 &&
       activeVideo.videoWidth > 0 &&
       canvas.width > 0
@@ -169,7 +180,7 @@
           0, 0, canvas.width, canvas.height
         );
       } catch (error) {
-        // CORS must permit canvas access for the ambient background.
+        // Cross-origin canvas access requires the R2 CORS policy.
       }
     }
 
@@ -182,120 +193,204 @@
     window.setTimeout(() => {
       title.textContent = album.title;
       title.classList.remove('changing');
-    }, 150);
+    }, 100);
   }
 
-  function prepareVideo(video, album, version) {
+  function loadVideo(video, album) {
+    const existingFile = video.dataset.albumFile;
+
+    if (
+      existingFile === album.file &&
+      video.readyState >= 3
+    ) {
+      return Promise.resolve();
+    }
+
+    const token = (loadTokens.get(video) || 0) + 1;
+    loadTokens.set(video, token);
+
     return new Promise((resolve, reject) => {
       let finished = false;
 
       const cleanup = () => {
         video.removeEventListener('canplay', onReady);
         video.removeEventListener('error', onError);
+        window.clearTimeout(timeout);
+      };
+
+      const finish = (callback, value) => {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        callback(value);
       };
 
       const onReady = () => {
-        if (finished || version !== requestVersion) return;
+        if (loadTokens.get(video) !== token) {
+          finish(resolve);
+          return;
+        }
 
-        finished = true;
-        cleanup();
-        resolve();
+        finish(resolve);
       };
 
       const onError = () => {
-        if (finished) return;
-
-        finished = true;
-        cleanup();
-        reject(new Error(`Unable to load ${album.file}`));
+        finish(reject, new Error(`Unable to load ${album.file}`));
       };
+
+      const timeout = window.setTimeout(() => {
+        finish(reject, new Error(`Timed out loading ${album.file}`));
+      }, 30000);
 
       video.pause();
       video.removeAttribute('src');
       video.load();
 
+      video.dataset.albumFile = album.file;
+
       video.addEventListener('canplay', onReady);
       video.addEventListener('error', onError);
 
-      // Attach listeners BEFORE assigning the source.
       video.src = getVideoURL(album);
       video.load();
+
+      if (video.readyState >= 3) {
+        onReady();
+      }
     });
   }
 
-  async function selectAlbum(index) {
-    currentIndex = (index + shuffledAlbums.length) % shuffledAlbums.length;
+  function preloadNextAlbum() {
+    const nextIndex = wrapIndex(displayedIndex + 1);
+    const nextAlbum = shuffledAlbums[nextIndex];
 
-    const album = shuffledAlbums[currentIndex];
-    const version = ++requestVersion;
+    if (preloadVideo.dataset.albumFile === nextAlbum.file) {
+      return;
+    }
+
+    loadVideo(preloadVideo, nextAlbum).catch(() => {
+      // Navigation still works if preloading fails.
+    });
+  }
+
+  async function processNavigation() {
+    if (navigationBusy) return;
+
+    navigationBusy = true;
 
     try {
-      await prepareVideo(standbyVideo, album, version);
+      while (displayedIndex !== desiredIndex) {
+        const targetIndex = desiredIndex;
+        const targetAlbum = shuffledAlbums[targetIndex];
 
-      if (version !== requestVersion) return;
+        const usingPreloadedVideo =
+          preloadVideo.dataset.albumFile === targetAlbum.file;
 
-      await standbyVideo.play();
+        const targetVideo = usingPreloadedVideo
+          ? preloadVideo
+          : standbyVideo;
 
-      if (version !== requestVersion) {
-        standbyVideo.pause();
-        return;
+        try {
+          await loadVideo(targetVideo, targetAlbum);
+
+          // If another click happened during loading, skip this selection.
+          if (targetIndex !== desiredIndex) continue;
+
+          await targetVideo.play();
+
+          if (targetIndex !== desiredIndex) {
+            targetVideo.pause();
+            continue;
+          }
+
+          const previousActive = activeVideo;
+
+          targetVideo.classList.remove('preloader');
+          targetVideo.classList.add('is-active');
+
+          previousActive.classList.remove('is-active');
+
+          activeVideo = targetVideo;
+          displayedIndex = targetIndex;
+
+          // Rotate the video elements so the old one can become the standby.
+          if (usingPreloadedVideo) {
+            const oldStandby = standbyVideo;
+            standbyVideo = previousActive;
+            preloadVideo = oldStandby;
+          } else {
+            standbyVideo = previousActive;
+          }
+
+          updateTitle(targetAlbum);
+
+          // Give the transition time to finish before releasing the old video.
+          window.setTimeout(() => {
+            if (standbyVideo !== previousActive) return;
+
+            standbyVideo.pause();
+            standbyVideo.removeAttribute('src');
+            delete standbyVideo.dataset.albumFile;
+            standbyVideo.load();
+          }, 450);
+
+          preloadVideo.classList.add('preloader');
+
+          preloadNextAlbum();
+
+        } catch (error) {
+          if (targetIndex === desiredIndex) {
+            console.error('Album video failed:', targetAlbum.file, error);
+            title.textContent = 'unable to load album';
+          }
+          break;
+        }
       }
+    } finally {
+      navigationBusy = false;
 
-      const previousVideo = activeVideo;
-
-      standbyVideo.classList.add('is-active');
-      previousVideo.classList.remove('is-active');
-
-      activeVideo = standbyVideo;
-      standbyVideo = previousVideo;
-
-      updateTitle(album);
-
-      window.setTimeout(() => {
-        if (version !== requestVersion) return;
-
-        standbyVideo.pause();
-        standbyVideo.removeAttribute('src');
-        standbyVideo.load();
-      }, 450);
-
-    } catch (error) {
-      if (version === requestVersion) {
-        console.error('Album video failed:', album.file, error);
+      // Catch a click that arrived as navigation was finishing.
+      if (displayedIndex !== desiredIndex) {
+        processNavigation();
       }
     }
   }
 
+  function navigate(direction) {
+    desiredIndex = wrapIndex(desiredIndex + direction);
+
+    // Update the title immediately, without waiting for the video.
+    updateTitle(shuffledAlbums[desiredIndex]);
+
+    processNavigation();
+  }
+
   async function loadFirstAlbum() {
-    const album = shuffledAlbums[0];
-    const version = ++requestVersion;
+    const firstAlbum = shuffledAlbums[0];
 
     try {
-      await prepareVideo(activeVideo, album, version);
-
-      if (version !== requestVersion) return;
-
+      await loadVideo(activeVideo, firstAlbum);
       await activeVideo.play();
 
-      if (version !== requestVersion) return;
+      displayedIndex = 0;
+      desiredIndex = 0;
 
-      updateTitle(album);
+      updateTitle(firstAlbum);
+      preloadNextAlbum();
 
     } catch (error) {
-      if (version === requestVersion) {
-        title.textContent = 'unable to load album';
-        console.error('First album failed:', album.file, error);
-      }
+      title.textContent = 'unable to load album';
+      console.error('First album failed:', firstAlbum.file, error);
     }
   }
 
   document
     .querySelector('#previous-album')
-    .addEventListener('click', () => selectAlbum(currentIndex - 1));
+    .addEventListener('click', () => navigate(-1));
 
   document
     .querySelector('#next-album')
-    .addEventListener('click', () => selectAlbum(currentIndex + 1));
+    .addEventListener('click', () => navigate(1));
 
   document.addEventListener('keydown', (event) => {
     if (
@@ -304,11 +399,11 @@
     ) return;
 
     if (event.key === 'ArrowLeft') {
-      selectAlbum(currentIndex - 1);
+      navigate(-1);
     }
 
     if (event.key === 'ArrowRight') {
-      selectAlbum(currentIndex + 1);
+      navigate(1);
     }
   });
 
@@ -356,13 +451,14 @@
   #ambient-background {
     position: absolute;
     z-index: 0;
-    inset: -12%;
-    width: 124%;
-    height: 124%;
-    filter: blur(90px) saturate(1.55) brightness(0.62);
-    opacity: 0.9;
-    transform: scale(1.12);
+    inset: -15%;
+    width: 130%;
+    height: 130%;
+    filter: blur(85px) saturate(2.25) brightness(1.05) contrast(1.15);
+    opacity: 1;
+    transform: scale(1.08);
     pointer-events: none;
+    transition: filter 0.5s ease;
   }
 
   .background-overlay {
@@ -373,9 +469,9 @@
     background:
       radial-gradient(
         ellipse at center,
-        rgba(0, 0, 0, 0.15) 0%,
-        rgba(0, 0, 0, 0.45) 60%,
-        rgba(0, 0, 0, 0.76) 100%
+        rgba(0, 0, 0, 0.03) 0%,
+        rgba(0, 0, 0, 0.12) 45%,
+        rgba(0, 0, 0, 0.42) 100%
       );
   }
 
@@ -385,7 +481,7 @@
     left: 0;
     width: 100%;
     text-align: center;
-    z-index: 3;
+    z-index: 5;
   }
 
   .archives-header h1 {
@@ -441,11 +537,18 @@
     display: block;
     background: #111;
     opacity: 0;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.38s ease;
+    pointer-events: none;
   }
 
   .archive-video.is-active {
     opacity: 1;
+  }
+
+  .archive-video.preloader {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 
   .album-caption {
@@ -460,7 +563,7 @@
     font-size: 13px;
     font-weight: 400;
     letter-spacing: 0.12em;
-    color: rgba(245, 240, 231, 0.9);
+    color: rgba(245, 240, 231, 0.95);
     transition: opacity 0.18s ease;
   }
 
@@ -477,22 +580,23 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 54px;
-    height: 70px;
+    width: 64px;
+    height: 80px;
     padding: 0;
     border: none;
     outline: none;
     background: transparent;
-    color: rgba(245, 240, 231, 0.68);
+    color: rgba(245, 240, 231, 0.8);
     cursor: pointer;
-    z-index: 5;
-    transition: color 0.25s ease, transform 0.25s ease;
+    z-index: 6;
+    transition: color 0.2s ease, transform 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .navigation-arrow span {
     display: block;
-    width: 15px;
-    height: 15px;
+    width: 16px;
+    height: 16px;
     border-top: 1px solid currentColor;
     border-right: 1px solid currentColor;
   }
@@ -507,6 +611,11 @@
 
   .navigation-arrow:hover {
     color: #fff;
+  }
+
+  .navigation-arrow:active {
+    color: #fff;
+    opacity: 0.65;
   }
 
   .navigation-arrow.previous {
@@ -536,14 +645,14 @@
     width: 1px;
     height: 32px;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.2);
   }
 
   .scroll-indicator span {
     display: block;
     width: 1px;
     height: 14px;
-    background: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.9);
     animation: scroll-pulse 1.8s ease-in-out infinite;
   }
 
@@ -633,8 +742,8 @@
     }
 
     .navigation-arrow {
-      width: 35px;
-      height: 55px;
+      width: 40px;
+      height: 60px;
     }
 
     .navigation-arrow span {
@@ -651,7 +760,7 @@
     }
 
     #ambient-background {
-      filter: blur(65px) saturate(1.45) brightness(0.55);
+      filter: blur(65px) saturate(2.1) brightness(0.95) contrast(1.15);
     }
 
     .moodboard-section {
