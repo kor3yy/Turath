@@ -59,9 +59,8 @@ const videos = [
   { file: 'young genius.mp4', title: 'Young Genius' },
 ];
 
-const records = videos.map((video, index) => ({
+const records = videos.map(video => ({
   ...video,
-  number: String(index + 1).padStart(2, '0'),
   url: `${mediaDomain}/${encodeURIComponent(video.file)}`,
 }));
 ---
@@ -90,71 +89,70 @@ const records = videos.map((video, index) => ({
   <main>
     <section class="intro">
       <div class="intro-top">
-        <span>COLLECTION Nº 001</span>
         <span>AN ONGOING RECORD</span>
+        <span>54 PIECES</span>
       </div>
       <h1>archives<span>.</span></h1>
       <div class="intro-bottom">
         <p>Fragments, memories, moving images and things worth keeping.</p>
-        <span>54 RECORDS</span>
+        <span>EXPLORE THE COLLECTION</span>
       </div>
     </section>
 
-    <section class="experience" aria-label="Interactive visual archive">
-      <div class="ambient" id="ambient"></div>
-      <div class="ambient-shade"></div>
-
-      <div class="carousel-heading">
-        <span>SELECTED RECORD</span>
-        <span id="counter">01 / 54</span>
+    <section class="experience" aria-label="Turath visual archive">
+      <div class="ambient">
+        <video id="ambient-a" muted loop playsinline></video>
+        <video id="ambient-b" muted loop playsinline></video>
+        <div class="ambient-overlay"></div>
       </div>
 
-      <div class="carousel-window" id="carousel">
-        <div class="carousel-track" id="track">
-          {records.map((video, index) => (
-            <button
-              class:list={['record', index === 0 && 'active']}
-              type="button"
-              data-index={index}
-              aria-label={`Select ${video.title}`}
-              aria-pressed={index === 0 ? 'true' : 'false'}
-            >
-              <span class="record-frame">
-                <video
-                  class="record-video"
-                  data-video={video.url}
-                  muted
-                  loop
-                  playsinline
-                  preload="none"
-                  aria-hidden="true"
-                ></video>
-                <span class="record-placeholder">
-                  <span>{video.number}</span>
-                </span>
-                <span class="record-overlay"></span>
-              </span>
-              <span class="record-caption">{video.title}</span>
-              <span class="record-number">{video.number}</span>
-            </button>
-          ))}
-        </div>
+      <div class="experience-top">
+        <span>THE ARCHIVE</span>
+        <span>SCROLL TO EXPLORE</span>
       </div>
 
-      <div class="details">
-        <div>
-          <span class="detail-label">NOW EXPLORING</span>
+      <div class="stack" id="stack">
+        {records.map((record, index) => (
+          <button
+            class="album"
+            type="button"
+            data-index={index}
+            aria-label={`View ${record.title}`}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          >
+            <span class="album-art">
+              <video
+                class="album-video"
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-hidden="true"
+              ></video>
+              <span class="album-loading">TURATH</span>
+              <span class="album-shade"></span>
+            </span>
+            <span class="album-name">{record.title}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="record-info">
+        <div class="record-description">
+          <span class="eyebrow">NOW EXPLORING</span>
           <h2 id="current-title">7220 Deluxe</h2>
+          <p id="current-subtitle">An ongoing visual record.</p>
         </div>
-        <div class="controls">
-          <button type="button" id="previous" aria-label="Previous record">←</button>
-          <button type="button" id="next" aria-label="Next record">→</button>
+
+        <div class="navigation">
+          <button type="button" id="previous" aria-label="Previous album">←</button>
+          <button type="button" id="next" aria-label="Next album">→</button>
         </div>
       </div>
 
-      <div class="bottom-line">
-        <span>SCROLL / DRAG TO EXPLORE</span>
-        <span>ONE RECORD AT A TIME</span>
+      <div class="experience-bottom">
+        <span>MOVE THROUGH THE COLLECTION</span>
+        <span>TURATH — تراث</span>
       </div>
     </section>
 
@@ -166,123 +164,201 @@ const records = videos.map((video, index) => ({
   </main>
 
   <script define:vars={{ records }}>
-    const track = document.querySelector('#track');
-    const carousel = document.querySelector('#carousel');
-    const ambient = document.querySelector('#ambient');
+    const stack = document.querySelector('#stack');
+    const albums = Array.from(document.querySelectorAll('.album'));
     const title = document.querySelector('#current-title');
-    const counter = document.querySelector('#counter');
-    const buttons = Array.from(document.querySelectorAll('.record'));
+    const subtitle = document.querySelector('#current-subtitle');
     const previous = document.querySelector('#previous');
     const next = document.querySelector('#next');
+    const ambientVideos = [
+      document.querySelector('#ambient-a'),
+      document.querySelector('#ambient-b')
+    ];
 
     let current = 0;
-    let activeVideo = null;
+    let ambientIndex = 0;
+    let changeLocked = false;
     let touchStart = 0;
 
-    // Randomize the collection while preserving all 54 records.
-    for (let i = buttons.length - 1; i > 0; i--) {
+    // Randomize the visual order without removing any records.
+    for (let i = albums.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [buttons[i], buttons[j]] = [buttons[j], buttons[i]];
+      [albums[i], albums[j]] = [albums[j], albums[i]];
     }
 
-    buttons.forEach(button => track.appendChild(button));
+    albums.forEach(album => stack.appendChild(album));
 
-    function getRecord(index) {
-      return records[Number(buttons[index].dataset.index)];
+    function wrappedOffset(index) {
+      let offset = index - current;
+      const length = albums.length;
+
+      if (offset > length / 2) offset -= length;
+      if (offset < -length / 2) offset += length;
+
+      return offset;
     }
 
-    function updateBackground(record) {
-      // The background uses the same video as a muted, paused still frame.
-      // It is not an additional continuously playing video.
-      ambient.style.backgroundImage = `url("${record.url}#t=0.5")`;
+    function releaseVideo(video) {
+      if (!video) return;
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
     }
 
-    function stopActiveVideo() {
-      if (activeVideo) {
-        activeVideo.pause();
-        activeVideo.removeAttribute('src');
-        activeVideo.load();
-        activeVideo = null;
+    function loadPreview(album, record) {
+      const video = album.querySelector('.album-video');
+
+      if (!video || video.dataset.loaded === 'true') return;
+
+      video.src = record.url;
+      video.dataset.loaded = 'true';
+      video.load();
+
+      video.addEventListener('loadeddata', () => {
+        if (video.readyState >= 2) {
+          video.currentTime = Math.min(0.5, video.duration || 0.5);
+        }
+      }, { once: true });
+    }
+
+    function updateAmbient(record) {
+      const oldVideo = ambientVideos[ambientIndex];
+      const nextIndex = 1 - ambientIndex;
+      const newVideo = ambientVideos[nextIndex];
+
+      newVideo.pause();
+      newVideo.removeAttribute('src');
+      newVideo.load();
+
+      newVideo.src = record.url;
+      newVideo.load();
+      newVideo.currentTime = 0;
+
+      newVideo.onloadeddata = () => {
+        newVideo.play().catch(() => {});
+        newVideo.classList.add('visible');
+        oldVideo.classList.remove('visible');
+
+        setTimeout(() => {
+          oldVideo.pause();
+          oldVideo.removeAttribute('src');
+          oldVideo.load();
+        }, 1000);
+
+        ambientIndex = nextIndex;
+      };
+    }
+
+    function render() {
+      albums.forEach((album, index) => {
+        const offset = wrappedOffset(index);
+        const distance = Math.abs(offset);
+        const active = offset === 0;
+
+        album.classList.toggle('active', active);
+        album.setAttribute('aria-pressed', String(active));
+
+        album.style.setProperty('--offset', offset);
+        album.style.setProperty('--distance', distance);
+
+        if (distance <= 2) {
+          loadPreview(album, records[Number(album.dataset.index)]);
+        } else {
+          const video = album.querySelector('.album-video');
+
+          if (video) {
+            releaseVideo(video);
+            video.dataset.loaded = 'false';
+          }
+        }
+      });
+
+      const activeAlbum = albums.find(album =>
+        Number(album.dataset.index) === current
+      );
+
+      if (activeAlbum) {
+        const activeVideo = activeAlbum.querySelector('.album-video');
+        const record = records[current];
+
+        if (activeVideo) {
+          activeVideo.play().catch(() => {});
+        }
+
+        title.textContent = record.title;
+        subtitle.textContent = 'An ongoing visual record.';
+        updateAmbient(record);
       }
     }
 
-    function selectRecord(index) {
-      current = (index + buttons.length) % buttons.length;
-      stopActiveVideo();
+    function select(index) {
+      if (changeLocked) return;
 
-      buttons.forEach((button, i) => {
-        const active = i === current;
-        button.classList.toggle('active', active);
-        button.setAttribute('aria-pressed', String(active));
+      current = (index + albums.length) % albums.length;
+      changeLocked = true;
 
-        const offset = i - current;
-        button.style.setProperty('--offset', offset);
-      });
+      render();
 
-      const record = getRecord(current);
-      title.textContent = record.title;
-      counter.textContent =
-        `${String(current + 1).padStart(2, '0')} / ${String(buttons.length).padStart(2, '0')}`;
-
-      updateBackground(record);
-
-      const video = buttons[current].querySelector('.record-video');
-      video.src = video.dataset.video;
-      video.load();
-      activeVideo = video;
-
-      video.play().catch(() => {});
-
-      // Nearby items remain static. Only the centre record plays.
-      buttons[current].scrollIntoView({
-        behavior: 'smooth',
-        block: 'nearest',
-        inline: 'center'
-      });
+      setTimeout(() => {
+        changeLocked = false;
+      }, 500);
     }
 
-    buttons.forEach((button, index) => {
-      button.addEventListener('click', () => {
-        selectRecord(index);
+    albums.forEach(album => {
+      album.addEventListener('click', () => {
+        select(Number(album.dataset.index));
       });
     });
 
-    previous.addEventListener('click', () => selectRecord(current - 1));
-    next.addEventListener('click', () => selectRecord(current + 1));
+    previous.addEventListener('click', () => select(current - 1));
+    next.addEventListener('click', () => select(current + 1));
 
-    carousel.addEventListener('wheel', event => {
+    // Wheel navigation.
+    stack.addEventListener('wheel', event => {
       if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
         event.preventDefault();
-        selectRecord(current + (event.deltaY > 0 ? 1 : -1));
+        select(current + (event.deltaY > 0 ? 1 : -1));
+      } else if (Math.abs(event.deltaX) > 15) {
+        select(current + (event.deltaX > 0 ? 1 : -1));
       }
     }, { passive: false });
 
-    carousel.addEventListener('touchstart', event => {
+    // Touch navigation.
+    stack.addEventListener('touchstart', event => {
       touchStart = event.touches[0].clientX;
     }, { passive: true });
 
-    carousel.addEventListener('touchend', event => {
+    stack.addEventListener('touchend', event => {
       const distance = touchStart - event.changedTouches[0].clientX;
+
       if (Math.abs(distance) > 45) {
-        selectRecord(current + (distance > 0 ? 1 : -1));
+        select(current + (distance > 0 ? 1 : -1));
       }
     }, { passive: true });
 
+    // Keyboard navigation.
     document.addEventListener('keydown', event => {
-      if (event.key === 'ArrowRight') selectRecord(current + 1);
-      if (event.key === 'ArrowLeft') selectRecord(current - 1);
+      if (event.key === 'ArrowRight') select(current + 1);
+      if (event.key === 'ArrowLeft') select(current - 1);
     });
 
-    // Release video resources when the tab is hidden.
+    // Pause everything when the browser tab is hidden.
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
-        if (activeVideo) activeVideo.pause();
-      } else if (activeVideo) {
-        activeVideo.play().catch(() => {});
+        albums.forEach(album => {
+          album.querySelector('.album-video')?.pause();
+        });
+        ambientVideos.forEach(video => video.pause());
+      } else {
+        const active = albums.find(album =>
+          Number(album.dataset.index) === current
+        );
+        active?.querySelector('.album-video')?.play().catch(() => {});
+        ambientVideos[ambientIndex]?.play().catch(() => {});
       }
     });
 
-    selectRecord(0);
+    render();
   </script>
 
   <style>
@@ -290,7 +366,7 @@ const records = videos.map((video, index) => ({
       color-scheme: dark;
       --bg: #111;
       --text: #e9e6df;
-      --muted: #89857d;
+      --muted: #918c83;
       --line: rgba(233,230,223,.17);
     }
 
@@ -309,10 +385,7 @@ const records = videos.map((video, index) => ({
       overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
     .topbar {
       min-height: 72px;
@@ -323,20 +396,18 @@ const records = videos.map((video, index) => ({
       gap: 24px;
       border-bottom: 1px solid var(--line);
       position: relative;
-      z-index: 5;
+      z-index: 10;
     }
 
     .brand {
-      font-family: monospace;
-      font-size: 13px;
+      font: 13px monospace;
       letter-spacing: .16em;
     }
 
     .topbar nav {
       display: flex;
       gap: 26px;
-      font-family: monospace;
-      font-size: 10px;
+      font: 10px monospace;
       letter-spacing: .13em;
       text-transform: uppercase;
     }
@@ -357,8 +428,8 @@ const records = videos.map((video, index) => ({
 
     .intro-top, .intro-bottom {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 20px;
       color: var(--muted);
       font: 9px monospace;
@@ -381,35 +452,52 @@ const records = videos.map((video, index) => ({
       letter-spacing: 0;
     }
 
+    /* Main cinematic experience */
     .experience {
       position: relative;
-      min-height: 670px;
-      padding: 30px 0 25px;
+      min-height: 740px;
       overflow: hidden;
-      background: #171614;
       isolation: isolate;
-    }
-
-    .ambient, .ambient-shade {
-      position: absolute;
-      inset: -35px;
-      z-index: -2;
-      background-position: center;
-      background-size: cover;
-      transition: background-image .5s ease;
+      background: #191715;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 30px 0 24px;
     }
 
     .ambient {
-      filter: blur(38px) brightness(.28) saturate(.65);
-      transform: scale(1.1);
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background: #171513;
     }
 
-    .ambient-shade {
-      z-index: -1;
-      background: linear-gradient(90deg, rgba(12,12,12,.65), rgba(12,12,12,.25), rgba(12,12,12,.65));
+    .ambient video {
+      position: absolute;
+      inset: -8%;
+      width: 116%;
+      height: 116%;
+      object-fit: cover;
+      opacity: 0;
+      filter: blur(55px) saturate(1.25) brightness(.48);
+      transform: scale(1.08);
+      transition: opacity 1.2s ease;
     }
 
-    .carousel-heading, .bottom-line {
+    .ambient video.visible { opacity: 1; }
+
+    .ambient-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(10,10,10,.52), rgba(10,10,10,.12), rgba(10,10,10,.52)),
+        linear-gradient(0deg, rgba(10,10,10,.55), transparent 45%, rgba(10,10,10,.3));
+    }
+
+    .experience-top, .experience-bottom {
+      position: relative;
+      z-index: 5;
       display: flex;
       justify-content: space-between;
       padding: 0 4vw;
@@ -418,131 +506,150 @@ const records = videos.map((video, index) => ({
       letter-spacing: .15em;
     }
 
-    .carousel-window {
+    /* Floating overlapping record stack */
+    .stack {
       position: relative;
+      height: clamp(340px, 43vw, 520px);
       width: 100%;
-      overflow: hidden;
-      padding: 45px 0 30px;
+      perspective: 1400px;
       touch-action: pan-y;
+      user-select: none;
     }
 
-    .carousel-track {
-      display: flex;
-      align-items: center;
-      width: max-content;
-      gap: 17px;
-      position: relative;
+    .album {
+      position: absolute;
+      top: 50%;
       left: 50%;
-      transform: translateX(-50%);
-    }
-
-    .record {
-      flex: 0 0 clamp(150px, 20vw, 250px);
+      width: clamp(190px, 29vw, 350px);
       padding: 0;
       border: 0;
       background: transparent;
       color: var(--text);
       text-align: left;
       cursor: pointer;
-      opacity: .43;
-      filter: blur(2px);
-      transform: scale(.78);
-      transition: transform .55s ease, opacity .55s ease, filter .55s ease;
+      transform:
+        translate(-50%, -50%)
+        translateX(calc(var(--offset) * clamp(85px, 17vw, 205px)))
+        translateY(calc(min(var(--distance), 4) * 9px))
+        scale(calc(1 - min(var(--distance), 4) * .105));
+      opacity: calc(1 - min(var(--distance), 4) * .17);
+      filter: blur(calc(min(var(--distance), 4) * 1.6px));
+      z-index: calc(20 - min(var(--distance), 10));
+      transition:
+        transform .65s cubic-bezier(.2,.8,.2,1),
+        opacity .65s ease,
+        filter .65s ease;
+      transform-style: preserve-3d;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .record.active {
+    .album.active {
+      z-index: 30;
       opacity: 1;
       filter: none;
-      transform: scale(1);
+      cursor: default;
     }
 
-    .record-frame {
+    .album-art {
       position: relative;
       display: block;
       width: 100%;
       aspect-ratio: 1 / 1;
       overflow: hidden;
-      background: #252320;
+      border-radius: 9px;
+      background: #282522;
+      box-shadow: 0 22px 65px rgba(0,0,0,.38);
     }
 
-    .record-video {
+    .album-video {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      background: #252320;
+      background: #282522;
     }
 
-    .record-placeholder {
+    .album-loading {
       position: absolute;
       inset: 0;
       display: grid;
       place-items: center;
-      color: rgba(255,255,255,.4);
-      font: 11px monospace;
+      color: rgba(255,255,255,.3);
+      font: 10px monospace;
+      letter-spacing: .2em;
       pointer-events: none;
     }
 
-    .record-overlay {
+    .album-shade {
       position: absolute;
       inset: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,.18), transparent 45%);
       pointer-events: none;
-      background: linear-gradient(transparent 65%, rgba(0,0,0,.25));
     }
 
-    .record-caption {
+    .album-name {
       display: block;
-      padding-top: 13px;
-      font: 14px Georgia, serif;
+      padding-top: 16px;
+      font: 17px Georgia, serif;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      opacity: 0;
+      transform: translateY(7px);
+      transition: opacity .4s ease, transform .4s ease;
     }
 
-    .record-number {
-      display: block;
-      padding-top: 6px;
-      color: rgba(255,255,255,.45);
-      font: 8px monospace;
-      letter-spacing: .15em;
+    .album.active .album-name {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .details {
+    .record-info {
+      position: relative;
+      z-index: 5;
       display: flex;
-      justify-content: space-between;
       align-items: end;
-      padding: 22px 4vw 35px;
-      border-top: 1px solid rgba(255,255,255,.12);
+      justify-content: space-between;
       margin: 0 4vw;
+      padding: 28px 0 30px;
+      border-top: 1px solid rgba(255,255,255,.16);
     }
 
-    .detail-label {
+    .eyebrow {
       color: rgba(255,255,255,.5);
-      font: 8px monospace;
+      font: 9px monospace;
       letter-spacing: .15em;
     }
 
-    .details h2 {
-      margin: 9px 0 0;
-      font: 400 clamp(25px, 4vw, 42px) Georgia, serif;
+    .record-info h2 {
+      margin: 10px 0 5px;
+      font: 400 clamp(27px, 4vw, 44px) Georgia, serif;
     }
 
-    .controls { display: flex; gap: 8px; }
+    .record-info p {
+      margin: 0;
+      color: rgba(255,255,255,.55);
+      font: 12px Georgia, serif;
+    }
 
-    .controls button {
-      width: 43px;
-      height: 43px;
-      border: 1px solid rgba(255,255,255,.35);
-      background: transparent;
+    .navigation { display: flex; gap: 9px; }
+
+    .navigation button {
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(255,255,255,.38);
+      border-radius: 50%;
+      background: rgba(0,0,0,.12);
       color: white;
-      font-size: 20px;
+      font-size: 21px;
       cursor: pointer;
-      transition: background .2s;
+      transition: background .2s, border-color .2s;
     }
 
-    .controls button:hover { background: rgba(255,255,255,.12); }
-
-    .bottom-line { padding-top: 12px; }
+    .navigation button:hover {
+      background: rgba(255,255,255,.15);
+      border-color: white;
+    }
 
     .archive-footer {
       min-height: 85px;
@@ -565,14 +672,40 @@ const records = videos.map((video, index) => ({
       .intro h1 { font-size: 22vw; }
       .intro-top, .intro-bottom { font-size: 8px; }
       .intro-bottom p { max-width: 220px; font-size: 13px; }
-      .experience { min-height: 570px; }
-      .carousel-window { padding: 55px 0 35px; }
-      .carousel-track { gap: 9px; }
-      .record { flex-basis: 66vw; }
-      .record:not(.active) { transform: scale(.7); }
-      .record.active { transform: scale(1); }
-      .details { margin: 0 5vw; padding: 22px 0 30px; }
-      .archive-footer { flex-wrap: wrap; padding: 20px 0; font-size: 8px; }
+
+      .experience {
+        min-height: 650px;
+        padding-top: 25px;
+      }
+
+      .stack { height: 390px; }
+
+      .album {
+        width: 62vw;
+        transform:
+          translate(-50%, -50%)
+          translateX(calc(var(--offset) * 24vw))
+          translateY(calc(min(var(--distance), 4) * 7px))
+          scale(calc(1 - min(var(--distance), 4) * .13));
+      }
+
+      .album-name { font-size: 15px; }
+
+      .record-info {
+        margin: 0 5vw;
+        padding: 24px 0 28px;
+      }
+
+      .navigation button {
+        width: 39px;
+        height: 39px;
+      }
+
+      .archive-footer {
+        flex-wrap: wrap;
+        padding: 20px 0;
+        font-size: 8px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
