@@ -20,7 +20,6 @@
         <div class="album-frame">
           <video id="archive-video-a" class="archive-video is-active" muted loop playsinline preload="auto" crossorigin="anonymous"></video>
           <video id="archive-video-b" class="archive-video" muted loop playsinline preload="auto" crossorigin="anonymous"></video>
-          <video id="archive-video-c" class="archive-video preloader" muted loop playsinline preload="auto" crossorigin="anonymous"></video>
         </div>
 
         <div class="album-caption">
@@ -42,7 +41,6 @@
     <header class="moodboard-header">
       <h2>moodboard</h2>
     </header>
-
     <div class="moodboard-space"></div>
   </section>
 </div>
@@ -107,7 +105,6 @@
 
   const videoA = document.querySelector('#archive-video-a');
   const videoB = document.querySelector('#archive-video-b');
-  const videoC = document.querySelector('#archive-video-c');
   const title = document.querySelector('#album-title');
   const canvas = document.querySelector('#ambient-background');
   const hero = document.querySelector('#archive-hero');
@@ -115,14 +112,11 @@
 
   let activeVideo = videoA;
   let standbyVideo = videoB;
-  let preloadVideo = videoC;
-
   let displayedIndex = 0;
   let desiredIndex = 0;
   let navigationBusy = false;
   let lastBackgroundFrame = 0;
-
-  const loadTokens = new WeakMap();
+  let loadToken = 0;
 
   const shuffledAlbums = [...albums];
 
@@ -138,6 +132,25 @@
 
   function getVideoURL(album) {
     return `https://media.tturatth.com/${encodeURIComponent(album.file)}`;
+  }
+
+  function getErrorReason(video, error) {
+    if (video.error) {
+      switch (video.error.code) {
+        case 1:
+          return 'playback was interrupted';
+        case 2:
+          return 'network error while downloading';
+        case 3:
+          return 'video format or encoding could not be decoded';
+        case 4:
+          return 'video source is unavailable or unsupported';
+        default:
+          return `media error ${video.error.code}`;
+      }
+    }
+
+    return error?.message || 'unknown loading error';
   }
 
   function resizeCanvas() {
@@ -180,34 +193,24 @@
           0, 0, canvas.width, canvas.height
         );
       } catch (error) {
-        // Cross-origin canvas access requires the R2 CORS policy.
+        // R2 CORS permissions are needed for canvas sampling.
       }
     }
 
     requestAnimationFrame(updateBackground);
   }
 
-  function updateTitle(album) {
+  function updateTitle(text) {
     title.classList.add('changing');
 
     window.setTimeout(() => {
-      title.textContent = album.title;
+      title.textContent = text;
       title.classList.remove('changing');
     }, 100);
   }
 
-  function loadVideo(video, album) {
-    const existingFile = video.dataset.albumFile;
-
-    if (
-      existingFile === album.file &&
-      video.readyState >= 3
-    ) {
-      return Promise.resolve();
-    }
-
-    const token = (loadTokens.get(video) || 0) + 1;
-    loadTokens.set(video, token);
+  function waitForVideo(video, album) {
+    const token = ++loadToken;
 
     return new Promise((resolve, reject) => {
       let finished = false;
@@ -226,27 +229,32 @@
       };
 
       const onReady = () => {
-        if (loadTokens.get(video) !== token) {
-          finish(resolve);
+        if (token !== loadToken) {
+          finish(resolve, false);
           return;
         }
 
-        finish(resolve);
+        finish(resolve, true);
       };
 
       const onError = () => {
-        finish(reject, new Error(`Unable to load ${album.file}`));
+        finish(
+          reject,
+          new Error(getErrorReason(video))
+        );
       };
 
+      // Allow slow R2 transfers up to 90 seconds.
       const timeout = window.setTimeout(() => {
-        finish(reject, new Error(`Timed out loading ${album.file}`));
-      }, 30000);
+        finish(
+          reject,
+          new Error('loading timed out after 90 seconds')
+        );
+      }, 90000);
 
       video.pause();
       video.removeAttribute('src');
       video.load();
-
-      video.dataset.albumFile = album.file;
 
       video.addEventListener('canplay', onReady);
       video.addEventListener('error', onError);
@@ -260,17 +268,17 @@
     });
   }
 
-  function preloadNextAlbum() {
-    const nextIndex = wrapIndex(displayedIndex + 1);
-    const nextAlbum = shuffledAlbums[nextIndex];
+  async function loadAlbum(video, album) {
+    const ready = await waitForVideo(video, album);
 
-    if (preloadVideo.dataset.albumFile === nextAlbum.file) {
-      return;
+    if (!ready) return false;
+
+    if (video.readyState < 2) {
+      throw new Error('video has not buffered enough to play');
     }
 
-    loadVideo(preloadVideo, nextAlbum).catch(() => {
-      // Navigation still works if preloading fails.
-    });
+    await video.play();
+    return true;
   }
 
   async function processNavigation() {
@@ -281,75 +289,61 @@
     try {
       while (displayedIndex !== desiredIndex) {
         const targetIndex = desiredIndex;
-        const targetAlbum = shuffledAlbums[targetIndex];
+        const album = shuffledAlbums[targetIndex];
 
-        const usingPreloadedVideo =
-          preloadVideo.dataset.albumFile === targetAlbum.file;
-
-        const targetVideo = usingPreloadedVideo
-          ? preloadVideo
-          : standbyVideo;
+        updateTitle(`loading: ${album.title}`);
 
         try {
-          await loadVideo(targetVideo, targetAlbum);
+          const ready = await loadAlbum(standbyVideo, album);
 
-          // If another click happened during loading, skip this selection.
-          if (targetIndex !== desiredIndex) continue;
-
-          await targetVideo.play();
-
-          if (targetIndex !== desiredIndex) {
-            targetVideo.pause();
+          if (!ready || targetIndex !== desiredIndex) {
             continue;
           }
 
-          const previousActive = activeVideo;
+          const previousVideo = activeVideo;
+          const nextVideo = standbyVideo;
 
-          targetVideo.classList.remove('preloader');
-          targetVideo.classList.add('is-active');
+          nextVideo.classList.add('is-active');
+          previousVideo.classList.remove('is-active');
 
-          previousActive.classList.remove('is-active');
+          activeVideo = nextVideo;
+          standbyVideo = previousVideo;
 
-          activeVideo = targetVideo;
           displayedIndex = targetIndex;
+          updateTitle(album.title);
 
-          // Rotate the video elements so the old one can become the standby.
-          if (usingPreloadedVideo) {
-            const oldStandby = standbyVideo;
-            standbyVideo = previousActive;
-            preloadVideo = oldStandby;
-          } else {
-            standbyVideo = previousActive;
-          }
-
-          updateTitle(targetAlbum);
-
-          // Give the transition time to finish before releasing the old video.
-          window.setTimeout(() => {
-            if (standbyVideo !== previousActive) return;
-
-            standbyVideo.pause();
-            standbyVideo.removeAttribute('src');
-            delete standbyVideo.dataset.albumFile;
-            standbyVideo.load();
-          }, 450);
-
-          preloadVideo.classList.add('preloader');
-
-          preloadNextAlbum();
+          // Let the crossfade finish before reusing the previous player.
+          await new Promise(resolve => window.setTimeout(resolve, 420));
 
         } catch (error) {
-          if (targetIndex === desiredIndex) {
-            console.error('Album video failed:', targetAlbum.file, error);
-            title.textContent = 'unable to load album';
+          // If the user has already requested another album,
+          // skip this failure and try the latest selection.
+          if (targetIndex !== desiredIndex) {
+            continue;
           }
+
+          const reason = getErrorReason(standbyVideo, error);
+
+          console.error('ARCHIVES VIDEO ERROR', {
+            album: album.title,
+            filename: album.file,
+            url: getVideoURL(album),
+            reason,
+            mediaErrorCode: standbyVideo.error?.code ?? null,
+            readyState: standbyVideo.readyState,
+            networkState: standbyVideo.networkState
+          });
+
+          title.textContent = `unable to load: ${album.title} — ${reason}`;
+
+          // Keep the current working album and allow navigation to continue.
+          desiredIndex = displayedIndex;
           break;
         }
       }
     } finally {
       navigationBusy = false;
 
-      // Catch a click that arrived as navigation was finishing.
       if (displayedIndex !== desiredIndex) {
         processNavigation();
       }
@@ -359,28 +353,39 @@
   function navigate(direction) {
     desiredIndex = wrapIndex(desiredIndex + direction);
 
-    // Update the title immediately, without waiting for the video.
-    updateTitle(shuffledAlbums[desiredIndex]);
-
+    updateTitle(`loading: ${shuffledAlbums[desiredIndex].title}`);
     processNavigation();
   }
 
   async function loadFirstAlbum() {
     const firstAlbum = shuffledAlbums[0];
 
+    updateTitle(`loading: ${firstAlbum.title}`);
+
     try {
-      await loadVideo(activeVideo, firstAlbum);
-      await activeVideo.play();
+      const ready = await loadAlbum(activeVideo, firstAlbum);
+
+      if (!ready) return;
 
       displayedIndex = 0;
       desiredIndex = 0;
 
-      updateTitle(firstAlbum);
-      preloadNextAlbum();
+      updateTitle(firstAlbum.title);
 
     } catch (error) {
-      title.textContent = 'unable to load album';
-      console.error('First album failed:', firstAlbum.file, error);
+      const reason = getErrorReason(activeVideo, error);
+
+      console.error('ARCHIVES FIRST VIDEO ERROR', {
+        album: firstAlbum.title,
+        filename: firstAlbum.file,
+        url: getVideoURL(firstAlbum),
+        reason,
+        mediaErrorCode: activeVideo.error?.code ?? null,
+        readyState: activeVideo.readyState,
+        networkState: activeVideo.networkState
+      });
+
+      title.textContent = `unable to load: ${firstAlbum.title} — ${reason}`;
     }
   }
 
@@ -398,13 +403,8 @@
       event.target instanceof HTMLTextAreaElement
     ) return;
 
-    if (event.key === 'ArrowLeft') {
-      navigate(-1);
-    }
-
-    if (event.key === 'ArrowRight') {
-      navigate(1);
-    }
+    if (event.key === 'ArrowLeft') navigate(-1);
+    if (event.key === 'ArrowRight') navigate(1);
   });
 
   window.addEventListener('resize', resizeCanvas);
@@ -433,8 +433,6 @@
     color: #f0ede7;
   }
 
-  /* ALBUM ARCHIVES */
-
   .archive-hero {
     position: relative;
     isolation: isolate;
@@ -458,7 +456,6 @@
     opacity: 1;
     transform: scale(1.08);
     pointer-events: none;
-    transition: filter 0.5s ease;
   }
 
   .background-overlay {
@@ -537,18 +534,11 @@
     display: block;
     background: #111;
     opacity: 0;
-    transition: opacity 0.38s ease;
-    pointer-events: none;
+    transition: opacity 0.4s ease;
   }
 
   .archive-video.is-active {
     opacity: 1;
-  }
-
-  .archive-video.preloader {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
   }
 
   .album-caption {
@@ -570,8 +560,6 @@
   .album-caption h2.changing {
     opacity: 0;
   }
-
-  /* NAVIGATION */
 
   .navigation-arrow {
     position: absolute;
@@ -634,8 +622,6 @@
     transform: translate(4px, -50%);
   }
 
-  /* SCROLL INDICATOR */
-
   .scroll-indicator {
     position: absolute;
     z-index: 3;
@@ -657,15 +643,9 @@
   }
 
   @keyframes scroll-pulse {
-    0% {
-      transform: translateY(-14px);
-    }
-    100% {
-      transform: translateY(32px);
-    }
+    0% { transform: translateY(-14px); }
+    100% { transform: translateY(32px); }
   }
-
-  /* MOODBOARD */
 
   .moodboard-section {
     position: relative;
@@ -739,6 +719,8 @@
 
     .album-caption h2 {
       font-size: 11px;
+      overflow-wrap: anywhere;
+      padding: 0 12px;
     }
 
     .navigation-arrow {
