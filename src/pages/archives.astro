@@ -2,38 +2,50 @@
 ---
 ---
 
-<div class="archive">
-  <canvas class="ambient" id="ambient"></canvas>
-  <div class="ambient-shade"></div>
+<div class="archives-page">
+  <section class="archive-hero" id="archive-hero">
+    <canvas id="ambient-background"></canvas>
+    <div class="background-overlay"></div>
 
-  <main class="archive-content">
-    <header class="archive-header">
-      <p class="eyebrow">T U R A T H</p>
+    <header class="archives-header">
       <h1>archives</h1>
     </header>
 
-    <section class="carousel-section" aria-label="Video archive">
-      <div class="carousel" id="carousel">
-        <div class="album-deck" id="album-deck"></div>
-      </div>
+    <main class="archive-stage">
+      <button class="navigation-arrow previous" id="previous-album" type="button" aria-label="Previous album">
+        <span>←</span>
+      </button>
 
-      <div class="archive-caption">
-        <p id="album-title"></p>
-        <span id="album-status">LOADING ARCHIVE</span>
-      </div>
+      <section class="album-display">
+        <div class="album-frame" id="album-frame">
+          <video id="archive-video-a" class="archive-video is-active" autoplay muted loop playsinline preload="auto" crossorigin="anonymous"></video>
+          <video id="archive-video-b" class="archive-video" autoplay muted loop playsinline preload="none" crossorigin="anonymous"></video>
+        </div>
 
-      <div class="navigation">
-        <button id="previous" aria-label="Previous album">←</button>
-        <span class="navigation-hint">SCROLL TO EXPLORE</span>
-        <button id="next" aria-label="Next album">→</button>
-      </div>
-    </section>
+        <div class="album-caption">
+          <h2 id="album-title">7220 Deluxe</h2>
+        </div>
+      </section>
 
-    <footer class="archive-footer">
-      <span>تراث</span>
-      <span>A COLLECTION OF MEMORY</span>
-    </footer>
-  </main>
+      <button class="navigation-arrow next" id="next-album" type="button" aria-label="Next album">
+        <span>→</span>
+      </button>
+    </main>
+
+    <div class="scroll-indicator" aria-hidden="true">
+      <span></span>
+    </div>
+  </section>
+
+  <section class="moodboard-section" id="moodboard">
+    <header class="moodboard-header">
+      <h2>moodboard</h2>
+    </header>
+
+    <div class="moodboard-space">
+      <!-- Your mood board content will go here. -->
+    </div>
+  </section>
 </div>
 
 <script>
@@ -94,118 +106,28 @@
     { file: 'young genius.mp4', title: 'Young Genius' }
   ];
 
-  const deck = document.querySelector('#album-deck');
-  const carousel = document.querySelector('#carousel');
-  const titleDisplay = document.querySelector('#album-title');
-  const statusDisplay = document.querySelector('#album-status');
-  const canvas = document.querySelector('#ambient');
+  const videoA = document.querySelector('#archive-video-a');
+  const videoB = document.querySelector('#archive-video-b');
+  const title = document.querySelector('#album-title');
+  const canvas = document.querySelector('#ambient-background');
   const context = canvas.getContext('2d');
 
-  let current = 0;
-  let activeVideo = null;
-  let loadToken = 0;
-  let wheelLocked = false;
-  let touchStartX = 0;
-  let touchStartY = 0;
+  let activeVideo = videoA;
+  let standbyVideo = videoB;
+  let currentIndex = 0;
+  let requestVersion = 0;
+  let lastBackgroundFrame = 0;
 
-  // Randomize the collection without changing its original records.
-  const shuffled = [...albums].sort(() => Math.random() - 0.5);
-  const cards = [];
+  const shuffledAlbums = [...albums];
 
-  function videoURL(album) {
-    return 'https://media.tturatth.com/' + encodeURIComponent(album.file);
+  for (let i = shuffledAlbums.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffledAlbums[i], shuffledAlbums[j]] =
+      [shuffledAlbums[j], shuffledAlbums[i]];
   }
 
-  function createCards() {
-    shuffled.forEach((album, index) => {
-      const card = document.createElement('button');
-      card.type = 'button';
-      card.className = 'album-card';
-      card.setAttribute('aria-label', album.title);
-      card.dataset.index = String(index);
-
-      const preview = document.createElement('video');
-      preview.className = 'album-preview';
-      preview.muted = true;
-      preview.defaultMuted = true;
-      preview.playsInline = true;
-      preview.preload = 'none';
-      preview.loop = false;
-
-      const placeholder = document.createElement('div');
-      placeholder.className = 'album-placeholder';
-      placeholder.innerHTML = '<span>TURATH</span><small>تراث</small>';
-
-      card.append(preview, placeholder);
-      card.addEventListener('click', () => selectAlbum(index));
-
-      deck.appendChild(card);
-      cards.push({ card, preview, album, loaded: false });
-    });
-  }
-
-  function loadPreview(item) {
-    if (item.loaded) return;
-
-    item.loaded = true;
-    item.preview.src = videoURL(item.album);
-    item.preview.preload = 'auto';
-    item.preview.load();
-
-    item.preview.addEventListener('loadeddata', () => {
-      item.preview.pause();
-      item.card.classList.add('preview-ready');
-    }, { once: true });
-
-    item.preview.addEventListener('error', () => {
-      item.loaded = false;
-    }, { once: true });
-  }
-
-  function unloadPreview(item) {
-    if (!item.loaded) return;
-    item.preview.pause();
-    item.preview.removeAttribute('src');
-    item.preview.load();
-    item.preview.classList.remove('preview-ready');
-    item.loaded = false;
-  }
-
-  function positionCards() {
-    cards.forEach((item, index) => {
-      let distance = index - current;
-      const half = Math.floor(cards.length / 2);
-
-      if (distance > half) distance -= cards.length;
-      if (distance < -half) distance += cards.length;
-
-      const absolute = Math.abs(distance);
-      item.card.style.setProperty('--distance', distance);
-      item.card.style.setProperty('--absolute', absolute);
-      item.card.classList.toggle('active', distance === 0);
-      item.card.classList.toggle('visible', absolute <= 2);
-
-      if (absolute <= 2) {
-        if (distance !== 0) loadPreview(item);
-      } else {
-        unloadPreview(item);
-      }
-    });
-  }
-
-  function drawAmbient() {
-    if (activeVideo && activeVideo.readyState >= 2) {
-      try {
-        const width = canvas.width;
-        const height = canvas.height;
-
-        context.drawImage(activeVideo, 0, 0, width, height);
-      } catch (error) {
-        // Cross-origin restrictions may prevent canvas sampling.
-      }
-    }
-
-    requestAnimationFrame(drawAmbient);
+  function getVideoURL(album) {
+    return `https://media.tturatth.com/${encodeURIComponent(album.file)}`;
   }
 
   function resizeCanvas() {
@@ -214,424 +136,509 @@
     canvas.height = Math.round(window.innerHeight * ratio);
   }
 
-  async function selectAlbum(index) {
-    current = (index + shuffled.length) % shuffled.length;
-    const album = shuffled[current];
-    const token = ++loadToken;
+  function updateBackground(timestamp) {
+    if (
+      timestamp - lastBackgroundFrame > 100 &&
+      activeVideo.readyState >= 2 &&
+      activeVideo.videoWidth > 0
+    ) {
+      lastBackgroundFrame = timestamp;
 
-    titleDisplay.textContent = album.title;
-    statusDisplay.textContent = 'LOADING';
+      try {
+        const videoRatio = activeVideo.videoWidth / activeVideo.videoHeight;
+        const canvasRatio = canvas.width / canvas.height;
 
-    positionCards();
+        let sx = 0;
+        let sy = 0;
+        let sw = activeVideo.videoWidth;
+        let sh = activeVideo.videoHeight;
 
-    const activeItem = cards[current];
+        if (videoRatio > canvasRatio) {
+          sw = sh * canvasRatio;
+          sx = (activeVideo.videoWidth - sw) / 2;
+        } else {
+          sh = sw / canvasRatio;
+          sy = (activeVideo.videoHeight - sh) / 2;
+        }
 
-    if (activeVideo) {
-      activeVideo.pause();
-      activeVideo.removeAttribute('src');
-      activeVideo.load();
-    }
-
-    const video = document.createElement('video');
-    video.className = 'main-video';
-    video.autoplay = true;
-    video.muted = true;
-    video.defaultMuted = true;
-    video.loop = true;
-    video.playsInline = true;
-    video.preload = 'auto';
-    video.crossOrigin = 'anonymous';
-
-    const oldMain = deck.querySelector('.main-video');
-    if (oldMain) oldMain.remove();
-
-    activeVideo = video;
-    activeItem.card.appendChild(video);
-    activeItem.preview.style.opacity = '0';
-
-    video.addEventListener('playing', () => {
-      if (token !== loadToken) return;
-      statusDisplay.textContent = '';
-      activeItem.card.classList.add('video-playing');
-    });
-
-    video.addEventListener('waiting', () => {
-      if (token === loadToken) statusDisplay.textContent = 'BUFFERING';
-    });
-
-    video.addEventListener('error', () => {
-      if (token !== loadToken) return;
-      statusDisplay.textContent = 'VIDEO UNAVAILABLE';
-    });
-
-    video.src = videoURL(album);
-    video.load();
-
-    try {
-      await video.play();
-      if (token === loadToken) {
-        statusDisplay.textContent = '';
+        context.drawImage(
+          activeVideo,
+          sx, sy, sw, sh,
+          0, 0, canvas.width, canvas.height
+        );
+      } catch (error) {
+        // Retain the previous background frame if sampling fails.
       }
-    } catch (error) {
-      if (token !== loadToken) return;
-      statusDisplay.textContent = 'LOADING VIDEO';
     }
+
+    requestAnimationFrame(updateBackground);
   }
 
-  function move(direction) {
-    selectAlbum(current + direction);
+  function updateTitle(album) {
+    title.classList.add('changing');
+
+    window.setTimeout(() => {
+      title.textContent = album.title;
+      title.classList.remove('changing');
+    }, 150);
   }
 
-  document.querySelector('#previous').addEventListener('click', () => move(-1));
-  document.querySelector('#next').addEventListener('click', () => move(1));
+  async function selectAlbum(index) {
+    currentIndex = (index + shuffledAlbums.length) % shuffledAlbums.length;
 
-  carousel.addEventListener('wheel', (event) => {
-    if (Math.abs(event.deltaY) < 12 && Math.abs(event.deltaX) < 12) return;
-    event.preventDefault();
+    const album = shuffledAlbums[currentIndex];
+    const version = ++requestVersion;
 
-    if (wheelLocked) return;
-    wheelLocked = true;
+    standbyVideo.pause();
+    standbyVideo.removeAttribute('src');
+    standbyVideo.load();
 
-    move((event.deltaY + event.deltaX) > 0 ? 1 : -1);
+    standbyVideo.src = getVideoURL(album);
+    standbyVideo.load();
 
-    setTimeout(() => {
-      wheelLocked = false;
-    }, 650);
-  }, { passive: false });
+    const onReady = async () => {
+      if (version !== requestVersion) return;
 
-  carousel.addEventListener('touchstart', (event) => {
-    touchStartX = event.touches[0].clientX;
-    touchStartY = event.touches[0].clientY;
-  }, { passive: true });
+      standbyVideo.removeEventListener('canplay', onReady);
 
-  carousel.addEventListener('touchend', (event) => {
-    const dx = event.changedTouches[0].clientX - touchStartX;
-    const dy = event.changedTouches[0].clientY - touchStartY;
+      const previousVideo = activeVideo;
 
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
-      move(dx < 0 ? 1 : -1);
-    } else if (Math.abs(dy) > 45) {
-      move(dy < 0 ? 1 : -1);
-    }
-  }, { passive: true });
+      // Pause the current video before starting the next one.
+      previousVideo.pause();
+
+      try {
+        await standbyVideo.play();
+      } catch (error) {
+        // Keep the previous frame visible if playback cannot start.
+        previousVideo.play().catch(() => {});
+        return;
+      }
+
+      if (version !== requestVersion) {
+        standbyVideo.pause();
+        return;
+      }
+
+      standbyVideo.classList.add('is-active');
+      previousVideo.classList.remove('is-active');
+
+      activeVideo = standbyVideo;
+      standbyVideo = previousVideo;
+
+      updateTitle(album);
+
+      // Release the old video after the visual transition.
+      window.setTimeout(() => {
+        if (version !== requestVersion) return;
+
+        standbyVideo.pause();
+        standbyVideo.removeAttribute('src');
+        standbyVideo.load();
+      }, 450);
+    };
+
+    standbyVideo.addEventListener('canplay', onReady);
+
+    standbyVideo.addEventListener('error', () => {
+      if (version !== requestVersion) return;
+      console.error(`Could not load album video: ${album.file}`);
+    }, { once: true });
+  }
+
+  function loadFirstAlbum() {
+    const album = shuffledAlbums[0];
+    const version = ++requestVersion;
+
+    activeVideo.src = getVideoURL(album);
+    activeVideo.load();
+
+    activeVideo.addEventListener('canplay', async () => {
+      if (version !== requestVersion) return;
+
+      try {
+        await activeVideo.play();
+        updateTitle(album);
+      } catch (error) {
+        console.error('Could not start the first album video.', error);
+      }
+    }, { once: true });
+  }
+
+  document
+    .querySelector('#previous-album')
+    .addEventListener('click', () => selectAlbum(currentIndex - 1));
+
+  document
+    .querySelector('#next-album')
+    .addEventListener('click', () => selectAlbum(currentIndex + 1));
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') move(1);
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') move(-1);
+    if (
+      event.target instanceof HTMLInputElement ||
+      event.target instanceof HTMLTextAreaElement
+    ) return;
+
+    if (event.key === 'ArrowLeft') {
+      selectAlbum(currentIndex - 1);
+    }
+
+    if (event.key === 'ArrowRight') {
+      selectAlbum(currentIndex + 1);
+    }
   });
 
-  resizeCanvas();
   window.addEventListener('resize', resizeCanvas);
 
-  createCards();
-  selectAlbum(0);
-  drawAmbient();
+  resizeCanvas();
+  loadFirstAlbum();
+  requestAnimationFrame(updateBackground);
 </script>
 
 <style>
-  :global(html),
+  :global(html) {
+    scroll-behavior: smooth;
+    background: #080808;
+  }
+
   :global(body) {
     margin: 0;
     min-height: 100%;
+    overflow-x: hidden;
     background: #080808;
   }
 
-  :global(body) {
-    overflow-x: hidden;
+  .archives-page {
+    width: 100%;
+    background: #080808;
+    color: #f0ede7;
   }
 
-  .archive {
+  /* FIRST SECTION — ALBUM ARCHIVES */
+
+  .archive-hero {
     position: relative;
     isolation: isolate;
-    min-height: 100vh;
+    width: 100%;
+    height: 100svh;
+    min-height: 620px;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background: #080808;
-    color: #eeeae3;
-    font-family: "Courier New", monospace;
   }
 
-  .ambient {
-    position: fixed;
+  #ambient-background {
+    position: absolute;
     z-index: -3;
-    inset: -10%;
-    width: 120%;
-    height: 120%;
-    filter: blur(85px) saturate(1.4);
-    opacity: 0.65;
+    inset: -12%;
+    width: 124%;
+    height: 124%;
+    filter: blur(90px) saturate(1.55) brightness(0.62);
+    opacity: 0.9;
     transform: scale(1.12);
   }
 
-  .ambient-shade {
-    position: fixed;
+  .background-overlay {
+    position: absolute;
     z-index: -2;
     inset: 0;
-    background:
-      radial-gradient(ellipse at center, rgba(0,0,0,0.2), rgba(0,0,0,0.78)),
-      rgba(0,0,0,0.38);
-    backdrop-filter: blur(35px);
-  }
-
-  .archive-content {
-    width: 100%;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    box-sizing: border-box;
-    padding: 55px 25px 25px;
-  }
-
-  .archive-header {
-    text-align: center;
-    position: relative;
-    z-index: 10;
-  }
-
-  .eyebrow {
-    font-size: 10px;
-    color: rgba(239,229,211,0.6);
-    margin: 0 0 15px;
-  }
-
-  .archive-header h1 {
-    font-size: clamp(40px, 6vw, 66px);
-    line-height: 1;
-    font-weight: 400;
-    letter-spacing: -0.09em;
-    margin: 0;
-  }
-
-  .carousel-section {
-    width: 100%;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    min-height: 650px;
-    position: relative;
-    touch-action: pan-y;
-  }
-
-  .carousel {
-    position: relative;
-    width: 100%;
-    height: min(56vw, 590px);
-    min-height: 350px;
-    max-height: 590px;
-    perspective: 1200px;
-    overflow: hidden;
-  }
-
-  .album-deck {
-    position: absolute;
-    inset: 0;
-    transform-style: preserve-3d;
-  }
-
-  .album-card {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: min(39vw, 480px);
-    aspect-ratio: 1;
-    padding: 0;
-    border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 9px;
-    overflow: hidden;
-    background: #151515;
-    cursor: pointer;
-    transform:
-      translate(-50%, -50%)
-      translateX(calc(var(--distance) * min(25vw, 300px)))
-      translateY(calc(min(var(--absolute), 2) * 12px))
-      scale(calc(1 - min(var(--absolute), 3) * 0.13));
-    opacity: calc(1 - min(var(--absolute), 3) * 0.23);
-    filter: blur(calc(min(var(--absolute), 3) * 2.8px));
-    z-index: calc(20 - min(var(--absolute), 10));
-    transition:
-      transform 0.72s cubic-bezier(0.2, 0.75, 0.2, 1),
-      opacity 0.65s ease,
-      filter 0.65s ease,
-      box-shadow 0.65s ease;
     pointer-events: none;
-    box-shadow: 0 25px 80px rgba(0,0,0,0.35);
+    background:
+      radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0.15) 0%,
+        rgba(0, 0, 0, 0.45) 60%,
+        rgba(0, 0, 0, 0.76) 100%
+      );
   }
 
-  .album-card.visible {
-    pointer-events: auto;
+  .archives-header {
+    position: absolute;
+    top: 45px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 5;
   }
 
-  .album-card.active {
-    filter: none;
-    opacity: 1;
-    z-index: 30;
-    cursor: default;
-    box-shadow: 0 35px 110px rgba(0,0,0,0.5);
+  .archives-header h1 {
+    margin: 0;
+    font-family: "Courier New", monospace;
+    font-weight: 400;
+    font-size: clamp(38px, 5vw, 57px);
+    letter-spacing: -0.085em;
+    color: #f0ede7;
   }
 
-  .album-card:not(.active) {
-    border-color: rgba(255,255,255,0.09);
+  .archive-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 100px 100px 70px;
+    box-sizing: border-box;
   }
 
-  .album-preview,
-  .main-video {
+  .album-display {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: min(48vw, 540px);
+    max-width: 540px;
+    z-index: 2;
+  }
+
+  .album-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #111;
+    box-shadow:
+      0 30px 100px rgba(0, 0, 0, 0.5),
+      0 0 0 1px rgba(255, 255, 255, 0.09);
+  }
+
+  .archive-video {
     position: absolute;
     inset: 0;
-    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: inherit;
-    background: #141414;
-  }
-
-  .album-preview {
+    display: block;
+    background: #111;
     opacity: 0;
-    transition: opacity 0.5s ease;
+    transition: opacity 0.4s ease;
   }
 
-  .album-card.preview-ready .album-preview {
+  .archive-video.is-active {
     opacity: 1;
   }
 
-  .album-card.active .album-preview {
-    opacity: 0;
+  .album-caption {
+    width: 100%;
+    text-align: center;
+    margin-top: 23px;
   }
 
-  .main-video {
-    z-index: 2;
-    opacity: 1;
-    object-fit: cover;
-  }
-
-  .album-placeholder {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    color: rgba(239,229,211,0.65);
-    background:
-      radial-gradient(circle at 50% 45%, rgba(160,130,95,0.2), transparent 50%),
-      linear-gradient(145deg, #29241f, #101010 65%, #211d19);
-  }
-
-  .album-placeholder span {
-    font-size: 17px;
-    letter-spacing: 0.28em;
-  }
-
-  .album-placeholder small {
-    font-size: 13px;
-    opacity: 0.6;
-  }
-
-  .archive-caption {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 9px;
-    position: relative;
-    z-index: 40;
-    margin-top: 15px;
-    min-height: 42px;
-  }
-
-  .archive-caption p {
+  .album-caption h2 {
+    margin: 0;
     font-family: "Courier New", monospace;
     font-size: 13px;
-    letter-spacing: 0.13em;
-    margin: 0;
-    text-align: center;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: rgba(245, 240, 231, 0.9);
+    transition: opacity 0.18s ease;
   }
 
-  .archive-caption span {
-    font-size: 9px;
-    letter-spacing: 0.15em;
-    color: rgba(235,225,208,0.52);
+  .album-caption h2.changing {
+    opacity: 0;
   }
 
-  .navigation {
+  .navigation-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 40px;
-    margin-top: 17px;
-    position: relative;
-    z-index: 40;
-  }
-
-  .navigation button {
-    border: 0;
+    width: 54px;
+    height: 70px;
+    padding: 0;
+    border: none;
+    outline: none;
     background: transparent;
-    color: rgba(239,229,211,0.75);
-    font-size: 24px;
+    color: rgba(245, 240, 231, 0.68);
     cursor: pointer;
-    transition: color 0.2s ease, transform 0.2s ease;
+    z-index: 5;
+    transition: color 0.25s ease, transform 0.25s ease;
   }
 
-  .navigation button:hover {
-    color: white;
-    transform: scale(1.15);
+  .navigation-arrow span {
+    font-family: Arial, sans-serif;
+    font-size: 38px;
+    font-weight: 200;
+    line-height: 1;
   }
 
-  .navigation-hint {
-    font-size: 9px;
-    letter-spacing: 0.16em;
-    color: rgba(239,229,211,0.48);
+  .navigation-arrow:hover {
+    color: #fff;
   }
 
-  .archive-footer {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
+  .navigation-arrow.previous {
+    left: 35px;
+  }
+
+  .navigation-arrow.previous:hover {
+    transform: translate(-4px, -50%);
+  }
+
+  .navigation-arrow.next {
+    right: 35px;
+  }
+
+  .navigation-arrow.next:hover {
+    transform: translate(4px, -50%);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 32px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .scroll-indicator span {
+    display: block;
+    width: 1px;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.8);
+    animation: scroll-pulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes scroll-pulse {
+    0% {
+      transform: translateY(-14px);
+    }
+    100% {
+      transform: translateY(32px);
+    }
+  }
+
+  /* SECOND SECTION — MOOD BOARD */
+
+  .moodboard-section {
+    position: relative;
+    min-height: 100svh;
+    padding: 90px 7vw;
     box-sizing: border-box;
-    padding-top: 18px;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    color: rgba(239,229,211,0.48);
-    font-size: 9px;
-    letter-spacing: 0.14em;
+    background: #080808;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .moodboard-header {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .moodboard-header h2 {
+    margin: 0;
+    font-family: "Courier New", monospace;
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 400;
+    letter-spacing: -0.07em;
+    color: #f0ede7;
+  }
+
+  .moodboard-space {
+    width: 100%;
+    max-width: 1400px;
+    min-height: 65vh;
+    margin: 35px auto 0;
+  }
+
+  @media (min-width: 1500px) {
+    .album-display {
+      width: min(38vw, 580px);
+    }
+
+    .navigation-arrow.previous {
+      left: 65px;
+    }
+
+    .navigation-arrow.next {
+      right: 65px;
+    }
   }
 
   @media (max-width: 700px) {
-    .archive-content {
-      padding: 42px 12px 20px;
-    }
-
-    .carousel-section {
+    .archive-hero {
       min-height: 560px;
     }
 
-    .carousel {
-      height: 90vw;
-      min-height: 330px;
-      max-height: 480px;
+    .archives-header {
+      top: 30px;
     }
 
-    .album-card {
-      width: min(66vw, 360px);
-      transform:
-        translate(-50%, -50%)
-        translateX(calc(var(--distance) * 36vw))
-        translateY(calc(min(var(--absolute), 2) * 9px))
-        scale(calc(1 - min(var(--absolute), 3) * 0.14));
+    .archives-header h1 {
+      font-size: 43px;
     }
 
-    .navigation {
-      gap: 25px;
+    .archive-stage {
+      padding: 80px 0 50px;
     }
 
-    .navigation-hint {
-      font-size: 8px;
+    .album-display {
+      width: min(74vw, 430px);
+    }
+
+    .album-caption {
+      margin-top: 19px;
+    }
+
+    .album-caption h2 {
+      font-size: 11px;
+    }
+
+    .navigation-arrow {
+      width: 35px;
+      height: 55px;
+    }
+
+    .navigation-arrow span {
+      font-size: 27px;
+    }
+
+    .navigation-arrow.previous {
+      left: 5px;
+    }
+
+    .navigation-arrow.next {
+      right: 5px;
+    }
+
+    #ambient-background {
+      filter: blur(65px) saturate(1.45) brightness(0.55);
+    }
+
+    .moodboard-section {
+      padding: 65px 22px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .album-display {
+      width: 70vw;
+    }
+
+    .navigation-arrow.previous {
+      left: 0;
+    }
+
+    .navigation-arrow.next {
+      right: 0;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .album-card {
-      transition-duration: 0.01ms;
+    .scroll-indicator span {
+      animation: none;
+    }
+
+    .archive-video,
+    .album-caption h2 {
+      transition: none;
     }
   }
 </style>
