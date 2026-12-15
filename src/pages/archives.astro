@@ -46,372 +46,345 @@
 </div>
 
 <script>
-  const albums = [
-    { file: '7220 deluxe.mp4', title: '7220 Deluxe' },
-    { file: '7220.mp4', title: '7220' },
-    { file: 'PlanA.mp4', title: 'Plan A' },
-    { file: 'almost healed-compressed.mp4', title: 'Almost Healed' },
-    { file: 'aternal etake.mp4', title: 'Aternal Etake' },
-    { file: 'atlonglastasap.mp4', title: 'At Long Last A$AP' },
-    { file: 'bad cameo.mp4', title: 'Bad Cameo' },
-    { file: 'bad time-compressed.mp4', title: 'Bad Time' },
-    { file: 'bluewaterroad kehlani.mp4', title: 'Blue Water Road' },
-    { file: 'cartunez.mp4', title: 'Cartunez' },
-    { file: 'clb.mp4', title: 'CLB' },
-    { file: 'dark demo tapes.mp4', title: 'Dark Demo Tapes' },
-    { file: 'dawn-compressed.mp4', title: 'Dawn' },
-    { file: 'deepthoughts.mp4', title: 'Deep Thoughts' },
-    { file: 'destined2win.mp4', title: 'Destined 2 Win' },
-    { file: 'dnd.mp4', title: 'DND' },
-    { file: 'dontcomehome-compressed.mp4', title: "Don't Come Home" },
-    { file: 'dreamsandnightmares.mp4', title: 'Dreams and Nightmares' },
-    { file: 'ds4ever-compressed.mp4', title: 'DS4Ever' },
-    { file: 'dugsrbad.mp4', title: 'Dugs R Bad' },
-    { file: 'eternal atake deluxe.mp4', title: 'Eternal Atake Deluxe' },
-    { file: 'forher2.mp4', title: 'For Her 2' },
-    { file: 'gangstaart2.mp4', title: 'Gangsta Art 2' },
-    { file: 'giftncurse.mp4', title: 'Gift N Curse' },
-    { file: 'gmfuoffset.mp4', title: 'GMFU' },
-    { file: 'hoodieszn.mp4', title: 'Hoodie SZN' },
-    { file: 'itsonlyme.mp4', title: "It's Only Me" },
-    { file: 'just getting started.mp4', title: 'Just Getting Started' },
-    { file: "l'angelo del male.mp4", title: "L'Angelo Del Male" },
-    { file: 'lastdayofsummer.mp4', title: 'Last Day of Summer' },
-    { file: 'maverick.mp4', title: 'Maverick' },
-    { file: 'neverloseme.mp4', title: 'Never Lose Me' },
-    { file: 'one of wun.mp4', title: 'One of Wun' },
-    { file: 'p4.mp4', title: 'P4' },
-    { file: 'pinktapes.mp4', title: 'Pink Tapes' },
-    { file: 'rapgameawful.mp4', title: 'Rap Game Awful' },
-    { file: 'setitoff.mp4', title: 'Set It Off' },
-    { file: 'somedaysimgoodsomedaysimnot.mp4', title: "Some Days I'm Good, Some Days I'm Not" },
-    { file: 'sos-compressed.mp4', title: 'SOS' },
-    { file: 'stilloverit.mp4', title: 'Still Over It' },
-    { file: 'take care.mp4', title: 'Take Care' },
-    { file: 'thankgod.mp4', title: 'Thank God' },
-    { file: 'theyjustaintyou.mp4', title: "They Just Ain't You" },
-    { file: 'tooyoungtobesad.mp4', title: 'Too Young to Be Sad' },
-    { file: 'true2myself.mp4', title: 'True 2 Myself' },
-    { file: 'umademeast4r-compressed.mp4', title: 'U Made Me a Star' },
-    { file: 'utopia.mp4', title: 'Utopia' },
-    { file: 'views.mp4', title: 'Views' },
-    { file: 'wasteland.mp4', title: 'Wasteland' },
-    { file: 'weloveyoutecca2-compressed.mp4', title: 'We Love You Tecca 2' },
-    { file: 'wheniwasdead.mp4', title: 'When I Was Dead' },
-    { file: 'whoisnardowick.mp4', title: 'Who Is Nardo Wick' },
-    { file: 'xperiment.mp4', title: 'Xperiment' },
-    { file: 'young genius.mp4', title: 'Young Genius' }
-  ];
+const albums = [
+  { file: '7220 deluxe.mp4', title: '7220 Deluxe' },
+  { file: '7220.mp4', title: '7220' },
+  { file: 'PlanA.mp4', title: 'Plan A' },
+  { file: 'almost healed-compressed.mp4', title: 'Almost Healed' },
+  { file: 'aternal etake.mp4', title: 'Aternal Etake' },
+  { file: 'atlonglastasap.mp4', title: 'At Long Last A$AP' },
+  { file: 'bad cameo.mp4', title: 'Bad Cameo' },
+  { file: 'bad time-compressed.mp4', title: 'Bad Time' },
+  { file: 'bluewaterroad kehlani.mp4', title: 'Blue Water Road' },
+  { file: 'cartunez.mp4', title: 'Cartunez' },
+  { file: 'clb.mp4', title: 'CLB' },
+  { file: 'dark demo tapes.mp4', title: 'Dark Demo Tapes' },
+  { file: 'dawn-compressed.mp4', title: 'Dawn' },
+  { file: 'deepthoughts.mp4', title: 'Deep Thoughts' },
+  { file: 'destined2win.mp4', title: 'Destined 2 Win' },
+  { file: 'dnd.mp4', title: 'DND' },
+  { file: 'dontcomehome-compressed.mp4', title: "Don't Come Home" },
+  { file: 'dreamsandnightmares.mp4', title: 'Dreams and Nightmares' },
+  { file: 'ds4ever-compressed.mp4', title: 'DS4Ever' },
+  { file: 'dugsrbad.mp4', title: 'Dugs R Bad' },
+  { file: 'eternal atake deluxe.mp4', title: 'Eternal Atake Deluxe' },
+  { file: 'forher2.mp4', title: 'For Her 2' },
+  { file: 'gangstaart2.mp4', title: 'Gangsta Art 2' },
+  { file: 'giftncurse.mp4', title: 'Gift N Curse' },
+  { file: 'gmfuoffset.mp4', title: 'GMFU' },
+  { file: 'hoodieszn.mp4', title: 'Hoodie SZN' },
+  { file: 'itsonlyme.mp4', title: "It's Only Me" },
+  { file: 'just getting started.mp4', title: 'Just Getting Started' },
+  { file: "l'angelo del male.mp4", title: "L'Angelo Del Male" },
+  { file: 'lastdayofsummer.mp4', title: 'Last Day of Summer' },
+  { file: 'maverick.mp4', title: 'Maverick' },
+  { file: 'neverloseme.mp4', title: 'Never Lose Me' },
+  { file: 'one of wun.mp4', title: 'One of Wun' },
+  { file: 'p4.mp4', title: 'P4' },
+  { file: 'pinktapes.mp4', title: 'Pink Tapes' },
+  { file: 'rapgameawful.mp4', title: 'Rap Game Awful' },
+  { file: 'setitoff.mp4', title: 'Set It Off' },
+  { file: 'somedaysimgoodsomedaysimnot.mp4', title: "Some Days I'm Good, Some Days I'm Not" },
+  { file: 'sos-compressed.mp4', title: 'SOS' },
+  { file: 'stilloverit.mp4', title: 'Still Over It' },
+  { file: 'take care.mp4', title: 'Take Care' },
+  { file: 'thankgod.mp4', title: 'Thank God' },
+  { file: 'theyjustaintyou.mp4', title: "They Just Ain't You" },
+  { file: 'tooyoungtobesad.mp4', title: 'Too Young to Be Sad' },
+  { file: 'true2myself.mp4', title: 'True 2 Myself' },
+  { file: 'umademeast4r-compressed.mp4', title: 'U Made Me a Star' },
+  { file: 'utopia.mp4', title: 'Utopia' },
+  { file: 'views.mp4', title: 'Views' },
+  { file: 'wasteland.mp4', title: 'Wasteland' },
+  { file: 'weloveyoutecca2-compressed.mp4', title: 'We Love You Tecca 2' },
+  { file: 'wheniwasdead.mp4', title: 'When I Was Dead' },
+  { file: 'whoisnardowick.mp4', title: 'Who Is Nardo Wick' },
+  { file: 'xperiment.mp4', title: 'Xperiment' },
+  { file: 'young genius.mp4', title: 'Young Genius' }
+];
 
-  const videoA = document.querySelector('#archive-video-a');
-  const videoB = document.querySelector('#archive-video-b');
-  const title = document.querySelector('#album-title');
-  const canvas = document.querySelector('#ambient-background');
-  const hero = document.querySelector('#archive-hero');
-  const context = canvas.getContext('2d');
+const videoA = document.querySelector('#archive-video-a');
+const videoB = document.querySelector('#archive-video-b');
+const title = document.querySelector('#album-title');
+const canvas = document.querySelector('#ambient-background');
+const hero = document.querySelector('#archive-hero');
+const context = canvas.getContext('2d');
 
-  let activeVideo = videoA;
-  let standbyVideo = videoB;
-  let displayedIndex = 0;
-  let desiredIndex = 0;
-  let navigationBusy = false;
-  let lastBackgroundFrame = 0;
-  let loadToken = 0;
+let activeVideo = videoA;
+let standbyVideo = videoB;
 
-  const shuffledAlbums = [...albums];
+let displayedIndex = -1;
+let desiredIndex = 0;
+let navigationDirection = 1;
+let navigationBusy = false;
+let lastBackgroundFrame = 0;
 
-  for (let i = shuffledAlbums.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffledAlbums[i], shuffledAlbums[j]] =
-      [shuffledAlbums[j], shuffledAlbums[i]];
-  }
+const failedAlbums = new Set();
+const shuffledAlbums = [...albums];
 
-  function wrapIndex(index) {
-    return (index + shuffledAlbums.length) % shuffledAlbums.length;
-  }
+for (let i = shuffledAlbums.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [shuffledAlbums[i], shuffledAlbums[j]] =
+    [shuffledAlbums[j], shuffledAlbums[i]];
+}
 
-  function getVideoURL(album) {
-    return `https://media.tturatth.com/${encodeURIComponent(album.file)}`;
-  }
+function wrapIndex(index) {
+  return (index + shuffledAlbums.length) % shuffledAlbums.length;
+}
 
-  function getErrorReason(video, error) {
-    if (video.error) {
-      switch (video.error.code) {
-        case 1:
-          return 'playback was interrupted';
-        case 2:
-          return 'network error while downloading';
-        case 3:
-          return 'video format or encoding could not be decoded';
-        case 4:
-          return 'video source is unavailable or unsupported';
-        default:
-          return `media error ${video.error.code}`;
-      }
+function getVideoURL(album) {
+  return `https://media.tturatth.com/${encodeURIComponent(album.file)}`;
+}
+
+function getErrorReason(video, error) {
+  if (error?.message) return error.message;
+
+  if (video.error) {
+    switch (video.error.code) {
+      case 1:
+        return 'playback was interrupted';
+      case 2:
+        return 'network error while downloading';
+      case 3:
+        return 'video format or encoding could not be decoded';
+      case 4:
+        return 'video source is unavailable or unsupported';
+      default:
+        return `media error ${video.error.code}`;
     }
-
-    return error?.message || 'unknown loading error';
   }
 
-  function resizeCanvas() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-    const bounds = hero.getBoundingClientRect();
+  return 'unknown loading error';
+}
 
-    canvas.width = Math.round(bounds.width * ratio);
-    canvas.height = Math.round(bounds.height * ratio);
+function resizeCanvas() {
+  const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+  const bounds = hero.getBoundingClientRect();
+
+  canvas.width = Math.round(bounds.width * ratio);
+  canvas.height = Math.round(bounds.height * ratio);
+}
+
+function updateBackground(timestamp) {
+  if (
+    timestamp - lastBackgroundFrame > 65 &&
+    activeVideo.readyState >= 2 &&
+    activeVideo.videoWidth > 0 &&
+    canvas.width > 0
+  ) {
+    lastBackgroundFrame = timestamp;
+
+    try {
+      const videoRatio = activeVideo.videoWidth / activeVideo.videoHeight;
+      const canvasRatio = canvas.width / canvas.height;
+
+      let sx = 0;
+      let sy = 0;
+      let sw = activeVideo.videoWidth;
+      let sh = activeVideo.videoHeight;
+
+      if (videoRatio > canvasRatio) {
+        sw = sh * canvasRatio;
+        sx = (activeVideo.videoWidth - sw) / 2;
+      } else {
+        sh = sw / canvasRatio;
+        sy = (activeVideo.videoHeight - sh) / 2;
+      }
+
+      context.drawImage(
+        activeVideo,
+        sx, sy, sw, sh,
+        0, 0, canvas.width, canvas.height
+      );
+    } catch (error) {
+      // Canvas sampling requires R2 CORS permissions.
+    }
   }
 
-  function updateBackground(timestamp) {
-    if (
-      timestamp - lastBackgroundFrame > 65 &&
-      activeVideo.readyState >= 2 &&
-      activeVideo.videoWidth > 0 &&
-      canvas.width > 0
+  requestAnimationFrame(updateBackground);
+}
+
+function updateTitle(text) {
+  title.classList.add('changing');
+
+  window.setTimeout(() => {
+    title.textContent = text;
+    title.classList.remove('changing');
+  }, 100);
+}
+
+function waitForVideo(video, album) {
+  return new Promise((resolve, reject) => {
+    let finished = false;
+
+    const cleanup = () => {
+      video.removeEventListener('canplay', onReady);
+      video.removeEventListener('error', onError);
+      window.clearTimeout(timeout);
+    };
+
+    const finish = (callback, value) => {
+      if (finished) return;
+      finished = true;
+      cleanup();
+      callback(value);
+    };
+
+    const onReady = () => finish(resolve, true);
+
+    const onError = () => {
+      finish(reject, new Error(getErrorReason(video)));
+    };
+
+    const timeout = window.setTimeout(() => {
+      finish(reject, new Error('loading timed out after 90 seconds'));
+    }, 90000);
+
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+
+    video.addEventListener('canplay', onReady);
+    video.addEventListener('error', onError);
+
+    video.src = getVideoURL(album);
+    video.load();
+
+    if (video.readyState >= 3) {
+      onReady();
+    }
+  });
+}
+
+async function loadAlbum(video, album) {
+  await waitForVideo(video, album);
+
+  if (video.readyState < 2) {
+    throw new Error('video has not buffered enough to play');
+  }
+
+  await video.play();
+  return true;
+}
+
+async function processNavigation() {
+  if (navigationBusy) return;
+
+  navigationBusy = true;
+  let attempts = 0;
+
+  try {
+    while (
+      displayedIndex !== desiredIndex &&
+      attempts < shuffledAlbums.length
     ) {
-      lastBackgroundFrame = timestamp;
+      const targetIndex = desiredIndex;
+      const album = shuffledAlbums[targetIndex];
+
+      attempts++;
+
+      if (failedAlbums.has(targetIndex)) {
+        desiredIndex = wrapIndex(targetIndex + navigationDirection);
+        continue;
+      }
+
+      updateTitle(`loading: ${album.title}`);
 
       try {
-        const videoRatio = activeVideo.videoWidth / activeVideo.videoHeight;
-        const canvasRatio = canvas.width / canvas.height;
+        await loadAlbum(standbyVideo, album);
 
-        let sx = 0;
-        let sy = 0;
-        let sw = activeVideo.videoWidth;
-        let sh = activeVideo.videoHeight;
-
-        if (videoRatio > canvasRatio) {
-          sw = sh * canvasRatio;
-          sx = (activeVideo.videoWidth - sw) / 2;
-        } else {
-          sh = sw / canvasRatio;
-          sy = (activeVideo.videoHeight - sh) / 2;
+        // A newer arrow click takes priority over this load.
+        if (targetIndex !== desiredIndex) {
+          standbyVideo.pause();
+          continue;
         }
 
-        context.drawImage(
-          activeVideo,
-          sx, sy, sw, sh,
-          0, 0, canvas.width, canvas.height
-        );
+        const previousVideo = activeVideo;
+        const nextVideo = standbyVideo;
+
+        nextVideo.classList.add('is-active');
+        previousVideo.classList.remove('is-active');
+
+        activeVideo = nextVideo;
+        standbyVideo = previousVideo;
+
+        displayedIndex = targetIndex;
+        updateTitle(album.title);
+
+        await new Promise(resolve => window.setTimeout(resolve, 420));
+
       } catch (error) {
-        // R2 CORS permissions are needed for canvas sampling.
-      }
-    }
+        failedAlbums.add(targetIndex);
 
-    requestAnimationFrame(updateBackground);
-  }
+        const reason = getErrorReason(standbyVideo, error);
 
-  function updateTitle(text) {
-    title.classList.add('changing');
+        console.error('ARCHIVES VIDEO ERROR', {
+          album: album.title,
+          filename: album.file,
+          url: getVideoURL(album),
+          reason,
+          mediaErrorCode: standbyVideo.error?.code ?? null,
+          readyState: standbyVideo.readyState,
+          networkState: standbyVideo.networkState
+        });
 
-    window.setTimeout(() => {
-      title.textContent = text;
-      title.classList.remove('changing');
-    }, 100);
-  }
-
-  function waitForVideo(video, album) {
-    const token = ++loadToken;
-
-    return new Promise((resolve, reject) => {
-      let finished = false;
-
-      const cleanup = () => {
-        video.removeEventListener('canplay', onReady);
-        video.removeEventListener('error', onError);
-        window.clearTimeout(timeout);
-      };
-
-      const finish = (callback, value) => {
-        if (finished) return;
-        finished = true;
-        cleanup();
-        callback(value);
-      };
-
-      const onReady = () => {
-        if (token !== loadToken) {
-          finish(resolve, false);
-          return;
+        // If another album was requested during loading,
+        // follow that request instead of overriding it.
+        if (targetIndex !== desiredIndex) {
+          continue;
         }
 
-        finish(resolve, true);
-      };
+        updateTitle(`skipping: ${album.title}`);
 
-      const onError = () => {
-        finish(
-          reject,
-          new Error(getErrorReason(video))
-        );
-      };
-
-      // Allow slow R2 transfers up to 90 seconds.
-      const timeout = window.setTimeout(() => {
-        finish(
-          reject,
-          new Error('loading timed out after 90 seconds')
-        );
-      }, 90000);
-
-      video.pause();
-      video.removeAttribute('src');
-      video.load();
-
-      video.addEventListener('canplay', onReady);
-      video.addEventListener('error', onError);
-
-      video.src = getVideoURL(album);
-      video.load();
-
-      if (video.readyState >= 3) {
-        onReady();
-      }
-    });
-  }
-
-  async function loadAlbum(video, album) {
-    const ready = await waitForVideo(video, album);
-
-    if (!ready) return false;
-
-    if (video.readyState < 2) {
-      throw new Error('video has not buffered enough to play');
-    }
-
-    await video.play();
-    return true;
-  }
-
-  async function processNavigation() {
-    if (navigationBusy) return;
-
-    navigationBusy = true;
-
-    try {
-      while (displayedIndex !== desiredIndex) {
-        const targetIndex = desiredIndex;
-        const album = shuffledAlbums[targetIndex];
-
-        updateTitle(`loading: ${album.title}`);
-
-        try {
-          const ready = await loadAlbum(standbyVideo, album);
-
-          if (!ready || targetIndex !== desiredIndex) {
-            continue;
-          }
-
-          const previousVideo = activeVideo;
-          const nextVideo = standbyVideo;
-
-          nextVideo.classList.add('is-active');
-          previousVideo.classList.remove('is-active');
-
-          activeVideo = nextVideo;
-          standbyVideo = previousVideo;
-
-          displayedIndex = targetIndex;
-          updateTitle(album.title);
-
-          // Let the crossfade finish before reusing the previous player.
-          await new Promise(resolve => window.setTimeout(resolve, 420));
-
-        } catch (error) {
-          // If the user has already requested another album,
-          // skip this failure and try the latest selection.
-          if (targetIndex !== desiredIndex) {
-            continue;
-          }
-
-          const reason = getErrorReason(standbyVideo, error);
-
-          console.error('ARCHIVES VIDEO ERROR', {
-            album: album.title,
-            filename: album.file,
-            url: getVideoURL(album),
-            reason,
-            mediaErrorCode: standbyVideo.error?.code ?? null,
-            readyState: standbyVideo.readyState,
-            networkState: standbyVideo.networkState
-          });
-
-          title.textContent = `unable to load: ${album.title} — ${reason}`;
-
-          // Keep the current working album and allow navigation to continue.
-          desiredIndex = displayedIndex;
-          break;
-        }
-      }
-    } finally {
-      navigationBusy = false;
-
-      if (displayedIndex !== desiredIndex) {
-        processNavigation();
+        desiredIndex = wrapIndex(targetIndex + navigationDirection);
       }
     }
-  }
 
-  function navigate(direction) {
-    desiredIndex = wrapIndex(desiredIndex + direction);
+    if (attempts >= shuffledAlbums.length && displayedIndex !== desiredIndex) {
+      updateTitle('no playable albums found');
+      desiredIndex = displayedIndex;
+    }
 
-    updateTitle(`loading: ${shuffledAlbums[desiredIndex].title}`);
-    processNavigation();
-  }
+  } finally {
+    navigationBusy = false;
 
-  async function loadFirstAlbum() {
-    const firstAlbum = shuffledAlbums[0];
-
-    updateTitle(`loading: ${firstAlbum.title}`);
-
-    try {
-      const ready = await loadAlbum(activeVideo, firstAlbum);
-
-      if (!ready) return;
-
-      displayedIndex = 0;
-      desiredIndex = 0;
-
-      updateTitle(firstAlbum.title);
-
-    } catch (error) {
-      const reason = getErrorReason(activeVideo, error);
-
-      console.error('ARCHIVES FIRST VIDEO ERROR', {
-        album: firstAlbum.title,
-        filename: firstAlbum.file,
-        url: getVideoURL(firstAlbum),
-        reason,
-        mediaErrorCode: activeVideo.error?.code ?? null,
-        readyState: activeVideo.readyState,
-        networkState: activeVideo.networkState
-      });
-
-      title.textContent = `unable to load: ${firstAlbum.title} — ${reason}`;
+    if (displayedIndex !== desiredIndex) {
+      processNavigation();
     }
   }
+}
 
-  document
-    .querySelector('#previous-album')
-    .addEventListener('click', () => navigate(-1));
+function navigate(direction) {
+  navigationDirection = direction;
+  desiredIndex = wrapIndex(desiredIndex + direction);
 
-  document
-    .querySelector('#next-album')
-    .addEventListener('click', () => navigate(1));
+  updateTitle(`loading: ${shuffledAlbums[desiredIndex].title}`);
+  processNavigation();
+}
 
-  document.addEventListener('keydown', (event) => {
-    if (
-      event.target instanceof HTMLInputElement ||
-      event.target instanceof HTMLTextAreaElement
-    ) return;
+document
+  .querySelector('#previous-album')
+  .addEventListener('click', () => navigate(-1));
 
-    if (event.key === 'ArrowLeft') navigate(-1);
-    if (event.key === 'ArrowRight') navigate(1);
-  });
+document
+  .querySelector('#next-album')
+  .addEventListener('click', () => navigate(1));
 
-  window.addEventListener('resize', resizeCanvas);
+document.addEventListener('keydown', event => {
+  if (
+    event.target instanceof HTMLInputElement ||
+    event.target instanceof HTMLTextAreaElement
+  ) return;
 
-  resizeCanvas();
-  loadFirstAlbum();
-  requestAnimationFrame(updateBackground);
+  if (event.key === 'ArrowLeft') navigate(-1);
+  if (event.key === 'ArrowRight') navigate(1);
+});
+
+window.addEventListener('resize', resizeCanvas);
+
+resizeCanvas();
+processNavigation();
+requestAnimationFrame(updateBackground);
 </script>
 
 <style>
