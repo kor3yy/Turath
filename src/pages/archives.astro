@@ -68,508 +68,519 @@ const records = videos.map((video, index) => ({
 
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#111111" />
-    <title>archives — turath</title>
-    <meta
-      name="description"
-      content="An ongoing visual archive by Turath."
-    />
-  </head>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111111" />
+  <title>archives — turath</title>
+  <meta name="description" content="An ongoing visual archive by Turath." />
+</head>
 
-  <body>
-    <header class="topbar">
-      <a href="/" class="brand">TURATH</a>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand">TURATH</a>
+    <nav aria-label="Main navigation">
+      <a href="/">home</a>
+      <a href="/about">about</a>
+      <a href="/archives" aria-current="page">archives</a>
+    </nav>
+    <span class="topbar-label">INDEPENDENT VISUAL ARCHIVE</span>
+  </header>
 
-      <nav aria-label="Main navigation">
-        <a href="/">home</a>
-        <a href="/about">about</a>
-        <a href="/archives" aria-current="page">archives</a>
-      </nav>
+  <main>
+    <section class="intro">
+      <div class="intro-top">
+        <span>COLLECTION Nº 001</span>
+        <span>AN ONGOING RECORD</span>
+      </div>
+      <h1>archives<span>.</span></h1>
+      <div class="intro-bottom">
+        <p>Fragments, memories, moving images and things worth keeping.</p>
+        <span>54 RECORDS</span>
+      </div>
+    </section>
 
-      <span class="topbar-label">INDEPENDENT VISUAL ARCHIVE</span>
-    </header>
+    <section class="experience" aria-label="Interactive visual archive">
+      <div class="ambient" id="ambient"></div>
+      <div class="ambient-shade"></div>
 
-    <main>
-      <section class="intro">
-        <div class="intro-top">
-          <span>COLLECTION Nº 001</span>
-          <span>AN ONGOING RECORD</span>
-        </div>
+      <div class="carousel-heading">
+        <span>SELECTED RECORD</span>
+        <span id="counter">01 / 54</span>
+      </div>
 
-        <h1>archives<span>.</span></h1>
-
-        <div class="intro-bottom">
-          <p>Fragments, memories, moving images and things worth keeping.</p>
-          <span>{records.length} RECORDS</span>
-        </div>
-      </section>
-
-      <div class="archive-rule"></div>
-
-      <section class="gallery" id="archive-gallery" aria-label="Visual archive">
-        {records.map((video) => (
-          <button
-            class="archive-tile"
-            type="button"
-            aria-label={`Reveal ${video.title}`}
-            aria-pressed="false"
-            data-archive-tile
-          >
-            <span class="tile-inner">
-              <video
-                class="tile-media"
-                data-src={video.url}
-                muted
-                loop
-                playsinline
-                preload="none"
-                tabindex="-1"
-                aria-hidden="true"
-              ></video>
-
-              <span class="tile-index">{video.number}</span>
-              <span class="tile-hint">CLICK TO REVEAL</span>
-
-              <span class="tile-copy">
-                <span class="tile-copy-small">TURATH ARCHIVE</span>
-                <span class="tile-title">{video.title}</span>
-                <span class="tile-copy-bottom">VISUAL RECORD</span>
+      <div class="carousel-window" id="carousel">
+        <div class="carousel-track" id="track">
+          {records.map((video, index) => (
+            <button
+              class:list={['record', index === 0 && 'active']}
+              type="button"
+              data-index={index}
+              aria-label={`Select ${video.title}`}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+            >
+              <span class="record-frame">
+                <video
+                  class="record-video"
+                  data-video={video.url}
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-hidden="true"
+                ></video>
+                <span class="record-placeholder">
+                  <span>{video.number}</span>
+                </span>
+                <span class="record-overlay"></span>
               </span>
+              <span class="record-caption">{video.title}</span>
+              <span class="record-number">{video.number}</span>
+            </button>
+          ))}
+        </div>
+      </div>
 
-              <span class="tile-error">VIDEO UNAVAILABLE</span>
-            </span>
-          </button>
-        ))}
-      </section>
+      <div class="details">
+        <div>
+          <span class="detail-label">NOW EXPLORING</span>
+          <h2 id="current-title">7220 Deluxe</h2>
+        </div>
+        <div class="controls">
+          <button type="button" id="previous" aria-label="Previous record">←</button>
+          <button type="button" id="next" aria-label="Next record">→</button>
+        </div>
+      </div>
 
-      <footer class="archive-footer">
-        <span>TURATH — تراث</span>
-        <span>AN ARCHIVE WITHOUT AN END.</span>
-        <a href="/">RETURN HOME ↑</a>
-      </footer>
-    </main>
+      <div class="bottom-line">
+        <span>SCROLL / DRAG TO EXPLORE</span>
+        <span>ONE RECORD AT A TIME</span>
+      </div>
+    </section>
 
-    <script>
-      const gallery = document.querySelector<HTMLElement>('#archive-gallery');
+    <footer class="archive-footer">
+      <span>TURATH — تراث</span>
+      <span>AN ARCHIVE WITHOUT AN END.</span>
+      <a href="/">RETURN HOME ↑</a>
+    </footer>
+  </main>
 
-      if (gallery) {
-        const tiles = Array.from(
-          gallery.querySelectorAll<HTMLButtonElement>('[data-archive-tile]')
-        );
+  <script define:vars={{ records }}>
+    const track = document.querySelector('#track');
+    const carousel = document.querySelector('#carousel');
+    const ambient = document.querySelector('#ambient');
+    const title = document.querySelector('#current-title');
+    const counter = document.querySelector('#counter');
+    const buttons = Array.from(document.querySelectorAll('.record'));
+    const previous = document.querySelector('#previous');
+    const next = document.querySelector('#next');
 
-        // Shuffle the visual order while keeping every record.
-        for (let i = tiles.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
-        }
+    let current = 0;
+    let activeVideo = null;
+    let touchStart = 0;
 
-        tiles.forEach((tile) => gallery.appendChild(tile));
+    // Randomize the collection while preserving all 54 records.
+    for (let i = buttons.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [buttons[i], buttons[j]] = [buttons[j], buttons[i]];
+    }
 
-        // Flip interaction.
-        tiles.forEach((tile) => {
-          tile.addEventListener('click', () => {
-            const flipped = tile.classList.toggle('is-flipped');
-            tile.setAttribute('aria-pressed', String(flipped));
-          });
-        });
+    buttons.forEach(button => track.appendChild(button));
 
-        // Load videos only when they approach the viewport.
-        const videoObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              const video = entry.target as HTMLVideoElement;
-              const tile = video.closest('.archive-tile');
+    function getRecord(index) {
+      return records[Number(buttons[index].dataset.index)];
+    }
 
-              if (entry.isIntersecting) {
-                if (!video.src && video.dataset.src) {
-                  video.src = video.dataset.src;
-                  video.load();
-                }
+    function updateBackground(record) {
+      // The background uses the same video as a muted, paused still frame.
+      // It is not an additional continuously playing video.
+      ambient.style.backgroundImage = `url("${record.url}#t=0.5")`;
+    }
 
-                video.play().catch(() => {
-                  // Playback can be retried when the video re-enters view.
-                });
-              } else {
-                video.pause();
-              }
-            });
-          },
-          {
-            rootMargin: '500px 0px',
-            threshold: 0.01,
-          }
-        );
-
-        tiles.forEach((tile) => {
-          const video = tile.querySelector<HTMLVideoElement>('.tile-media');
-
-          if (video) {
-            video.muted = true;
-            video.addEventListener('error', () => {
-              tile.classList.add('video-error');
-            });
-            videoObserver.observe(video);
-          }
-        });
+    function stopActiveVideo() {
+      if (activeVideo) {
+        activeVideo.pause();
+        activeVideo.removeAttribute('src');
+        activeVideo.load();
+        activeVideo = null;
       }
-    </script>
+    }
 
-    <style>
-      :root {
-        color-scheme: dark;
-        --archive-bg: #111111;
-        --archive-text: #e9e6df;
-        --archive-muted: #77746e;
-        --archive-line: rgba(233, 230, 223, 0.18);
+    function selectRecord(index) {
+      current = (index + buttons.length) % buttons.length;
+      stopActiveVideo();
+
+      buttons.forEach((button, i) => {
+        const active = i === current;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+
+        const offset = i - current;
+        button.style.setProperty('--offset', offset);
+      });
+
+      const record = getRecord(current);
+      title.textContent = record.title;
+      counter.textContent =
+        `${String(current + 1).padStart(2, '0')} / ${String(buttons.length).padStart(2, '0')}`;
+
+      updateBackground(record);
+
+      const video = buttons[current].querySelector('.record-video');
+      video.src = video.dataset.video;
+      video.load();
+      activeVideo = video;
+
+      video.play().catch(() => {});
+
+      // Nearby items remain static. Only the centre record plays.
+      buttons[current].scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+        inline: 'center'
+      });
+    }
+
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        selectRecord(index);
+      });
+    });
+
+    previous.addEventListener('click', () => selectRecord(current - 1));
+    next.addEventListener('click', () => selectRecord(current + 1));
+
+    carousel.addEventListener('wheel', event => {
+      if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+        event.preventDefault();
+        selectRecord(current + (event.deltaY > 0 ? 1 : -1));
       }
+    }, { passive: false });
 
-      * {
-        box-sizing: border-box;
+    carousel.addEventListener('touchstart', event => {
+      touchStart = event.touches[0].clientX;
+    }, { passive: true });
+
+    carousel.addEventListener('touchend', event => {
+      const distance = touchStart - event.changedTouches[0].clientX;
+      if (Math.abs(distance) > 45) {
+        selectRecord(current + (distance > 0 ? 1 : -1));
       }
+    }, { passive: true });
 
-      html {
-        background: var(--archive-bg);
-        scroll-behavior: smooth;
+    document.addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight') selectRecord(current + 1);
+      if (event.key === 'ArrowLeft') selectRecord(current - 1);
+    });
+
+    // Release video resources when the tab is hidden.
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (activeVideo) activeVideo.pause();
+      } else if (activeVideo) {
+        activeVideo.play().catch(() => {});
       }
+    });
 
-      body {
-        margin: 0;
-        min-height: 100vh;
-        background: var(--archive-bg);
-        color: var(--archive-text);
-        font-family: Arial, Helvetica, sans-serif;
+    selectRecord(0);
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111;
+      --text: #e9e6df;
+      --muted: #89857d;
+      --line: rgba(233,230,223,.17);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--bg);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      min-height: 72px;
+      padding: 0 4vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 5;
+    }
+
+    .brand {
+      font-family: monospace;
+      font-size: 13px;
+      letter-spacing: .16em;
+    }
+
+    .topbar nav {
+      display: flex;
+      gap: 26px;
+      font-family: monospace;
+      font-size: 10px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .topbar nav a[aria-current="page"] { color: var(--muted); }
+
+    .topbar-label {
+      color: var(--muted);
+      font: 9px monospace;
+      letter-spacing: .12em;
+    }
+
+    main { padding: 0 4vw; }
+
+    .intro {
+      padding: clamp(65px, 10vw, 120px) 0 38px;
+    }
+
+    .intro-top, .intro-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      color: var(--muted);
+      font: 9px monospace;
+      letter-spacing: .13em;
+    }
+
+    .intro h1 {
+      margin: 28px 0 22px -7px;
+      font: 400 clamp(76px, 14vw, 180px)/.9 "Courier New", monospace;
+      letter-spacing: -.105em;
+    }
+
+    .intro h1 span { color: #8f8a80; }
+
+    .intro-bottom p {
+      max-width: 390px;
+      margin: 0;
+      color: var(--text);
+      font: 17px/1.6 Georgia, serif;
+      letter-spacing: 0;
+    }
+
+    .experience {
+      position: relative;
+      min-height: 670px;
+      padding: 30px 0 25px;
+      overflow: hidden;
+      background: #171614;
+      isolation: isolate;
+    }
+
+    .ambient, .ambient-shade {
+      position: absolute;
+      inset: -35px;
+      z-index: -2;
+      background-position: center;
+      background-size: cover;
+      transition: background-image .5s ease;
+    }
+
+    .ambient {
+      filter: blur(38px) brightness(.28) saturate(.65);
+      transform: scale(1.1);
+    }
+
+    .ambient-shade {
+      z-index: -1;
+      background: linear-gradient(90deg, rgba(12,12,12,.65), rgba(12,12,12,.25), rgba(12,12,12,.65));
+    }
+
+    .carousel-heading, .bottom-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 4vw;
+      color: rgba(255,255,255,.55);
+      font: 9px monospace;
+      letter-spacing: .15em;
+    }
+
+    .carousel-window {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      padding: 45px 0 30px;
+      touch-action: pan-y;
+    }
+
+    .carousel-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      gap: 17px;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .record {
+      flex: 0 0 clamp(150px, 20vw, 250px);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      opacity: .43;
+      filter: blur(2px);
+      transform: scale(.78);
+      transition: transform .55s ease, opacity .55s ease, filter .55s ease;
+    }
+
+    .record.active {
+      opacity: 1;
+      filter: none;
+      transform: scale(1);
+    }
+
+    .record-frame {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #252320;
+    }
+
+    .record-video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #252320;
+    }
+
+    .record-placeholder {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: rgba(255,255,255,.4);
+      font: 11px monospace;
+      pointer-events: none;
+    }
+
+    .record-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(transparent 65%, rgba(0,0,0,.25));
+    }
+
+    .record-caption {
+      display: block;
+      padding-top: 13px;
+      font: 14px Georgia, serif;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .record-number {
+      display: block;
+      padding-top: 6px;
+      color: rgba(255,255,255,.45);
+      font: 8px monospace;
+      letter-spacing: .15em;
+    }
+
+    .details {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      padding: 22px 4vw 35px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      margin: 0 4vw;
+    }
+
+    .detail-label {
+      color: rgba(255,255,255,.5);
+      font: 8px monospace;
+      letter-spacing: .15em;
+    }
+
+    .details h2 {
+      margin: 9px 0 0;
+      font: 400 clamp(25px, 4vw, 42px) Georgia, serif;
+    }
+
+    .controls { display: flex; gap: 8px; }
+
+    .controls button {
+      width: 43px;
+      height: 43px;
+      border: 1px solid rgba(255,255,255,.35);
+      background: transparent;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .controls button:hover { background: rgba(255,255,255,.12); }
+
+    .bottom-line { padding-top: 12px; }
+
+    .archive-footer {
+      min-height: 85px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font: 9px monospace;
+      letter-spacing: .12em;
+    }
+
+    @media (max-width: 700px) {
+      .topbar { min-height: 62px; padding: 0 5vw; }
+      .topbar-label { display: none; }
+      .topbar nav { gap: 17px; font-size: 9px; }
+      main { padding: 0 5vw; }
+      .intro { padding-top: 85px; }
+      .intro h1 { font-size: 22vw; }
+      .intro-top, .intro-bottom { font-size: 8px; }
+      .intro-bottom p { max-width: 220px; font-size: 13px; }
+      .experience { min-height: 570px; }
+      .carousel-window { padding: 55px 0 35px; }
+      .carousel-track { gap: 9px; }
+      .record { flex-basis: 66vw; }
+      .record:not(.active) { transform: scale(.7); }
+      .record.active { transform: scale(1); }
+      .details { margin: 0 5vw; padding: 22px 0 30px; }
+      .archive-footer { flex-wrap: wrap; padding: 20px 0; font-size: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
       }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .topbar {
-        min-height: 72px;
-        padding: 0 4vw;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 24px;
-        border-bottom: 1px solid var(--archive-line);
-      }
-
-      .brand {
-        font-family: monospace;
-        font-size: 13px;
-        letter-spacing: 0.16em;
-      }
-
-      .topbar nav {
-        display: flex;
-        align-items: center;
-        gap: 26px;
-        font-family: monospace;
-        font-size: 10px;
-        letter-spacing: 0.13em;
-        text-transform: uppercase;
-      }
-
-      .topbar nav a[aria-current="page"] {
-        color: var(--archive-muted);
-      }
-
-      .topbar-label {
-        color: var(--archive-muted);
-        font-family: monospace;
-        font-size: 9px;
-        letter-spacing: 0.12em;
-      }
-
-      main {
-        width: 100%;
-        margin: 0 auto;
-        padding: 0 4vw;
-      }
-
-      .intro {
-        padding: clamp(65px, 10vw, 130px) 0 38px;
-      }
-
-      .intro-top,
-      .intro-bottom {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 20px;
-        color: var(--archive-muted);
-        font-family: monospace;
-        font-size: 9px;
-        letter-spacing: 0.13em;
-      }
-
-      .intro h1 {
-        margin: 28px 0 22px -7px;
-        font-family: "Courier New", monospace;
-        font-size: clamp(76px, 14vw, 180px);
-        font-weight: 400;
-        letter-spacing: -0.105em;
-        line-height: 0.9;
-      }
-
-      .intro h1 span {
-        color: #8f8a80;
-      }
-
-      .intro-bottom p {
-        max-width: 390px;
-        margin: 0;
-        color: var(--archive-text);
-        font-family: Georgia, serif;
-        font-size: clamp(13px, 1.5vw, 17px);
-        letter-spacing: 0;
-        line-height: 1.6;
-      }
-
-      .archive-rule {
-        height: 1px;
-        margin-bottom: 24px;
-        background: var(--archive-line);
-      }
-
-      /* Every record uses the exact same square footprint. */
-      .gallery {
-        display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 3px;
-        align-items: start;
-        padding-bottom: 90px;
-      }
-
-      .archive-tile {
-        position: relative;
-        display: block;
-        width: 100%;
-        aspect-ratio: 1 / 1;
-        min-width: 0;
-        padding: 0;
-        overflow: hidden;
-        border: 0;
-        border-radius: 0;
-        background: #242321;
-        color: inherit;
-        cursor: pointer;
-        perspective: 1000px;
-        -webkit-tap-highlight-color: transparent;
-      }
-
-      .tile-inner {
-        position: absolute;
-        inset: 0;
-        display: block;
-        overflow: hidden;
-        background: #242321;
-        transform-style: preserve-3d;
-        transition: transform 750ms cubic-bezier(0.2, 0.75, 0.2, 1);
-      }
-
-      .archive-tile.is-flipped .tile-inner {
-        transform: rotateY(180deg);
-      }
-
-      .tile-media {
-        position: absolute;
-        inset: 0;
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        background: #242321;
-        backface-visibility: hidden;
-      }
-
-      /* Counter-rotate the media so it remains visible on the reverse side. */
-      .archive-tile.is-flipped .tile-media {
-        transform: rotateY(180deg) scaleX(-1);
-        filter: invert(1) blur(7px) brightness(0.7);
-      }
-
-      .tile-index,
-      .tile-hint {
-        position: absolute;
-        z-index: 2;
-        color: rgba(255, 255, 255, 0.9);
-        font-family: monospace;
-        font-size: 9px;
-        letter-spacing: 0.1em;
-        pointer-events: none;
-      }
-
-      .tile-index {
-        top: 10px;
-        left: 11px;
-      }
-
-      .tile-hint {
-        right: 11px;
-        bottom: 10px;
-        font-size: 8px;
-      }
-
-      .tile-copy {
-        position: absolute;
-        inset: 0;
-        z-index: 3;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        padding: 14px;
-        opacity: 0;
-        transform: rotateY(180deg);
-        backface-visibility: hidden;
-        text-align: center;
-        pointer-events: none;
-        transition: opacity 350ms ease 180ms;
-      }
-
-      .archive-tile.is-flipped .tile-copy {
-        opacity: 1;
-      }
-
-      .archive-tile.is-flipped .tile-index,
-      .archive-tile.is-flipped .tile-hint {
-        opacity: 0;
-      }
-
-      .tile-copy-small,
-      .tile-copy-bottom {
-        font-family: monospace;
-        font-size: 8px;
-        letter-spacing: 0.15em;
-      }
-
-      .tile-title {
-        font-family: Georgia, serif;
-        font-size: clamp(16px, 2vw, 29px);
-        font-weight: 400;
-        line-height: 1.15;
-      }
-
-      .tile-error {
-        position: absolute;
-        inset: 0;
-        z-index: 4;
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 12px;
-        background: #242321;
-        color: #aaa49a;
-        font-family: monospace;
-        font-size: 9px;
-        letter-spacing: 0.12em;
-        text-align: center;
-      }
-
-      .archive-tile.video-error .tile-error {
-        display: flex;
-      }
-
-      .archive-footer {
-        min-height: 85px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-        border-top: 1px solid var(--archive-line);
-        color: var(--archive-muted);
-        font-family: monospace;
-        font-size: 9px;
-        letter-spacing: 0.12em;
-      }
-
-      @media (max-width: 900px) {
-        .gallery {
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
-      }
-
-      @media (max-width: 600px) {
-        .topbar {
-          min-height: 62px;
-          padding: 0 5vw;
-        }
-
-        .topbar-label {
-          display: none;
-        }
-
-        .topbar nav {
-          gap: 17px;
-          font-size: 9px;
-        }
-
-        main {
-          padding: 0 5vw;
-        }
-
-        .intro {
-          padding-top: 90px;
-        }
-
-        .intro h1 {
-          font-size: 22vw;
-        }
-
-        .intro-top,
-        .intro-bottom {
-          font-size: 8px;
-        }
-
-        .intro-bottom {
-          align-items: flex-end;
-        }
-
-        .intro-bottom p {
-          max-width: 220px;
-        }
-
-        .gallery {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 3px;
-          padding-bottom: 65px;
-        }
-
-        .tile-hint {
-          font-size: 7px;
-        }
-
-        .tile-title {
-          font-size: clamp(13px, 4vw, 20px);
-        }
-
-        .archive-footer {
-          flex-wrap: wrap;
-          padding: 20px 0;
-          font-size: 8px;
-        }
-      }
-
-      @media (max-width: 380px) {
-        .gallery {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          scroll-behavior: auto !important;
-          transition-duration: 0.01ms !important;
-        }
-      }
-    </style>
-  </body>
+    }
+  </style>
+</body>
 </html>
