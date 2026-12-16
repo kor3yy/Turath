@@ -139,7 +139,7 @@ const videoB = document.querySelector('#archive-video-b');
 const title = document.querySelector('#album-title');
 const canvas = document.querySelector('#ambient-background');
 const hero = document.querySelector('#archive-hero');
-const context = canvas.getContext('2d');
+const context = canvas.getContext('2d', { alpha: false });
 
 let activeVideo = videoA;
 let standbyVideo = videoB;
@@ -148,8 +148,8 @@ let displayedIndex = -1;
 let desiredIndex = 0;
 let navigationDirection = 1;
 let navigationBusy = false;
-let lastBackgroundFrame = 0;
 let titleTimer;
+let backgroundTimer = null;
 
 const failedAlbums = new Set();
 const shuffledAlbums = [...albums];
@@ -189,51 +189,88 @@ function resetVideo(video) {
 }
 
 function resizeCanvas() {
-  const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
   const bounds = hero.getBoundingClientRect();
 
-  canvas.width = Math.round(bounds.width * ratio);
-  canvas.height = Math.round(bounds.height * ratio);
-}
+  // Use a much smaller canvas while preserving its stretched visual appearance.
+  const ratio = Math.min(window.devicePixelRatio || 1, 0.65);
 
-function updateBackground(timestamp) {
-  if (
-    timestamp - lastBackgroundFrame > 65 &&
-    activeVideo.readyState >= 2 &&
-    activeVideo.videoWidth > 0 &&
-    canvas.width > 0
-  ) {
-    lastBackgroundFrame = timestamp;
+  let width = Math.round(bounds.width * ratio);
+  let height = Math.round(bounds.height * ratio);
 
-    try {
-      const videoRatio = activeVideo.videoWidth / activeVideo.videoHeight;
-      const canvasRatio = canvas.width / canvas.height;
+  // Limit the canvas to 640 x 360 pixels.
+  const scale = Math.min(1, 640 / width, 360 / height);
 
-      let sx = 0;
-      let sy = 0;
-      let sw = activeVideo.videoWidth;
-      let sh = activeVideo.videoHeight;
+  width = Math.max(1, Math.round(width * scale));
+  height = Math.max(1, Math.round(height * scale));
 
-      if (videoRatio > canvasRatio) {
-        sw = sh * canvasRatio;
-        sx = (activeVideo.videoWidth - sw) / 2;
-      } else {
-        sh = sw / canvasRatio;
-        sy = (activeVideo.videoHeight - sh) / 2;
-      }
-
-      context.drawImage(
-        activeVideo,
-        sx, sy, sw, sh,
-        0, 0, canvas.width, canvas.height
-      );
-    } catch (error) {
-      // Canvas sampling may fail if the source does not permit CORS.
-    }
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width;
+    canvas.height = height;
   }
 
-  requestAnimationFrame(updateBackground);
+  updateBackground();
 }
+
+function updateBackground() {
+  if (
+    document.hidden ||
+    activeVideo.readyState < 2 ||
+    activeVideo.videoWidth === 0 ||
+    canvas.width === 0
+  ) {
+    return;
+  }
+
+  try {
+    const videoRatio = activeVideo.videoWidth / activeVideo.videoHeight;
+    const canvasRatio = canvas.width / canvas.height;
+
+    let sx = 0;
+    let sy = 0;
+    let sw = activeVideo.videoWidth;
+    let sh = activeVideo.videoHeight;
+
+    if (videoRatio > canvasRatio) {
+      sw = sh * canvasRatio;
+      sx = (activeVideo.videoWidth - sw) / 2;
+    } else {
+      sh = sw / canvasRatio;
+      sy = (activeVideo.videoHeight - sh) / 2;
+    }
+
+    context.drawImage(
+      activeVideo,
+      sx, sy, sw, sh,
+      0, 0, canvas.width, canvas.height
+    );
+  } catch (error) {
+    // Canvas sampling may fail if the source does not permit CORS.
+  }
+}
+
+function startBackgroundRendering() {
+  if (backgroundTimer !== null || document.hidden) return;
+
+  updateBackground();
+
+  // Four background updates per second instead of continuous rendering.
+  backgroundTimer = window.setInterval(updateBackground, 250);
+}
+
+function stopBackgroundRendering() {
+  if (backgroundTimer !== null) {
+    window.clearInterval(backgroundTimer);
+    backgroundTimer = null;
+  }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    stopBackgroundRendering();
+  } else {
+    startBackgroundRendering();
+  }
+});
 
 function updateTitle(text) {
   title.classList.add('changing');
@@ -350,7 +387,16 @@ async function processNavigation() {
         displayedIndex = targetIndex;
         updateTitle(album.title);
 
+        // Refresh the blurred background with the new album.
+        updateBackground();
+
+        // Allow the crossfade to finish before stopping the old video.
         await new Promise(resolve => window.setTimeout(resolve, 420));
+
+        // Important: stop decoding and release the previous video resource.
+        if (previousVideo !== activeVideo) {
+          resetVideo(previousVideo);
+        }
 
       } catch (error) {
         if (targetIndex !== desiredIndex) {
@@ -420,8 +466,8 @@ document.addEventListener('keydown', event => {
 window.addEventListener('resize', resizeCanvas);
 
 resizeCanvas();
+startBackgroundRendering();
 processNavigation();
-requestAnimationFrame(updateBackground);
 </script>
 
 <style>
@@ -462,7 +508,7 @@ requestAnimationFrame(updateBackground);
     inset: -15%;
     width: 130%;
     height: 130%;
-    filter: blur(85px) saturate(2.25) brightness(1.05) contrast(1.15);
+    filter: blur(45px) saturate(1.9) brightness(1.05) contrast(1.1);
     opacity: 1;
     transform: scale(1.08);
     pointer-events: none;
@@ -792,7 +838,7 @@ requestAnimationFrame(updateBackground);
     }
 
     #ambient-background {
-      filter: blur(65px) saturate(2.1) brightness(0.95) contrast(1.15);
+      filter: blur(45px) saturate(1.8) brightness(0.95) contrast(1.1);
     }
 
     .moodboard-section {
