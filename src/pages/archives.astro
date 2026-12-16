@@ -35,6 +35,11 @@
         </div>
       </section>
 
+      <aside class="album-reflection" id="album-reflection">
+        <span class="reflection-label">PERSONAL NOTES</span>
+        <p id="reflection-text">A reflection for this album is coming soon.</p>
+      </aside>
+
       <button class="navigation-arrow next" id="next-album" type="button" aria-label="Next album">
         <span></span>
       </button>
@@ -55,13 +60,48 @@
 
 <script>
 const albums = [
-  { file: '7220 deluxe.mp4', title: '7220 Deluxe' },
-  { file: '7220.mp4', title: '7220' },
-  { file: 'PlanA.mp4', title: 'Plan A' },
-  { file: 'almost healed-compressed.mp4', title: 'Almost Healed' },
-  { file: 'aternal etake.mp4', title: 'Aternal Etake' },
-  { file: 'atlonglastasap.mp4', title: 'At Long Last A$AP' },
-  { file: 'bad cameo.mp4', title: 'Bad Cameo' },
+  {
+    file: '7220 deluxe.mp4',
+    title: '7220 Deluxe'
+  },
+  {
+    file: '7220.mp4',
+    title: '7220',
+    reflection: `7220 refers to the street address of Lil Durk’s grandmother’s house in Chicago, Illinois, where he grew up. The album’s title serves as a reflection on his journey, looking back at his roots while recognizing how far he has come. It represents the distance between his childhood and the success he has achieved, while remaining grounded in the experiences that shaped him.
+
+Throughout the project, Durk revisits themes of street life, legal battles, grief, family loss, and survival. Tributes surrounding the release also highlight his grandmother’s influence and guidance, particularly her advice to stay out of trouble. Durk has described the house as the place where he “went through it” and experienced many of his first encounters with real life. By naming the album after that address, he pays homage to the foundation of his journey and his upbringing in Chicago’s Englewood neighbourhood.
+
+Showcasing no matter how successful or prosperous you are, you don't forget your roots and origins.`
+  },
+  {
+    file: 'PlanA.mp4',
+    title: 'Plan A',
+    reflection: `The title PLAN A represents Lil Tecca’s commitment to music, with no backup plan or alternative route. He has described it as his overall blueprint for life: going all-in on what he believes in rather than treating music as a fallback option.
+
+At its core, PLAN A is about conviction. It captures an artist who has committed himself entirely to his craft, embracing the uncertainty that comes with pursuing something without a safety net. For Tecca, music was never the backup plan. It was always the plan.
+
+Showcasing if you have a vision to never back down from it.`
+  },
+  {
+    file: 'almost healed-compressed.mp4',
+    title: 'Almost Healed',
+    reflection: `The title Almost Healed reflects Durk's ongoing journey through trauma, grief, and the pressures of street life. The word “almost” acknowledges that, despite his growth and success, healing is never immediate or complete. Known as “The Voice,” Durk reveals a more vulnerable side of himself, confronting personal loss and emotional struggles while recognizing that some wounds take time to overcome.`
+  },
+  {
+    file: 'aternal etake.mp4',
+    title: 'Eternal Atake',
+    reflection: `“Eternal” means forever, while “Atake” represents takeover. Together, the title suggests a permanent takeover, reflecting Lil Uzi’s ambition to leave a lasting mark on music. With its futuristic visuals, space-inspired themes, and distinctive production, Eternal Atake became a defining cultural moment. Uzi brought together and reimagined sounds that helped push hip-hop into new territory, influencing the direction of the genre and leaving a lasting impact on its sound and culture.`
+  },
+  {
+    file: 'atlonglastasap.mp4',
+    title: 'At. Long. Last. A$AP',
+    reflection: `The title At. Long. Last. A$AP doubles as the acronym A.L.L.A., a play on the word “Allah” and Rocky’s vision of himself as the return of the “god MC.” It also connects to his birth name, Rakim, paying homage to hip-hop legend Rakim and the legacy of lyricism. Following Long. Live. A$AP, the title represents another chapter in Rocky’s artistic evolution. Executive-produced alongside Danger Mouse and the late A$AP Yams, the album became a defining moment in his career, blending psychedelic, cloud rap, and experimental sounds into a project that helped expand hip-hop’s creative boundaries.`
+  },
+  {
+    file: 'bad cameo.mp4',
+    title: 'Bad Cameo',
+    reflection: `Bad Cameo represents an unexpected meeting of two artists willing to step outside their established sounds. Following Let's Start Here, Yachty continues exploring experimental territory, this time joining James Blake to blend ambient electronics, ethereal vocals, and psychedelic influences. The title reflects their rejection of conventional expectations, embracing something unconventional rather than chasing a familiar formula. The project further challenged the boundaries between hip-hop and electronic music, demonstrating how unlikely collaborations can open new creative directions.`
+  },
   { file: 'bad time-compressed.mp4', title: 'Bad Time' },
   { file: 'bluewaterroad kehlani.mp4', title: 'Blue Water Road' },
   { file: 'cartunez.mp4', title: 'Cartunez' },
@@ -137,6 +177,8 @@ const albums = [
 const videoA = document.querySelector('#archive-video-a');
 const videoB = document.querySelector('#archive-video-b');
 const title = document.querySelector('#album-title');
+const reflection = document.querySelector('#reflection-text');
+const reflectionPanel = document.querySelector('#album-reflection');
 const canvas = document.querySelector('#ambient-background');
 const hero = document.querySelector('#archive-hero');
 const context = canvas.getContext('2d', { alpha: false });
@@ -149,6 +191,7 @@ let desiredIndex = 0;
 let navigationDirection = 1;
 let navigationBusy = false;
 let titleTimer;
+let reflectionTimer;
 let backgroundTimer = null;
 
 const failedAlbums = new Set();
@@ -190,14 +233,11 @@ function resetVideo(video) {
 
 function resizeCanvas() {
   const bounds = hero.getBoundingClientRect();
-
-  // Use a much smaller canvas while preserving its stretched visual appearance.
   const ratio = Math.min(window.devicePixelRatio || 1, 0.65);
 
   let width = Math.round(bounds.width * ratio);
   let height = Math.round(bounds.height * ratio);
 
-  // Limit the canvas to 640 x 360 pixels.
   const scale = Math.min(1, 640 / width, 360 / height);
 
   width = Math.max(1, Math.round(width * scale));
@@ -252,8 +292,6 @@ function startBackgroundRendering() {
   if (backgroundTimer !== null || document.hidden) return;
 
   updateBackground();
-
-  // Four background updates per second instead of continuous rendering.
   backgroundTimer = window.setInterval(updateBackground, 250);
 }
 
@@ -281,6 +319,19 @@ function updateTitle(text) {
     title.textContent = text;
     title.classList.remove('changing');
   }, 100);
+}
+
+function updateReflection(text) {
+  reflectionPanel.classList.add('changing');
+
+  window.clearTimeout(reflectionTimer);
+
+  reflectionTimer = window.setTimeout(() => {
+    reflection.textContent =
+      text || 'A reflection for this album is coming soon.';
+
+    reflectionPanel.classList.remove('changing');
+  }, 180);
 }
 
 function waitForVideo(video, album) {
@@ -385,15 +436,14 @@ async function processNavigation() {
         standbyVideo = previousVideo;
 
         displayedIndex = targetIndex;
-        updateTitle(album.title);
 
-        // Refresh the blurred background with the new album.
+        updateTitle(album.title);
+        updateReflection(album.reflection);
+
         updateBackground();
 
-        // Allow the crossfade to finish before stopping the old video.
         await new Promise(resolve => window.setTimeout(resolve, 420));
 
-        // Important: stop decoding and release the previous video resource.
         if (previousVideo !== activeVideo) {
           resetVideo(previousVideo);
         }
@@ -471,403 +521,498 @@ processNavigation();
 </script>
 
 <style>
-  :global(html) {
-    scroll-behavior: smooth;
-    background: #080808;
-  }
+:global(html) {
+  scroll-behavior: smooth;
+  background: #080808;
+}
 
-  :global(body) {
-    margin: 0;
-    min-height: 100%;
-    overflow-x: hidden;
-    background: #080808;
-  }
+:global(body) {
+  margin: 0;
+  min-height: 100%;
+  overflow-x: hidden;
+  background: #080808;
+}
 
-  .archives-page {
-    width: 100%;
-    background: #080808;
-    color: #f0ede7;
-  }
+.archives-page {
+  width: 100%;
+  background: #080808;
+  color: #f0ede7;
+}
 
-  .archive-hero {
-    position: relative;
-    isolation: isolate;
-    width: 100%;
-    height: 100svh;
-    min-height: 620px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #080808;
-  }
+.archive-hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #080808;
+}
 
-  #ambient-background {
-    position: absolute;
-    z-index: 0;
-    inset: -15%;
-    width: 130%;
-    height: 130%;
-    filter: blur(45px) saturate(1.9) brightness(1.05) contrast(1.1);
-    opacity: 1;
-    transform: scale(1.08);
-    pointer-events: none;
-  }
+#ambient-background {
+  position: absolute;
+  z-index: 0;
+  inset: -15%;
+  width: 130%;
+  height: 130%;
+  filter: blur(45px) saturate(1.9) brightness(1.05) contrast(1.1);
+  opacity: 1;
+  transform: scale(1.08);
+  pointer-events: none;
+}
 
-  .background-overlay {
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-    pointer-events: none;
-    background:
-      radial-gradient(
-        ellipse at center,
-        rgba(0, 0, 0, 0.03) 0%,
-        rgba(0, 0, 0, 0.12) 45%,
-        rgba(0, 0, 0, 0.42) 100%
-      );
-  }
+.background-overlay {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(0, 0, 0, 0.12) 45%,
+      rgba(0, 0, 0, 0.42) 100%
+    );
+}
 
-  .archive-navigation {
-    position: absolute;
-    top: 28px;
-    left: 0;
-    width: 100%;
-    z-index: 10;
-    display: flex;
-    justify-content: center;
-  }
+.archive-navigation {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+}
 
-  .archive-navigation .nav-links {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 2rem;
-  }
+.archive-navigation .nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
 
-  .archive-navigation .nav-links a {
-    color: #f0ede7;
-    font-family: "Courier New", monospace;
-    font-size: 12px;
-    text-decoration: none;
-    letter-spacing: 0.08em;
-    opacity: 0.8;
-    transition: opacity 0.25s ease;
-  }
+.archive-navigation .nav-links a {
+  color: #f0ede7;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+  transition: opacity 0.25s ease;
+}
 
-  .archive-navigation .nav-links a:hover,
-  .archive-navigation .nav-links a[aria-current="page"] {
-    opacity: 1;
-  }
+.archive-navigation .nav-links a:hover,
+.archive-navigation .nav-links a[aria-current="page"] {
+  opacity: 1;
+}
 
-  .archives-header {
-    position: absolute;
-    top: 85px;
-    left: 0;
-    width: 100%;
-    text-align: center;
-    z-index: 5;
-  }
+.archives-header {
+  position: absolute;
+  top: 85px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 5;
+}
 
-  .archives-header h1 {
-    margin: 0;
-    font-family: "Courier New", monospace;
-    font-weight: 400;
-    font-size: clamp(38px, 5vw, 57px);
-    letter-spacing: -0.085em;
-    color: #f0ede7;
-  }
+.archives-header h1 {
+  margin: 0;
+  font-family: "Courier New", monospace;
+  font-weight: 400;
+  font-size: clamp(38px, 5vw, 57px);
+  letter-spacing: -0.085em;
+  color: #f0ede7;
+}
 
-  .archive-stage {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    padding: 100px 100px 70px;
-    box-sizing: border-box;
-  }
+.archive-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(45px, 7vw, 110px);
+  width: 100%;
+  height: 100%;
+  padding: 120px 110px 80px;
+  box-sizing: border-box;
+}
 
+.album-display {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(38vw, 490px);
+  max-width: 490px;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.album-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #111;
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+
+.archive-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #111;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.archive-video.is-active {
+  opacity: 1;
+}
+
+.album-caption {
+  width: 100%;
+  text-align: center;
+  margin-top: 23px;
+}
+
+.album-caption h2 {
+  margin: 0;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: rgba(245, 240, 231, 0.95);
+  transition: opacity 0.18s ease;
+}
+
+.album-caption h2.changing {
+  opacity: 0;
+}
+
+.album-reflection {
+  position: relative;
+  width: min(30vw, 390px);
+  max-width: 390px;
+  flex-shrink: 0;
+  align-self: center;
+  margin-top: -10px;
+  z-index: 3;
+  color: #f0ede7;
+  transition: opacity 0.25s ease;
+}
+
+.reflection-label {
+  display: block;
+  margin-bottom: 22px;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: rgba(240, 237, 231, 0.5);
+}
+
+.album-reflection p {
+  margin: 0;
+  white-space: pre-line;
+  font-family: "Courier New", monospace;
+  font-size: clamp(11px, 0.95vw, 13px);
+  line-height: 1.85;
+  letter-spacing: 0.015em;
+  color: rgba(240, 237, 231, 0.88);
+}
+
+.album-reflection.changing {
+  opacity: 0;
+}
+
+.navigation-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 80px;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: rgba(245, 240, 231, 0.8);
+  cursor: pointer;
+  z-index: 6;
+  transition: color 0.2s ease, transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.navigation-arrow span {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+}
+
+.navigation-arrow.previous span {
+  transform: rotate(-135deg);
+}
+
+.navigation-arrow.next span {
+  transform: rotate(45deg);
+}
+
+.navigation-arrow:hover {
+  color: #fff;
+}
+
+.navigation-arrow:active {
+  color: #fff;
+  opacity: 0.65;
+}
+
+.navigation-arrow.previous {
+  left: 25px;
+}
+
+.navigation-arrow.previous:hover {
+  transform: translate(-4px, -50%);
+}
+
+.navigation-arrow.next {
+  right: 25px;
+}
+
+.navigation-arrow.next:hover {
+  transform: translate(4px, -50%);
+}
+
+.scroll-indicator {
+  position: absolute;
+  z-index: 3;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 32px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.scroll-indicator span {
+  display: block;
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  animation: scroll-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-pulse {
+  0% { transform: translateY(-14px); }
+  100% { transform: translateY(32px); }
+}
+
+.moodboard-section {
+  position: relative;
+  min-height: 100svh;
+  padding: 90px 7vw;
+  box-sizing: border-box;
+  background: #080808;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.moodboard-header {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.moodboard-header h2 {
+  margin: 0;
+  font-family: "Courier New", monospace;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 400;
+  letter-spacing: -0.07em;
+  color: #f0ede7;
+}
+
+.moodboard-space {
+  width: 100%;
+  max-width: 1400px;
+  min-height: 65vh;
+  margin: 35px auto 0;
+}
+
+@media (min-width: 1500px) {
   .album-display {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: min(48vw, 540px);
-    max-width: 540px;
-    z-index: 2;
+    width: min(34vw, 520px);
   }
 
-  .album-frame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    overflow: hidden;
-    border-radius: 8px;
-    background: #111;
-    box-shadow:
-      0 30px 100px rgba(0, 0, 0, 0.5),
-      0 0 0 1px rgba(255, 255, 255, 0.09);
-  }
-
-  .archive-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    background: #111;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-  }
-
-  .archive-video.is-active {
-    opacity: 1;
-  }
-
-  .album-caption {
-    width: 100%;
-    text-align: center;
-    margin-top: 23px;
-  }
-
-  .album-caption h2 {
-    margin: 0;
-    font-family: "Courier New", monospace;
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 0.12em;
-    color: rgba(245, 240, 231, 0.95);
-    transition: opacity 0.18s ease;
-  }
-
-  .album-caption h2.changing {
-    opacity: 0;
-  }
-
-  .navigation-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 64px;
-    height: 80px;
-    padding: 0;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: rgba(245, 240, 231, 0.8);
-    cursor: pointer;
-    z-index: 6;
-    transition: color 0.2s ease, transform 0.2s ease;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .navigation-arrow span {
-    display: block;
-    width: 16px;
-    height: 16px;
-    border-top: 1px solid currentColor;
-    border-right: 1px solid currentColor;
-  }
-
-  .navigation-arrow.previous span {
-    transform: rotate(-135deg);
-  }
-
-  .navigation-arrow.next span {
-    transform: rotate(45deg);
-  }
-
-  .navigation-arrow:hover {
-    color: #fff;
-  }
-
-  .navigation-arrow:active {
-    color: #fff;
-    opacity: 0.65;
+  .album-reflection {
+    width: min(29vw, 420px);
   }
 
   .navigation-arrow.previous {
-    left: 35px;
-  }
-
-  .navigation-arrow.previous:hover {
-    transform: translate(-4px, -50%);
+    left: 65px;
   }
 
   .navigation-arrow.next {
-    right: 35px;
+    right: 65px;
+  }
+}
+
+@media (max-width: 1000px) and (min-width: 701px) {
+  .archive-stage {
+    gap: 35px;
+    padding-left: 75px;
+    padding-right: 75px;
   }
 
-  .navigation-arrow.next:hover {
-    transform: translate(4px, -50%);
+  .album-display {
+    width: 38vw;
   }
 
-  .scroll-indicator {
-    position: absolute;
-    z-index: 3;
-    bottom: 25px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 1px;
-    height: 32px;
+  .album-reflection {
+    width: 32vw;
+  }
+
+  .album-reflection p {
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .navigation-arrow.previous {
+    left: 8px;
+  }
+
+  .navigation-arrow.next {
+    right: 8px;
+  }
+}
+
+@media (max-width: 700px) {
+  .archive-hero {
+    height: auto;
+    min-height: 100svh;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.2);
   }
 
-  .scroll-indicator span {
-    display: block;
-    width: 1px;
-    height: 14px;
-    background: rgba(255, 255, 255, 0.9);
-    animation: scroll-pulse 1.8s ease-in-out infinite;
+  .archive-navigation {
+    top: 20px;
   }
 
-  @keyframes scroll-pulse {
-    0% { transform: translateY(-14px); }
-    100% { transform: translateY(32px); }
+  .archive-navigation .nav-links {
+    gap: 1.5rem;
+  }
+
+  .archives-header {
+    top: 85px;
+  }
+
+  .archives-header h1 {
+    font-size: 43px;
+  }
+
+  .archive-stage {
+    height: auto;
+    min-height: 100svh;
+    flex-direction: column;
+    justify-content: center;
+    gap: 35px;
+    padding: 155px 35px 90px;
+  }
+
+  .album-display {
+    width: min(72vw, 380px);
+  }
+
+  .album-caption {
+    margin-top: 19px;
+  }
+
+  .album-caption h2 {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+    padding: 0 12px;
+  }
+
+  .album-reflection {
+    width: min(78vw, 400px);
+    max-width: 400px;
+    margin: 0;
+    text-align: left;
+  }
+
+  .reflection-label {
+    margin-bottom: 14px;
+  }
+
+  .album-reflection p {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .navigation-arrow {
+    top: 37%;
+    width: 40px;
+    height: 60px;
+  }
+
+  .navigation-arrow span {
+    width: 12px;
+    height: 12px;
+  }
+
+  .navigation-arrow.previous {
+    left: 5px;
+  }
+
+  .navigation-arrow.next {
+    right: 5px;
+  }
+
+  #ambient-background {
+    filter: blur(45px) saturate(1.8) brightness(0.95) contrast(1.1);
   }
 
   .moodboard-section {
-    position: relative;
-    min-height: 100svh;
-    padding: 90px 7vw;
-    box-sizing: border-box;
-    background: #080808;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 65px 22px;
+  }
+}
+
+@media (max-width: 380px) {
+  .album-display {
+    width: 70vw;
   }
 
-  .moodboard-header {
-    width: 100%;
-    max-width: 1400px;
-    margin: 0 auto;
+  .navigation-arrow.previous {
+    left: 0;
   }
 
-  .moodboard-header h2 {
-    margin: 0;
-    font-family: "Courier New", monospace;
-    font-size: clamp(30px, 4vw, 48px);
-    font-weight: 400;
-    letter-spacing: -0.07em;
-    color: #f0ede7;
+  .navigation-arrow.next {
+    right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-indicator span {
+    animation: none;
   }
 
-  .moodboard-space {
-    width: 100%;
-    max-width: 1400px;
-    min-height: 65vh;
-    margin: 35px auto 0;
+  .archive-video,
+  .album-caption h2,
+  .album-reflection {
+    transition: none;
   }
-
-  @media (min-width: 1500px) {
-    .album-display {
-      width: min(38vw, 580px);
-    }
-
-    .navigation-arrow.previous {
-      left: 65px;
-    }
-
-    .navigation-arrow.next {
-      right: 65px;
-    }
-  }
-
-  @media (max-width: 700px) {
-    .archive-hero {
-      min-height: 560px;
-    }
-
-    .archive-navigation {
-      top: 20px;
-    }
-
-    .archive-navigation .nav-links {
-      gap: 1.5rem;
-    }
-
-    .archives-header {
-      top: 85px;
-    }
-
-    .archives-header h1 {
-      font-size: 43px;
-    }
-
-    .archive-stage {
-      padding: 80px 0 50px;
-    }
-
-    .album-display {
-      width: min(74vw, 430px);
-    }
-
-    .album-caption {
-      margin-top: 19px;
-    }
-
-    .album-caption h2 {
-      font-size: 11px;
-      overflow-wrap: anywhere;
-      padding: 0 12px;
-    }
-
-    .navigation-arrow {
-      width: 40px;
-      height: 60px;
-    }
-
-    .navigation-arrow span {
-      width: 12px;
-      height: 12px;
-    }
-
-    .navigation-arrow.previous {
-      left: 5px;
-    }
-
-    .navigation-arrow.next {
-      right: 5px;
-    }
-
-    #ambient-background {
-      filter: blur(45px) saturate(1.8) brightness(0.95) contrast(1.1);
-    }
-
-    .moodboard-section {
-      padding: 65px 22px;
-    }
-  }
-
-  @media (max-width: 380px) {
-    .album-display {
-      width: 70vw;
-    }
-
-    .navigation-arrow.previous {
-      left: 0;
-    }
-
-    .navigation-arrow.next {
-      right: 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .scroll-indicator span {
-      animation: none;
-    }
-
-    .archive-video,
-    .album-caption h2 {
-      transition: none;
-    }
-  }
+}
 </style>
