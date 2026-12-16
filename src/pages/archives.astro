@@ -7,6 +7,14 @@
     <canvas id="ambient-background"></canvas>
     <div class="background-overlay"></div>
 
+    <nav class="archive-navigation" aria-label="Main navigation">
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/archives" aria-current="page">Archives</a>
+      </div>
+    </nav>
+
     <header class="archives-header">
       <h1>archives</h1>
     </header>
@@ -18,8 +26,8 @@
 
       <section class="album-display">
         <div class="album-frame">
-        <video id="archive-video-a" class="archive-video is-active" muted loop playsinline preload="none" crossorigin="anonymous"></video>
-<video id="archive-video-b" class="archive-video" muted loop playsinline preload="none" crossorigin="anonymous"></video>
+          <video id="archive-video-a" class="archive-video is-active" muted loop playsinline preload="none" crossorigin="anonymous"></video>
+          <video id="archive-video-b" class="archive-video" muted loop playsinline preload="none" crossorigin="anonymous"></video>
         </div>
 
         <div class="album-caption">
@@ -46,7 +54,6 @@
 </div>
 
 <script>
-
 const albums = [
   { file: '7220 deluxe.mp4', title: '7220 Deluxe' },
   { file: '7220.mp4', title: '7220' },
@@ -326,7 +333,6 @@ async function processNavigation() {
       try {
         await loadAlbum(standbyVideo, album);
 
-        // A newer navigation request takes priority.
         if (targetIndex !== desiredIndex) {
           resetVideo(standbyVideo);
           continue;
@@ -344,11 +350,9 @@ async function processNavigation() {
         displayedIndex = targetIndex;
         updateTitle(album.title);
 
-        // Keep the previous video available during the crossfade.
         await new Promise(resolve => window.setTimeout(resolve, 420));
 
       } catch (error) {
-        // Don't count an outdated request as a failed album.
         if (targetIndex !== desiredIndex) {
           resetVideo(standbyVideo);
           continue;
@@ -478,9 +482,41 @@ requestAnimationFrame(updateBackground);
       );
   }
 
+  .archive-navigation {
+    position: absolute;
+    top: 28px;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+  }
+
+  .archive-navigation .nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .archive-navigation .nav-links a {
+    color: #f0ede7;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    opacity: 0.8;
+    transition: opacity 0.25s ease;
+  }
+
+  .archive-navigation .nav-links a:hover,
+  .archive-navigation .nav-links a[aria-current="page"] {
+    opacity: 1;
+  }
+
   .archives-header {
     position: absolute;
-    top: 45px;
+    top: 85px;
     left: 0;
     width: 100%;
     text-align: center;
@@ -703,8 +739,16 @@ requestAnimationFrame(updateBackground);
       min-height: 560px;
     }
 
+    .archive-navigation {
+      top: 20px;
+    }
+
+    .archive-navigation .nav-links {
+      gap: 1.5rem;
+    }
+
     .archives-header {
-      top: 30px;
+      top: 85px;
     }
 
     .archives-header h1 {
