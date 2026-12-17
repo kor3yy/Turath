@@ -1,6 +1,6 @@
 ---
 title: "Alden Bentley"
-slug: aliden-bentley
+slug: alden-bentley
 pubDate: 2026-12-17
 description: "A look into Alden Bentley's journey through photography, cultural identity, and creative expression, exploring the influences, experiences, and ambitions shaping his perspective as a young photographer in New York City."
 thumbnail: "/images/----"
