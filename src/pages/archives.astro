@@ -254,6 +254,8 @@ function updateAlbumColour(video) {
     colourContext.drawImage(video, 0, 0, 1, 1);
 
     const pixel = colourContext.getImageData(0, 0, 1, 1).data;
+
+    // Preserve the album's colour while keeping the background dark.
     const darken = 0.62;
 
     const red = Math.round(pixel[0] * darken);
@@ -530,7 +532,15 @@ processNavigation();
   z-index: 1;
   inset: 0;
   pointer-events: none;
-  background: rgba(0, 0, 0, 0.12);
+
+  /* Keeps the original atmospheric darkening around the edges. */
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, 0.08) 0%,
+      rgba(0, 0, 0, 0.20) 55%,
+      rgba(0, 0, 0, 0.48) 100%
+    );
 }
 
 .archive-navigation {
