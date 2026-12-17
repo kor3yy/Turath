@@ -78,7 +78,7 @@ His relationship with photography, however, began somewhat unexpectedly. Before 
 
 <figure>
   <img src="/images/BA2266A3-424B-498B-A3BB-CE0CDCB74E19.JPG" />
-    <figcaption>"This photo was when Pz opened for Untiljapan, it was one of his first shows in NYC and in general like nobody knew any songs besides me and he ended up reposting that photo, alongside 06greedo"</figcaption>
+  <figcaption>"This photo was when Pz opened for Untiljapan, it was one of his first shows in NYC and in general like nobody knew any songs besides me and he ended up reposting that photo, alongside 06greedo"</figcaption>
 <figure>
 
 During his freshman year of college, shortly after welcome week, New York Fashion Week was taking place. Having only recently arrived in the city, Bentley was beginning to realize just how much was happening around him. He took his little Canon to a FourFive Pantry music video shoot, where one particular photograph came out with an unexpected, almost circuit-broken quality. It was unlike anything he'd seen before, and that batch of images became the catalyst for taking photography seriously.
@@ -178,7 +178,10 @@ Music and fashion remain central to that way of seeing. Bentley considers them t
 
 Interestingly, one of the places where he finds himself coming up with his best ideas is his grandmother's house. He can't quite explain why, but it's an environment that consistently brings out his creativity.
 
-
+<audio controls preload="metadata" style="width: 100%;">
+  <source src="/audio/Grandma%20basketball%20July%201st%202019.m4a" type="audio/mp4">
+  Your browser does not support audio.
+</audio>
 
 Looking ahead, Bentley wants to expand further into documentary filmmaking, particularly by following younger, emerging artists during some of the earliest and most important moments of their careers. He wants to be the person artists call to document the behind-the-scenes experiences, the smaller shows, and the beginnings of something that might eventually become much bigger. He's also been working towards establishing his own brand, an idea that's been developing behind the scenes for years, although the time and financial commitment required have made it a gradual process.
 
