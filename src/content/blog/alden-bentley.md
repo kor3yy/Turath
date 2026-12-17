@@ -61,9 +61,11 @@ At 19, Alden Bentley is already finding his place in a creative scene that rewar
 Based in New York City, Bentley's photography has grown out of an appreciation for music, fashion, and the personalities behind both. His portraits feel less like formal introductions and more like glimpses into someone's world. There's an intentional sense of familiarity in the way he approaches his subjects, allowing people to exist in front of his camera without feeling like they have to perform for it. For him, the goal isn't simply to photograph an artist, but to capture something that makes the viewer feel as though they know them.
 
 <figure>
-<img src="/images/91494F24-6D80-4DB4-8979-2A499796B0C2.JPEG" />
-<figcaption>"This is the OG circuit bended camera"</figcaption>
-<img src="/images/A8EE951B-C577-4735-AF63-5DAA8321757E.JPEG" />
+<img src="/images/34B00491-1DF7-4270-83FA-3E47460BEDCA.JPG" />
+<figcaption>"First publication post, my photos were Jum Legxacy's first NYC show in November last year." "Shoutout Pigeons & Planes"</figcaption>
+<img src="/images/38AAA243-8E1E-4C9E-9F5D-7E12E47C93F0.JPG" />
+<img src="/images/2170E869-8DE6-4D7A-95FF-739ABD79CB89.JPG" />
+<img src="/images/A67E4C37-E9E6-4361-B4A8-8B27250AE28F.JPG" />
 </figure>
 
 That perspective is rooted, in part, in his own upbringing. Bentley comes from a mixture of Italian, Polish, German, Nigerian, and English heritage. His father grew up in the same town he did, with Italian and Polish roots on his father's side and German ancestry through his grandmother. His mother, meanwhile, was born in Manchester, England, and comes from a Nigerian and English background. Growing up in a primarily white town, he didn't fully understand the significance of that cultural mixture until he got older and began visiting the UK, learning more about his family's history through his parents and grandparents.
@@ -83,12 +85,8 @@ That perspective is rooted, in part, in his own upbringing. Bentley comes from a
 He's even been described as racially ambiguous, something he finds both amusing and understandable. Depending on the season, he jokes, people have mistaken him for anything from Spanish to simply white. But beyond appearances, he's come to recognize how much of his identity was shaped by cultures he hadn't fully explored growing up. Meeting his mother's side of the family in the UK opened his eyes to a world beyond the one he had always known. He's hoping to visit Nigeria someday, particularly since his mother hasn't returned since graduating from college.
 
 <figure>
-<img src="/images/49907AB2-0BD1-434F-9B55-BCE2E45895F0.JPG" />
-<figcaption>"Photos from the circuit bended camera"</figcaption>
-<img src="/images/A3FAB5C8-0019-4188-A9F6-1E4DC5E163CF.JPG" />
-<img src="/images/A81E94A5-0CB8-41E6-A3CE-CA2A7A681BA3.JPG" />
-<img src="/images/B45C619D-C825-4FBC-A9D2-6E4621A2DD7B.JPG" />
-<img src="/images/B694985D-EBED-4B5E-AA53-A7178CCA1A62.JPG" />
+<img src="/images/BA2266A3-424B-498B-A3BB-CE0CDCB74E19.JPG" />
+<figcaption>"This photo was when Pz opened for Untiljapan, it was one of his first shows in NYC and in general like nobody knew any songs besides me and he ended up reposting that photo, alongside 06greedo"</figcaption>
 </figure>
 
 That curiosity carries into his photography. Bentley finds himself especially drawn to UK artists and those with Nigerian roots, recognizing how cultural backgrounds can influence an artist's visual identity, sound, and overall presence. The difference in style and energy between certain UK artists and their American counterparts is something he naturally gravitates towards.
@@ -102,18 +100,20 @@ That curiosity carries into his photography. Bentley finds himself especially dr
 His relationship with photography, however, began somewhat unexpectedly. Before moving to New York, Bentley had picked up an early-2000s Canon PowerShot A80 from a local thrift store called Savers. It wasn't exactly a reliable camera. Its shutter was unpredictable, images sometimes took an unusually long time to process, and the results often came out dark or distorted. But that unpredictability became part of its appeal.
 
 <figure>
-<img src="/images/BA2266A3-424B-498B-A3BB-CE0CDCB74E19.JPG" />
-<figcaption>"This photo was when Pz opened for Untiljapan, it was one of his first shows in NYC and in general like nobody knew any songs besides me and he ended up reposting that photo, alongside 06greedo"</figcaption>
+<img src="/images/91494F24-6D80-4DB4-8979-2A499796B0C2.JPEG" />
+<figcaption>"This is the OG circuit bended camera"</figcaption>
+<img src="/images/A8EE951B-C577-4735-AF63-5DAA8321757E.JPEG" />
 </figure>
 
 During his freshman year of college, shortly after welcome week, New York Fashion Week was taking place. Having only recently arrived in the city, Bentley was beginning to realize just how much was happening around him. He took his little Canon to a FourFive Pantry music video shoot, where one particular photograph came out with an unexpected, almost circuit-broken quality. It was unlike anything he'd seen before, and that batch of images became the catalyst for taking photography seriously.
 
 <figure>
-<img src="/images/34B00491-1DF7-4270-83FA-3E47460BEDCA.JPG" />
-<figcaption>"First publication post, my photos were Jum Legxacy's first NYC show in November last year." "Shoutout Pigeons & Planes"</figcaption>
-<img src="/images/38AAA243-8E1E-4C9E-9F5D-7E12E47C93F0.JPG" />
-<img src="/images/2170E869-8DE6-4D7A-95FF-739ABD79CB89.JPG" />
-<img src="/images/A67E4C37-E9E6-4361-B4A8-8B27250AE28F.JPG" />
+<img src="/images/49907AB2-0BD1-434F-9B55-BCE2E45895F0.JPG" />
+<figcaption>"Photos from the circuit bended camera"</figcaption>
+<img src="/images/A3FAB5C8-0019-4188-A9F6-1E4DC5E163CF.JPG" />
+<img src="/images/A81E94A5-0CB8-41E6-A3CE-CA2A7A681BA3.JPG" />
+<img src="/images/B45C619D-C825-4FBC-A9D2-6E4621A2DD7B.JPG" />
+<img src="/images/B694985D-EBED-4B5E-AA53-A7178CCA1A62.JPG" />
 </figure>
 
 Moving to New York also gave him something he hadn't experienced growing up: an environment where his creative interests felt accepted. Throughout high school, he often felt discouraged from pursuing anything outside the conventional path. While many people around him were focused on business, finance, and academics, Bentley was interested in film, music, and visual art. He recalls being made fun of for his clothes, interests, and general weirdness, only to see some of those same people change their perception of him later on. Being able to study and create in a city that embraces individuality has made the experience particularly meaningful.
@@ -243,7 +243,7 @@ Outside of his individual work, Bentley is part of CAMO NYC, a New York-based cr
 <figcaption>"Also Lelo"</figcaption>
 </figure>
 <img src="/images/74F3E5EE-8B9B-468B-9F70-6324272DD1A3.JPG" /> 
-<figcaption>"Xaviersobased @ his hybeast magazine signing"</figcaption>
+<figcaption>"Xaviersobased @ his hypebeast magazine signing"</figcaption>
 </figure>
 <img src="/images/D896F025-0C5A-428D-BA10-99DE065AB653.JPG" />   
   <figcaption>"Expiremental edit I did on graphic design goat Henry Tuori’s portrait cus I didn’t like it that much and based on his designs I felt like he would approve"</figcaption>
