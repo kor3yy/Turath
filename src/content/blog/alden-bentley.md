@@ -29,16 +29,16 @@ thumbnail: "/images/6C661E29-0C03-4137-B3CF-4F67EE22E67B.JPG"
     scrollbar-width: thin;
   }
 
-figure > img {
-  grid-row: 1 !important;
-  display: block !important;
-  width: auto !important;
-  max-width: none !important;
-  height: auto !important;
-  aspect-ratio: auto !important;
-  object-fit: contain !important;
-  border-radius: 8px;
-  scroll-snap-align: start;
+ figure > img {
+    grid-row: 1 !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 8px;
+    scroll-snap-align: start;
 }
   }
 
@@ -199,46 +199,42 @@ Looking ahead, Bentley wants to expand further into documentary filmmaking, part
 Outside of his individual work, Bentley is part of CAMO NYC, a New York-based creative collective built around bringing different creatives together. The group operates as a community where people can exchange ideas and collaborate across disciplines, organizing events, shows, interviews, photography and video shoots, brand advertisements, and even mock campaigns. For Bentley, it's another way of contributing to a creative environment where people can build something together rather than working in isolation.
 
 <img src="/images/2F0B2BF4-6B42-41F7-BEA3-2C8D08E2D879.JPG" />
-<figcaption>"Got to take portrait of my goat Gunner Stahl after his live Kids Take Over interview"</figcaption>
+<figcaption>"Sahn Ten Thousand Mistakes listening party at Silence Please"</figcaption>
 </figure>
 <img src="/images/2F16EE83-A6DB-4121-A594-A80B115A2969.JPG" /> 
-<figcaption>"Got to take portrait of my goat Gunner Stahl after his live Kids Take Over interview"</figcaption>
+<figcaption>"Cool unc swagging outside of the lelo show"</figcaption>
 </figure>
 <img src="/images/5A5CBCF5-AAC2-4C34-AF44-48CED175CCFA.JPG" />
-<figcaption>"Got to take portrait of my goat Gunner Stahl after his live Kids Take Over interview"</figcaption>
+<figcaption>"Lonewolf @ his mixed media bible book release this was cool because I was able to give him one of my photo mags and that’s a goat in the video director space"</figcaption>
 </figure>
 <img src="/images/09155ACF-2128-4899-8DFC-79E4CE33B2FA.JPG" />
-<figcaption>"Got to take portrait of my goat Gunner Stahl after his live Kids Take Over interview"</figcaption>
-</figure>
 <img src="/images/BA00A808-42D8-47BC-B127-4F52EFEBDC30.JPG" /> 
-<figcaption>"Got to take portrait of my goat Gunner Stahl after his live Kids Take Over interview"</figcaption>
+<figcaption>"Lelo dj set outside of his free fuck cancer nyc show: this got me featured on rap (huge accomplishment) but wasn’t credited until the post had over 25k likes"</figcaption>
+</figure>
 </figure>
 <img src="/images/BBA00D06-BD59-4FB4-BD93-C112234FAC78.JPG" />
-<figcaption>"Got to take portrait of my goat Gunner Stahl after his live Kids Take Over interview"</figcaption>
+<figcaption>"Denzel Curry meet & greet: this photo also had a bunch of media pages stealing it but it is what it is"</figcaption>
 </figure>
 <img src="/images/6E3CE75C-A23B-473A-93B7-6E01EE2C3B4A.JPG" />
-<figcaption>"Got to take portrait of my goat Gunner Stahl after his live Kids Take Over interview"</figcaption>
-</figure>
 <img src="/images/28F40849-D060-4DB4-8489-B6081D3A72E8.JPG" />
-<figcaption>"Got to take portrait of my goat Gunner Stahl after his live Kids Take Over interview"</figcaption>
+<figcaption>"AssPizza @ friends at the U-HAUL art gallery"</figcaption>
+</figure>
 </figure>
 <img src="/images/BBDC30CD-C228-4839-9F99-C564A95DBFAC.JPG" /> 
-<figcaption>"Got to take portrait of my goat Gunner Stahl after his live Kids Take Over interview"</figcaption>
-</figure>
-<img src="/images/C9BFA611-5DFB-477C-8CE8-1716912DA13D.JPG" />
-<figcaption>"Got to take portrait of my goat Gunner Stahl after his live Kids Take Over interview"</figcaption>
+<figcaption>"UnoTheActivist performing @ the ØWAY PARTY"</figcaption>
 </figure>
 <img src="/images/C55A9BBA-B797-4529-A2C0-11442CCC65E7.JPG" />
-<figcaption>"Got to take portrait of my goat Gunner Stahl after his live Kids Take Over interview"</figcaption>
+<figcaption>"Saw this lady in SoHo she had an awesome look like the red hat with the red nails and the velvet jacket w the LV bag and the half eaten sandwich! WE C U
+"</figcaption>
 </figure>
 <img src="/images/34F1289C-0E81-42E6-BAFC-DC396F98DBBE.JPG" />
-<figcaption>"Got to take portrait of my goat Gunner Stahl after his live Kids Take Over interview"</figcaption>
+<figcaption>"Also Lelo"</figcaption>
 </figure>
 <img src="/images/74F3E5EE-8B9B-468B-9F70-6324272DD1A3.JPG" /> 
-<figcaption>"Got to take portrait of my goat Gunner Stahl after his live Kids Take Over interview"</figcaption>
+<figcaption>"Xaviersobased @ his hybeast magazine signing"</figcaption>
 </figure>
 <img src="/images/D896F025-0C5A-428D-BA10-99DE065AB653.JPG" />   
-  <figcaption>"More February Fashion Week 2026 photographs"</figcaption>
+  <figcaption>"Expiremental edit I did on graphic design goat Henry Tuori’s portrait cus I didn’t like it that much and based on his designs I felt like he would approve"</figcaption>
 </figure>
 
 When asked who he'd most like to photograph, a few names immediately come to mind. Star Boy is high on his list, largely because of his limited public appearances and enormous influence on the direction of modern hip-hop as both a producer and artist. A$AP Rocky is another obvious choice, having been one of the first artists whose albums Bentley genuinely sat down and connected with. Beyond the music, Rocky's influence on fashion and visual culture makes him an especially interesting subject. SoFaygo is another artist he'd love to photograph, admiring his expressiveness and talent.
