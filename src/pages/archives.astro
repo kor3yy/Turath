@@ -1,4 +1,3 @@
-
 ---
 ---
 
@@ -255,7 +254,7 @@ function updateAlbumColour(video) {
     colourContext.drawImage(video, 0, 0, 1, 1);
 
     const pixel = colourContext.getImageData(0, 0, 1, 1).data;
-    const darken = 0.48;
+    const darken = 0.62;
 
     const red = Math.round(pixel[0] * darken);
     const green = Math.round(pixel[1] * darken);
@@ -522,7 +521,7 @@ processNavigation();
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--album-background);
+  background: var(--album-background);
   transition: background-color 1.1s ease;
 }
 
@@ -531,13 +530,7 @@ processNavigation();
   z-index: 1;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse at center,
-      rgba(0, 0, 0, 0.08) 0%,
-      rgba(0, 0, 0, 0.2) 55%,
-      rgba(0, 0, 0, 0.48) 100%
-    );
+  background: rgba(0, 0, 0, 0.12);
 }
 
 .archive-navigation {
