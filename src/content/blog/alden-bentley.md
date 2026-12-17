@@ -62,29 +62,41 @@ Based in New York City, Bentley's photography has grown out of an appreciation f
 
 <figure>
 <img src="/images/91494F24-6D80-4DB4-8979-2A499796B0C2.JPEG" />
-<img src="/images/A8EE951B-C577-4735-AF63-5DAA8321757E.JPEG" />
 <figcaption>"This is the OG circuit bended camera"</figcaption>
+<img src="/images/A8EE951B-C577-4735-AF63-5DAA8321757E.JPEG" />
 </figure>
 
 That perspective is rooted, in part, in his own upbringing. Bentley comes from a mixture of Italian, Polish, German, Nigerian, and English heritage. His father grew up in the same town he did, with Italian and Polish roots on his father's side and German ancestry through his grandmother. His mother, meanwhile, was born in Manchester, England, and comes from a Nigerian and English background. Growing up in a primarily white town, he didn't fully understand the significance of that cultural mixture until he got older and began visiting the UK, learning more about his family's history through his parents and grandparents.
+
+<img src="/images/6C661E29-0C03-4137-B3CF-4F67EE22E67B.JPG" />
+<figcaption>"Photo of Bentley taken by Raymond Creary @_flashcreary_"</figcaption>
+</figure>
+<img src="/images/C9BFA611-5DFB-477C-8CE8-1716912DA13D.JPG" /> 
+<figcaption>"Photo of Bentley taken by Marcel Blakeley @marcelblakeley"</figcaption>
+</figure>
+<img src="/images/E2701505-1020-48E9-B0E1-7F963BDF7569.JPG" />
+<figcaption>"Photo of Bentley taken by @caidensgone"</figcaption>
+</figure>
+<img src="/images/BA38078B-67BA-4AF2-9318-C4507266E235.JPEG" />
+</figure>
 
 He's even been described as racially ambiguous, something he finds both amusing and understandable. Depending on the season, he jokes, people have mistaken him for anything from Spanish to simply white. But beyond appearances, he's come to recognize how much of his identity was shaped by cultures he hadn't fully explored growing up. Meeting his mother's side of the family in the UK opened his eyes to a world beyond the one he had always known. He's hoping to visit Nigeria someday, particularly since his mother hasn't returned since graduating from college.
 
 <figure>
 <img src="/images/49907AB2-0BD1-434F-9B55-BCE2E45895F0.JPG" />
+<figcaption>"Photos from the circuit bended camera"</figcaption>
 <img src="/images/A3FAB5C8-0019-4188-A9F6-1E4DC5E163CF.JPG" />
 <img src="/images/A81E94A5-0CB8-41E6-A3CE-CA2A7A681BA3.JPG" />
 <img src="/images/B45C619D-C825-4FBC-A9D2-6E4621A2DD7B.JPG" />
 <img src="/images/B694985D-EBED-4B5E-AA53-A7178CCA1A62.JPG" />
-<figcaption>"Photos from the circuit bended camera"</figcaption>
 </figure>
 
 That curiosity carries into his photography. Bentley finds himself especially drawn to UK artists and those with Nigerian roots, recognizing how cultural backgrounds can influence an artist's visual identity, sound, and overall presence. The difference in style and energy between certain UK artists and their American counterparts is something he naturally gravitates towards.
 
 <figure>
 <img src="/images/47B44B21-9B47-406F-8E06-B53DD8E00382.JPG" />
-<img src="/images/F3341A47-11A8-419B-9088-DC93BB95A1D0.JPG" />
 <figcaption>"First Photoshoot Bentley did"</figcaption>
+<img src="/images/F3341A47-11A8-419B-9088-DC93BB95A1D0.JPG" />
 </figure>
 
 His relationship with photography, however, began somewhat unexpectedly. Before moving to New York, Bentley had picked up an early-2000s Canon PowerShot A80 from a local thrift store called Savers. It wasn't exactly a reliable camera. Its shutter was unpredictable, images sometimes took an unusually long time to process, and the results often came out dark or distorted. But that unpredictability became part of its appeal.
@@ -98,38 +110,38 @@ During his freshman year of college, shortly after welcome week, New York Fashio
 
 <figure>
 <img src="/images/34B00491-1DF7-4270-83FA-3E47460BEDCA.JPG" />
+<figcaption>"First publication post, my photos were Jum Legxacy's first NYC show in November last year." "Shoutout Pigeons & Planes"</figcaption>
 <img src="/images/38AAA243-8E1E-4C9E-9F5D-7E12E47C93F0.JPG" />
 <img src="/images/2170E869-8DE6-4D7A-95FF-739ABD79CB89.JPG" />
 <img src="/images/A67E4C37-E9E6-4361-B4A8-8B27250AE28F.JPG" />
-<figcaption>"First publication post, my photos were Jum Legxacy's first NYC show in November last year." "Shoutout Pigeons & Planes"</figcaption>
-\</figure>
+</figure>
 
 Moving to New York also gave him something he hadn't experienced growing up: an environment where his creative interests felt accepted. Throughout high school, he often felt discouraged from pursuing anything outside the conventional path. While many people around him were focused on business, finance, and academics, Bentley was interested in film, music, and visual art. He recalls being made fun of for his clothes, interests, and general weirdness, only to see some of those same people change their perception of him later on. Being able to study and create in a city that embraces individuality has made the experience particularly meaningful.
 
 <figure>
 <img src="/images/099B8A36-C36E-4B8C-B9A5-52E786BE59FB.JPG" />
-<img src="/images/3CCC6472-2CB1-4A68-BBCE-1BB9587DFA45.JPG" />
 <figcaption>"Aldens first single cover"</figcaption>
+<img src="/images/3CCC6472-2CB1-4A68-BBCE-1BB9587DFA45.JPG" />
 </figure>
 
 His early influences came largely from the music videos he watched throughout middle and high school. Cole Bennett's Lyrical Lemonade videos, A$AP Rocky's visual world, and the older WorldStarHipHop videos all helped shape his understanding of how music and imagery could exist together. He also remembers coming across photographs by Gunner Stahl without initially knowing who was behind the camera. What stood out was the intimacy of those images, the feeling that the viewer could somehow recognize the people in them.
 
 <figure>
 <img src="/images/23107415-8375-460F-B231-2A325E55D944.JPG" />
-<img src="/images/F9F176C9-8ADA-4A97-AAD4-E61E194E0529.JPG" />
 <figcaption>"Jeremey Fragrance pop-up in NYC promoting his cologne with Hawthorne, after I posted these photos Hawthorne hit me up and was like "yo thank you, we're gonna send you some cologne" and I got some cologne from Hawthorne from these photos"</figcaption>
+<img src="/images/F9F176C9-8ADA-4A97-AAD4-E61E194E0529.JPG" />
 </figure>
 
 It's an approach Bentley now tries to bring into his own work. He describes his photography as inviting, with an emphasis on making portraits feel like conversations rather than carefully staged encounters. He wants his subjects to feel comfortable enough to be themselves, approaching them almost as though they're old friends. Rather than hiding behind exaggerated poses or detached expressions, he looks for vulnerability and personality.
 
 <figure>
 <img src="/images/05B35D5C-96D1-425D-98B3-746ABBF62524.JPG" />
+<figcaption>"These photos of Suzy Clue here really made my friends and family realize like I'm kinda nice and this and also was the first time I got like a guest list to do photos at a show"</figcaption>
 <img src="/images/9E19DAFC-6BA1-4477-B4A7-AA86CF89F9B3.JPG" />
 <img src="/images/92F044EC-9840-46A2-B491-C901AE4C5942.JPG" />
 <img src="/images/449A5AAE-5859-44CE-99E8-E68E192F2CC6.JPG" />
 <img src="/images/920AD2A1-171B-470A-B1FE-8D03F4476CED.JPG" />
 <img src="/images/17768211-8DC3-4B05-AD78-B195203C5D04.JPG" />
-<figcaption>"These photos of Suzy Clue here really made my friends and family realize like I'm kinda nice and this and also was the first time I got like a guest list to do photos at a show"</figcaption>
 </figure>
 Composition, emotion, and storytelling take priority over editing. Most of his images are either black and white or left relatively untouched. He's less concerned with producing perfectly refined photographs than capturing something that feels genuine. To him, photography should offer a real look into the underground scene and everyday life, allowing viewers to see artists beyond the music they're known for.
 
@@ -142,35 +154,36 @@ That philosophy is also what separates his approach from the more conventional s
 
 <figure>
 <img src="/images/1CDB9FFE-95AD-4A82-B0FA-BCCADE7B65D6.JPG" />
+<figcaption>"Some February Fashion Week 2026 show I photographed"</figcaption>
 <img src="/images/11E13B9B-C1BB-4770-893C-F08C96CDA7B9.JPG" />
 <img src="/images/2D5C7BDD-520B-4748-B8B2-798BD73E739F.JPG" />
-<figcaption>"Some February Fashion Week 2026 show I photographed"</figcaption>
 </figure>
 
 One moment that reinforced this direction came when he photographed South Side Silhouette after a show. Those two portraits helped him realize just how much personality and emotion could be captured through a still image compared to a traditional concert photograph. More recently, one of those photographs was featured by Complex Music in a highlight of music portrait photographers. For someone still early in his journey, seeing his work recognized by a publication of that scale was surreal. He remembers sitting in his room late at night, checking his phone and suddenly finding himself jumping around after seeing the feature. It was an experience he credits to Antonio Johri for making possible.
 
 <figure>
 <img src="/images/0F189539-7B79-4AB2-AF9C-5A5C9E627A2C.JPEG" />
+<figcaption>"The smoking south side silhouette photo was taken February fashion week at a yung fazo show same with the 2 tezzus photos and I just remember going back to the dorm at like 2 am being so hype about the portraits I captured that night. The southside portrait went on to get a complex music ft months later."</figcaption>
 <img src="/images/F1D06D9C-C03F-48C1-BBA7-D709CA2C9FD2.JPG" />
 <img src="/images/561D6717-2822-4549-B585-620BA62AD603.JPG" />
 <img src="/images/835F6456-D05F-4AFC-93D1-8B237D01DF8E.JPG" />
 <img src="/images/B6F4E2FD-372E-446E-A035-33053281935B.JPG" />
 <img src="/images/E2701505-1020-48E9-B0E1-7F963BDF7569.JPG" />
-<figcaption>"The smoking south side silhouette photo was taken February fashion week at a yung fazo show same with the 2 tezzus photos and I just remember going back to the dorm at like 2 am being so hype about the portraits I captured that night. The southside portrait went on to get a complex music ft months later."</figcaption>
 </figure>
 
 Another full-circle moment came during a winter break when Bentley travelled from Boston to New York to photograph Gunner Stahl during a live interview with KTO. Stahl had been one of the photographers whose work initially shaped his understanding of music portraiture. Now, he was standing behind the camera, photographing the person who had unknowingly influenced him years earlier. He remembers the cold, waiting outside while everything was being set up, and the feeling of having his copy of Stahl's photography book signed. It was one of those moments that made the distance between admiration and participation feel remarkably small.
 
 <figure>
 <img src="/images/5E64785B-4258-47CD-BA3A-2FA9D8575B98.JPG" />
-<img src="/images/3900A160-C6CF-42FC-B42C-EB9598A5ECF8.JPEG" />
 <figcaption>"Got to take portrait of my goat Gunner Stahl after his live Kids Take Over interview"</figcaption>
+<img src="/images/3900A160-C6CF-42FC-B42C-EB9598A5ECF8.JPEG" />
 </figure>
 
 Despite the growing recognition, Bentley doesn't see photography as something separate from his personality. He believes a lot of his character naturally finds its way into his images, especially for people who know him personally. His friends can often recognize his goofy personality in the way he approaches a quick portrait or interacts with someone behind the camera. Even outside of planned shoots, he finds himself looking at ordinary moments differently, noticing strangers with interesting appearances or people playing frisbee in a park and thinking about how human and worth documenting those scenes are.
 
 <figure>   
 <img src="/images/1BB98FF5-C197-4491-951B-D97172600D31.JPG" />   
+<figcaption>"More February Fashion Week 2026 photographs"</figcaption>
 <img src="/images/4D7F4385-967E-4B47-99CD-3E34BEA05FA4.JPG" />   
 <img src="/images/5EFF5F18-3617-4D62-A117-F531E5519995.JPG" />   
 <img src="/images/09D1439D-6F64-4F80-9546-1569A3F9C547.JPG" />   
@@ -182,7 +195,6 @@ Despite the growing recognition, Bentley doesn't see photography as something se
 <img src="/images/D118B64B-AE9D-4447-B63C-7A91B1B2507D.JPG" />   
 <img src="/images/EA8A4312-4EBA-4749-A661-EBF59326D185.JPG" />   
 <img src="/images/EB67FE7A-E3EE-43E7-8337-D6906052AC68.JPG" />   
-<figcaption>"More February Fashion Week 2026 photographs"</figcaption>
 </figure>
 
 Music and fashion remain central to that way of seeing. Bentley considers them two of the most important art forms connected to photography and videography. Music was what initially pushed him towards visual creation, while fashion became another way to understand how people communicate their identities. The way someone dresses, the music they listen to, and the culture they come from all contribute to how they present themselves to the world. In his eyes, these aren't separate interests but different expressions of the same creative language.
@@ -240,6 +252,17 @@ Outside of his individual work, Bentley is part of CAMO NYC, a New York-based cr
 When asked who he'd most like to photograph, a few names immediately come to mind. Star Boy is high on his list, largely because of his limited public appearances and enormous influence on the direction of modern hip-hop as both a producer and artist. A$AP Rocky is another obvious choice, having been one of the first artists whose albums Bentley genuinely sat down and connected with. Beyond the music, Rocky's influence on fashion and visual culture makes him an especially interesting subject. SoFaygo is another artist he'd love to photograph, admiring his expressiveness and talent.
 
 For someone who has spent much of his life trying to find a creative direction that feels entirely his own, Bentley's ambitions extend well beyond photography. He's experimenting with different disciplines, pushing himself into unfamiliar territory, and seeing which ideas eventually take shape. Whether it's through a camera, a video project, modeling, graphic design, or building a brand, he's determined to create a lane for himself.
+
+<figure>   
+<img src="/images/6EDD3AA8-5D3D-438E-8578-D7E8F0B8A68B.JPG" />   
+<figcaption>"I think here a lot changed too. Like these these listening party pics. I remember when I posted those people were gassing them and that ended up being my most liked post. I still think it is my most liked. People really love those ones. I really love those ones. It showed I think it showed people that again like I'm actually nice at this. And I'm not just using a shitty digital camera for most of my photos. And then this little Yachty one with the concrete boys that had a little pop up. And I'd say I'd say Those photos as my the first time my photos were like stolen. Like stolen from a big like publication page. Like OGM stole them. And a couple others featured them and and tagged me later or stole them. So that was like the start of that era."</figcaption>
+<img src="/images/9A460BBB-085C-42D6-88B2-CE0AE710F3E7.JPG" />   
+<img src="/images/0658D9B5-A5AA-40C7-9B8E-12800F137EAD.JPG" />   
+<img src="/images/D468E9D5-E160-449E-AC2E-8313325CF627.JPG" />   
+<img src="/images/24B54670-8639-43FF-8CA6-81248A23857F.JPG" />   
+<img src="/images/75BBF2E8-BE28-4A47-A37A-61353E3B004A.JPG" />   
+<img src="/images/B9C76F57-BC26-45F6-BC36-26180CA1DF6D.JPG" />    
+</figure>
 
 And perhaps that's the clearest way to understand his work. Bentley isn't necessarily trying to be known for one particular style or medium. He's trying to build something that reflects who he is, where he comes from, and the people and culture that continue to inspire him. If someone were to look through his entire body of work, he hopes they'd recognize two things above everything else: hunger and passion.
 
