@@ -1,5 +1,5 @@
 ---
-title: "Alden Bentley"
+title: "Alden Bentley: A World Worth Capturing"
 slug: alden-bentley
 pubDate: 2026-12-17
 description: "A look into Alden Bentley's journey through photography, cultural identity, and creative expression, exploring the influences, experiences, and ambitions shaping his perspective as a young photographer in New York City."
