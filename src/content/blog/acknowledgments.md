@@ -23,6 +23,8 @@ My cousin Saif.
 
 My great uncle Ahmad, my great uncle Harb & my uncle Zain. Allah yrhamkom.
 
+Sophia. For being my best friend. Words can't describe how much you mean to me. I love you with my whole heart and spirit.
+
 Gizelle. For every moral, every lesson, and every piece of wisdom you taught me. Without you being there for me and pushing me throughout all these years, I don't know if any of this would have ever come out of me if it wasn't for you being there. I love you with my entire soul. You'll never understand the capacity of love and I have for you.
 A huge part of this exists because you refused to let me stop. You're the reason all of this is happening, you're the reason the light didn't shed. You're an amazing soul and a beautiful mind. I love you la chérie.
 
