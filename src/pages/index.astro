@@ -226,10 +226,31 @@ body.home .hero-logo__image--second {
   }
 }
 
-      body.home .nav-links a {
-        color: var(--page-text);
-        transition: color 0.25s ease;
-      }
+   body.home header nav {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 60px;
+}
+
+body.home header nav .nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  width: max-content;
+  white-space: nowrap;
+}
+
+body.home .nav-links a {
+  color: var(--page-text);
+  transition: color 0.25s ease;
+}
 
       body.home header nav .logo {
         display: inline-flex;
