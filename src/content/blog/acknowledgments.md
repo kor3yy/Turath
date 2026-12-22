@@ -9,7 +9,7 @@ Leen. My heart, my soul, my everything. This project—every letter, every code,
 
 Your impact is something words will never be able to fully carry. You were, and will always be, the most beautiful soul I have ever known—inside and out. Your passing left a silence that time could never completely fill. Yet somehow, you remain everywhere. In every second, every minute, every hour, every day, every week, and every month that passes, there is a thought of you. I see you in everything beautiful, and find everything beautiful because of you. Your name finds its way into conversations, into memories, and into prayers. You live on through the people who loved you, through the things you inspired, into things that now remind me of you. The ocean, colorful and patterned garments, the color purple, poems, people, and more elegant and pious elements, and through every piece of this project that carries a part of my heart. I love you. Allah yrhamek, habeebit albi. May Allah grant you the highest place in Jannah and surround you with endless mercy and peace my angel.
 
-Sara, sister of Leen, for her tenderness,
+Sara, sister of Leen, for her tenderness.
 
 Ibrahim, brother of Leen, for aspiring and dreaming.
 
@@ -24,6 +24,8 @@ My cousin Saif.
 My great uncle Ahmad, my great uncle Harb & my uncle Zain. Allah yrhamkom.
 
 Sophia. For being my best friend. Words can't describe how much you mean to me. I love you with my whole heart and spirit.
+
+Cleo Matise. One of the most decorated and intellectually gifted souls I’ve had the privilege of meeting. Thank you for always listening, advising, and caring. You're the embodiment of both inner and outer beauty, and I’m incredibly grateful for the opportunity to learn from your knowledge, wisdom, and teachings. I love you.
 
 Gizelle. For every moral, every lesson, and every piece of wisdom you taught me. Without you being there for me and pushing me throughout all these years, I don't know if any of this would have ever come out of me if it wasn't for you being there. I love you with my entire soul. You'll never understand the capacity of love and I have for you.
 A huge part of this exists because you refused to let me stop. You're the reason all of this is happening, you're the reason the light didn't shed. You're an amazing soul and a beautiful mind. I love you la chérie.
