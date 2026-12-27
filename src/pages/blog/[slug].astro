@@ -24,7 +24,7 @@ const articleVideos: Record<string, string> = {
   'impegnarsi': '/videos/impegnarsi.mp4',
   'onyx': '/videos/onyx.mp4',
   'razi': '/videos/razi.mp4',
-  'toren': '/videos/toren.mp4',
+  'toren-berios': '/videos/toren.mp4',
   'pr0crastn8': '/videos/pr0crastn8.mp4',
   'armata-visuals': '/videos/armata%20visuals.mp4',
   'alden-bentley': '/videos/alden%20bentley.mp4',
@@ -98,14 +98,6 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
         opacity: 0.5;
         pointer-events: none;
         z-index: -3;
-      }
-
-      .article-video-overlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.35);
-        pointer-events: none;
-        z-index: -2;
       }
 
       /* Liquid Ether above the video */
@@ -452,7 +444,6 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
           <source src={articleVideo} type="video/mp4" />
         </video>
 
-        <div class="article-video-overlay"></div>
       </>
     )}
 
