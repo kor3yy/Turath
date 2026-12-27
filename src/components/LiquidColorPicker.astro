@@ -1,0 +1,377 @@
+
+<div class="liquid-picker" data-liquid-picker>
+  <button
+    class="liquid-picker__toggle"
+    type="button"
+    aria-label="Customize Liquid Ether colours"
+    aria-expanded="false"
+    title="Customize colours"
+  >
+    <span class="liquid-picker__icon"></span>
+  </button>
+
+  <div class="liquid-picker__panel" hidden>
+    <div class="liquid-picker__heading">
+      <span>LIQUID COLOURS</span>
+      <button class="liquid-picker__close" type="button" aria-label="Close">×</button>
+    </div>
+
+    <label class="liquid-picker__label" for="turath-colour-input">
+      Choose a colour
+    </label>
+
+    <div class="liquid-picker__colour-row">
+      <input
+        id="turath-colour-input"
+        class="liquid-picker__input"
+        type="color"
+        value="#003BFF"
+        aria-label="Choose a colour"
+      />
+      <span class="liquid-picker__hex">#003BFF</span>
+    </div>
+
+    <div class="liquid-picker__preview">
+      <span data-preview="0"></span>
+      <span data-preview="1"></span>
+      <span data-preview="2"></span>
+    </div>
+
+    <p class="liquid-picker__description">
+      Your selection creates a complementary three-colour palette.
+    </p>
+
+    <button class="liquid-picker__reset" type="button">
+      Reset original colours
+    </button>
+  </div>
+</div>
+
+<style>
+  .liquid-picker {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 99999;
+    font-family: inherit;
+  }
+
+  .liquid-picker__toggle {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 25%);
+    border-radius: 50%;
+    background: rgb(20 20 20 / 75%);
+    backdrop-filter: blur(14px);
+    cursor: pointer;
+    transition: transform 200ms ease, border-color 200ms ease;
+  }
+
+  .liquid-picker__toggle:hover {
+    transform: scale(1.08);
+    border-color: white;
+  }
+
+  .liquid-picker__icon {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: conic-gradient(
+      #ff0000,
+      #ffff00,
+      #00ff00,
+      #00ffff,
+      #0000ff,
+      #ff00ff,
+      #ff0000
+    );
+    box-shadow: 0 0 12px rgb(255 255 255 / 15%);
+  }
+
+  .liquid-picker__panel {
+    position: absolute;
+    right: 0;
+    bottom: 64px;
+    width: 260px;
+    padding: 18px;
+    border: 1px solid rgb(255 255 255 / 15%);
+    border-radius: 15px;
+    color: white;
+    background: rgb(15 15 18 / 92%);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 12px 40px rgb(0 0 0 / 35%);
+  }
+
+  .liquid-picker__panel[hidden] {
+    display: none;
+  }
+
+  .liquid-picker__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+  }
+
+  .liquid-picker__close {
+    padding: 0;
+    border: 0;
+    color: white;
+    background: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  .liquid-picker__label {
+    display: block;
+    margin-bottom: 9px;
+    color: rgb(255 255 255 / 70%);
+    font-size: 0.8rem;
+  }
+
+  .liquid-picker__colour-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .liquid-picker__input {
+    width: 48px;
+    height: 42px;
+    padding: 2px;
+    border: 1px solid rgb(255 255 255 / 25%);
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .liquid-picker__hex {
+    font-family: monospace;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+  }
+
+  .liquid-picker__preview {
+    display: flex;
+    gap: 7px;
+    margin-top: 20px;
+  }
+
+  .liquid-picker__preview span {
+    flex: 1;
+    height: 35px;
+    border-radius: 6px;
+    background: white;
+    transition: background 150ms ease;
+  }
+
+  .liquid-picker__description {
+    margin: 12px 0 18px;
+    color: rgb(255 255 255 / 60%);
+    font-size: 0.72rem;
+    line-height: 1.5;
+  }
+
+  .liquid-picker__reset {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid rgb(255 255 255 / 25%);
+    border-radius: 8px;
+    color: white;
+    background: transparent;
+    font: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: background 180ms ease;
+  }
+
+  .liquid-picker__reset:hover {
+    background: rgb(255 255 255 / 10%);
+  }
+
+  @media (max-width: 600px) {
+    .liquid-picker {
+      right: 16px;
+      bottom: 16px;
+    }
+  }
+</style>
+
+<script>
+  function initializeLiquidPicker() {
+    const picker = document.querySelector('[data-liquid-picker]');
+    const ether = document.querySelector('[data-liquid-ether]');
+
+    if (!picker || !ether || picker.dataset.initialized === 'true') return;
+
+    picker.dataset.initialized = 'true';
+
+    const toggle = picker.querySelector('.liquid-picker__toggle');
+    const panel = picker.querySelector('.liquid-picker__panel');
+    const close = picker.querySelector('.liquid-picker__close');
+    const input = picker.querySelector('.liquid-picker__input');
+    const hexLabel = picker.querySelector('.liquid-picker__hex');
+    const reset = picker.querySelector('.liquid-picker__reset');
+    const previews = [...picker.querySelectorAll('[data-preview]')];
+
+    const storageKey = 'turath-liquid-colour';
+
+    let defaults = [];
+
+    try {
+      defaults = JSON.parse(ether.dataset.defaultColors || '[]');
+    } catch {
+      defaults = [];
+    }
+
+    if (!Array.isArray(defaults) || defaults.length === 0) return;
+
+    const clamp = (value, min, max) =>
+      Math.min(max, Math.max(min, value));
+
+    function hexToHsv(hex) {
+      const value = hex.replace('#', '');
+      const r = parseInt(value.slice(0, 2), 16) / 255;
+      const g = parseInt(value.slice(2, 4), 16) / 255;
+      const b = parseInt(value.slice(4, 6), 16) / 255;
+
+      const max = Math.max(r, g, b);
+      const min = Math.min(r, g, b);
+      const delta = max - min;
+
+      let h = 0;
+
+      if (delta !== 0) {
+        if (max === r) h = ((g - b) / delta) % 6;
+        else if (max === g) h = (b - r) / delta + 2;
+        else h = (r - g) / delta + 4;
+
+        h *= 60;
+      }
+
+      if (h < 0) h += 360;
+
+      return {
+        h,
+        s: max === 0 ? 0 : delta / max,
+        v: max,
+      };
+    }
+
+    function hsvToHex(h, s, v) {
+      h = ((h % 360) + 360) % 360;
+
+      const c = v * s;
+      const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+      const m = v - c;
+
+      let r = 0;
+      let g = 0;
+      let b = 0;
+
+      if (h < 60) [r, g, b] = [c, x, 0];
+      else if (h < 120) [r, g, b] = [x, c, 0];
+      else if (h < 180) [r, g, b] = [0, c, x];
+      else if (h < 240) [r, g, b] = [0, x, c];
+      else if (h < 300) [r, g, b] = [x, 0, c];
+      else [r, g, b] = [c, 0, x];
+
+      const toHex = (n) =>
+        Math.round((n + m) * 255).toString(16).padStart(2, '0');
+
+      return `#${toHex(r)}${toHex(g)}${toHex(b)}`.toUpperCase();
+    }
+
+    function makePalette(base) {
+      const { h, s, v } = hexToHsv(base);
+
+      return [
+        hsvToHex(h, clamp(s, 0.35, 1), clamp(v, 0.35, 1)),
+        hsvToHex(h + 28, clamp(s * 0.9, 0.35, 1), clamp(v * 0.9, 0.3, 1)),
+        hsvToHex(h - 28, clamp(s * 0.75, 0.3, 1), clamp(v * 0.65, 0.25, 1)),
+      ];
+    }
+
+    function applyPalette(colors) {
+      window.dispatchEvent(
+        new CustomEvent('turath:liquid-colors', {
+          detail: { colors },
+        })
+      );
+
+      previews.forEach((preview, index) => {
+        preview.style.background = colors[index];
+      });
+    }
+
+    function applyBaseColour(base, save = true) {
+      const normalized = base.toUpperCase();
+
+      input.value = normalized;
+      hexLabel.textContent = normalized;
+
+      const palette = makePalette(normalized);
+      applyPalette(palette);
+
+      if (save) {
+        try {
+          localStorage.setItem(storageKey, normalized);
+        } catch {}
+      }
+    }
+
+    function openPanel() {
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+
+    function closePanel() {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+
+    toggle.addEventListener('click', () => {
+      if (panel.hidden) openPanel();
+      else closePanel();
+    });
+
+    close.addEventListener('click', closePanel);
+
+    input.addEventListener('input', () => {
+      applyBaseColour(input.value);
+    });
+
+    reset.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(storageKey);
+      } catch {}
+
+      applyPalette(defaults);
+
+      input.value = defaults[0];
+      hexLabel.textContent = defaults[0].toUpperCase();
+    });
+
+    let savedColour = null;
+
+    try {
+      savedColour = localStorage.getItem(storageKey);
+    } catch {}
+
+    if (savedColour && /^#[0-9a-f]{6}$/i.test(savedColour)) {
+      applyBaseColour(savedColour, false);
+    } else {
+      applyPalette(defaults);
+      input.value = defaults[0];
+      hexLabel.textContent = defaults[0].toUpperCase();
+    }
+  }
+
+  document.addEventListener('astro:page-load', initializeLiquidPicker);
+  initializeLiquidPicker();
+</script>
