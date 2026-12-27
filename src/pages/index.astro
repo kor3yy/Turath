@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import '../styles/global.css';
 import LiquidCursor from '../components/LiquidCursor.astro';
 import LiquidEther from '../components/LiquidEther.astro';
+import LiquidColorPicker from '../components/LiquidColorPicker.astro';
 import { ClientRouter } from 'astro:transitions';
 import TurathInteractions from '../components/TurathInteractions.astro';
 
@@ -803,10 +804,11 @@ body.home .nav-links a {
     </style>
   </head>
 
-  <body class="home">
-    <LiquidEther colors={['#003BFF', '#00D9FF', '#07152E']} />
-    <TurathIntro />
-    <LiquidCursor />
+ <body class="home">
+  <LiquidEther colors={['#003BFF', '#00D9FF', '#07152E']} />
+  <LiquidColorPicker />
+  <TurathIntro />
+  <LiquidCursor />
 
  <header>
   <nav>
