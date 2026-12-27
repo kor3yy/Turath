@@ -9,7 +9,7 @@ For Toren Berios, music has never really been just about making songs. It has al
 
 Born and raised in Mississauga, Ontario, Toren first started producing music when he was 12 years old, and started working out of a local studio when he was 16, and connecting with artists and producers in the area. After graduating in 2022, he spent a year at Metalworks, a music institution in Ontario, where he developed his technical skills, mastered Pro Tools and worked with professional recording equipment.
 
-<figure> <figure>
+<figure> 
   <img src="/images/bui.jpeg"/> 
 </figure> 
 
@@ -19,7 +19,7 @@ His earliest musical influences came from EDM. In middle school, he got influenc
 
 The SoundCloud era left a particularly strong impression on him: melodic production, rage beats, hyperpop and the experimental energy surrounding the scene. Artists like Jades and Kiryano also became part of that mix, combining elements of EDM and rap in ways that expanded what he thought music could sound like.
 
-<figure> <figure>
+<figure> 
   <img src="/images/stu.JPG"/> 
 </figure> 
 
@@ -29,7 +29,7 @@ It was essentially a chain of connections: one person knew another person, who k
 
 Eventually, those connections led to collaborations and placements involving artists including $not, DC The Don, KanKan, Yeat, Midwxst and Iayze. For Toren, getting those placements could feel surreal. These were artists he had spent years listening to every day. Hearing his own production become part of their music came with the kind of excitement that was difficult to separate from disbelief.
 
-<figure> <figure>
+<figure> 
   <img src="/images/scc.jpg"/> 
 </figure> 
 
@@ -85,7 +85,7 @@ TNA is Toren's first album. It's a collection of songs produced by him to showca
 
 Dropping on October 4th of 2025, Toren & close friend and collaborator Kizzy released Eclipse Vol. 1. Toren describes the project as "An obscuring of the light from one celestial body by the passage of another between it and the observer or between it and its source of illumination." Eclipse is a collective of artists, producers and geniuses curating art. Making music with meaning. Eclipse involves Toren, Kizzy and four other producers including, Jaime, DreMadeThis, Cruize & Normies. Toren & Kizzy put their all into the project, and all the trials and tribulations they overcame with music since they started has been put into Eclipse Vol. 1.
 
-<figure> <figure>
+<figure> 
   <img src="/images/ec.jpeg"/> 
 </figure> 
 
@@ -99,7 +99,7 @@ One of those worlds is Vibeland.
 
 Vibeland isn't simply a music project to Toren. It is an environment. The idea is to create something that takes people somewhere else — a feeling, an atmosphere, almost a euphoric state. The name itself reflects that idea. The project extends beyond the music. Boltdidthat worked on the cover art, the same mind behind the cover art for 2 Alivë, Yeat's 2022 studio album that charted at #6 on the Billboard 200 and was certified Gold, with songs on it being certified Platinum. It is scheduled to release on September 30th.
 
-<figure> <figure>
+<figure> 
   <img src="/images/vibeland.jpeg"/> 
 </figure> 
 
@@ -129,7 +129,7 @@ Looking back, he considers that period a major turning point. It pushed him to b
 
 Still, when asked which music resonates with him most, his answer isn't necessarily one of the biggest artists he's worked with. It comes back to Kizzy.
 
-<figure> <figure>
+<figure> 
   <img src="/images/kiz.jpeg"/> 
 </figure> 
 
@@ -137,7 +137,7 @@ Because they know each other beyond the music, Toren feels that Kizzy's music ca
 
 > "I just feel like because I know him as a person, his music resonates with me heavy."
 
-<figure> <figure>
+<figure> 
   <img src="/images/gue.jpeg"/> 
 </figure> 
 
@@ -149,13 +149,13 @@ Both of his parents are artists in their own ways. His mother works in photograp
   <img src="/images/stuu.JPG"/> 
 </figure> 
 
-<figure> <figure>
+<figure>
   <img src="/images/buii.jpeg"/> 
 </figure> 
 
 Both parents have supported his creative path, giving him an environment where making things has always felt natural.
 
-<figure> <figure>
+<figure> 
   <img src="/images/sold.JPG"/> 
 </figure> 
 
