@@ -149,11 +149,11 @@ Both of his parents are artists in their own ways. His mother works in photograp
   <img src="/images/stuu.JPG"/> 
 </figure> 
 
+Both parents have supported his creative path, giving him an environment where making things has always felt natural.
+
 <figure>
   <img src="/images/buii.jpeg"/> 
 </figure> 
-
-Both parents have supported his creative path, giving him an environment where making things has always felt natural.
 
 <figure> 
   <img src="/images/sold.JPG"/> 
