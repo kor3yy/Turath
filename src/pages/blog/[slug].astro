@@ -5,6 +5,7 @@ import { getCollection } from 'astro:content';
 import LiquidCursor from '../../components/LiquidCursor.astro';
 import { ClientRouter } from 'astro:transitions';
 import LiquidEther from '../../components/LiquidEther.astro';
+import LiquidColorPicker from '../../components/LiquidColorPicker.astro';
 import TableOfContents from '../../components/TablesOfContents.astro';
 import BackgroundPhotoFlash from '../../components/backgroundphotoflash.astro';
 
@@ -447,7 +448,8 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
       </>
     )}
 
-    <LiquidEther />
+       <LiquidEther />
+    <LiquidColorPicker />
 
     <div class="reading-progress-track" aria-hidden="true">
       <div class="reading-progress-bar"></div>
