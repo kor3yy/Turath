@@ -1,3 +1,4 @@
+
 ---
 import showcaseVideo from '../../images/animo-showcase-stream-720p.webm';
 import { getCollection } from 'astro:content';
@@ -17,6 +18,19 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
+
+// Article-specific background videos
+const articleVideos: Record<string, string> = {
+  'impegnarsi': '/videos/impegnarsi.mp4',
+  'onyx': '/videos/onyx.mp4',
+  'razi': '/videos/razi.mp4',
+  'toren': '/videos/toren.mp4',
+  'pr0crastn8': '/videos/pr0crastn8.mp4',
+  'armata-visuals': '/videos/armata%20visuals.mp4',
+  'alden-bentley': '/videos/alden%20bentley.mp4',
+};
+
+const articleVideo = articleVideos[post.slug] ?? null;
 
 const isAcknowledgments = `${post.slug} ${post.data.title}`
   .toLowerCase()
@@ -65,6 +79,49 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
         border: none !important;
         outline: none !important;
         box-shadow: none !important;
+      }
+
+      /* Article video background */
+
+      :global(body.has-article-video) {
+        background: transparent !important;
+        isolation: isolate;
+      }
+
+      .article-video-background {
+        position: fixed;
+        inset: -20px;
+        width: calc(100% + 40px);
+        height: calc(100% + 40px);
+        object-fit: cover;
+        filter: blur(12px);
+        opacity: 0.5;
+        pointer-events: none;
+        z-index: -3;
+      }
+
+      .article-video-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+        pointer-events: none;
+        z-index: -2;
+      }
+
+      /* Liquid Ether above the video */
+
+      :global(body.has-article-video > .liquid-ether) {
+        position: fixed;
+        z-index: -1 !important;
+      }
+
+      /* Article content above backgrounds */
+
+      :global(body.has-article-video > header),
+      :global(body.has-article-video > main),
+      :global(body.has-article-video > footer) {
+        position: relative;
+        z-index: 3;
       }
 
       /* Reading progress */
@@ -380,7 +437,25 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
     </script>
   </head>
 
-  <body>
+  <body class={articleVideo ? 'has-article-video' : ''}>
+    {articleVideo && (
+      <>
+        <video
+          class="article-video-background"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-hidden="true"
+        >
+          <source src={articleVideo} type="video/mp4" />
+        </video>
+
+        <div class="article-video-overlay"></div>
+      </>
+    )}
+
     <LiquidEther />
 
     <div class="reading-progress-track" aria-hidden="true">
