@@ -3,6 +3,7 @@
 import LiquidCursor from '../components/LiquidCursor.astro';
 import { ClientRouter } from 'astro:transitions';
 import LiquidEther from '../components/LiquidEther.astro';
+import LiquidColorPicker from '../components/LiquidColorPicker.astro';
 import BackgroundPhotoFlash from '../components/backgroundphotoflash.astro';
 ---
 <!doctype html>
@@ -70,9 +71,10 @@ import BackgroundPhotoFlash from '../components/backgroundphotoflash.astro';
     </script>
   </head>
 
-  <body>
-    <LiquidCursor />
-    <LiquidEther colors={['#5227FF', '#FF9FFC', '#B497CF']} />
+ <body>
+  <LiquidCursor />
+  <LiquidEther colors={['#5227FF', '#FF9FFC', '#B497CF']} />
+  <LiquidColorPicker />
 
     <header>
       <nav>
