@@ -51,13 +51,22 @@ const settings = {
 </div>
 
 <style>
- .liquid-ether {
+.liquid-ether {
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
   background: transparent;
+}
+
+.liquid-ether::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.50);
+  pointer-events: none;
+  z-index: 2;
 }
 
   .liquid-ether__canvas {
