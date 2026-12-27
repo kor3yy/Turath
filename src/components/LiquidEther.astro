@@ -42,7 +42,11 @@ const settings = {
 };
 ---
 
-<div class:list={['liquid-ether', className]} data-liquid-ether>
+<div
+  class:list={['liquid-ether', className]}
+  data-liquid-ether
+  data-default-colors={JSON.stringify(settings.colors)}
+>
   <canvas class="liquid-ether__canvas" aria-hidden="true"></canvas>
 </div>
 
@@ -756,6 +760,17 @@ void main() {
           raf = requestAnimationFrame(frame);
         };
 
+        // Allows the shared site colour picker to update this instance live.
+        const onLiquidColorsChange = event => {
+          const nextColors = event.detail?.colors;
+          if (!Array.isArray(nextColors) || !nextColors.length) return;
+
+          settings.colors = nextColors;
+          updatePalette();
+          energy = 1;
+          wake();
+        };
+
         const locate = event => {
           const rect = container.getBoundingClientRect();
 
@@ -886,6 +901,7 @@ void main() {
           window.removeEventListener('pointercancel', onPointerUp);
           document.documentElement.removeEventListener('pointerleave', onLeave);
           document.removeEventListener('visibilitychange', onVisibility);
+          window.removeEventListener('turath:liquid-colors', onLiquidColorsChange);
 
           canvas.removeEventListener('webglcontextlost', onLost);
           canvas.removeEventListener('webglcontextrestored', onRestored);
@@ -912,6 +928,7 @@ void main() {
         canvas.addEventListener('webglcontextrestored', onRestored);
 
         document.addEventListener('visibilitychange', onVisibility);
+        window.addEventListener('turath:liquid-colors', onLiquidColorsChange);
 
         resizeObserver.observe(container);
         intersection.observe(container);
