@@ -39,7 +39,7 @@ import { ClientRouter } from 'astro:transitions';
   <body>
     <main class="toren-world">
       <canvas id="toren-scene" aria-label="Interactive 3D snowy winter landscape with a hooded character"></canvas>
-      <div class="world-vignette"></div>
+      <div class="world-vignette" style="opacity:.45"></div>
       <header class="world-header">
         <a class="world-brand" href="/">Turath</a>
         <a class="world-exit" href="/">Exit world</a>
@@ -90,57 +90,17 @@ import { ClientRouter } from 'astro:transitions';
         sun.shadow.camera.top = 8; sun.shadow.camera.bottom = -8;
         scene.add(sun);
 
-        const groundMat = new THREE.MeshStandardMaterial({ color: '#e2e5df', roughness: 1 });
-        const ground = new THREE.Mesh(new THREE.PlaneGeometry(180, 180), groundMat);
-        ground.rotation.x = -Math.PI / 2;
-        ground.position.y = -0.04;
-        ground.receiveShadow = true;
-        scene.add(ground);
-
-        // Soft drifts give the snow a little shape without making the scene busy.
-        const driftMat = new THREE.MeshStandardMaterial({ color: '#edf0e9', roughness: 1 });
-        for (let i = 0; i < 42; i++) {
-          const radius = 0.45 + Math.random() * 1.25;
-          const drift = new THREE.Mesh(new THREE.SphereGeometry(radius, 12, 8), driftMat);
-          drift.scale.set(1.8, 0.10 + Math.random() * 0.08, 1.1);
-          drift.position.set((Math.random() - .5) * 34, -0.02, -3 - Math.random() * 24);
-          drift.receiveShadow = true;
-          scene.add(drift);
+        // The real reference photo (Toren removed) is the backdrop, cropped to cover the screen.
+        const backdrop = new THREE.TextureLoader().load('/images/toren-background.jpg', () => cover());
+        backdrop.colorSpace = THREE.SRGBColorSpace;
+        function cover() {
+          if (!backdrop.image) return;
+          const ratio = (window.innerWidth / window.innerHeight) / (backdrop.image.width / backdrop.image.height);
+          backdrop.repeat.set(Math.min(ratio, 1), Math.min(1 / ratio, 1));
+          backdrop.offset.set((1 - backdrop.repeat.x) / 2, (1 - backdrop.repeat.y) / 2);
         }
-
-        const treeGroup = new THREE.Group();
-        scene.add(treeGroup);
-        const trunkMat = new THREE.MeshStandardMaterial({ color: '#4d554d', roughness: 1 });
-        const pineMats = [
-          new THREE.MeshStandardMaterial({ color: '#46564e', roughness: 1 }),
-          new THREE.MeshStandardMaterial({ color: '#536258', roughness: 1 }),
-          new THREE.MeshStandardMaterial({ color: '#606d61', roughness: 1 })
-        ];
-        const snowMat = new THREE.MeshStandardMaterial({ color: '#e7ebe4', roughness: 1 });
-        function makeTree(x, z, scale) {
-          const tree = new THREE.Group();
-          tree.position.set(x, 0, z);
-          tree.scale.setScalar(scale);
-          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.10,.16,1.35,7), trunkMat);
-          trunk.position.y = .65; trunk.castShadow = true; tree.add(trunk);
-          for (let tier = 0; tier < 3; tier++) {
-            const h = 1.65 - tier * .24;
-            const cone = new THREE.Mesh(new THREE.ConeGeometry(.72 - tier * .10, h, 8), pineMats[(tier + Math.round(x)) % pineMats.length]);
-            cone.position.y = 1.35 + tier * .72;
-            cone.castShadow = true; tree.add(cone);
-            const cap = new THREE.Mesh(new THREE.ConeGeometry(.58 - tier * .09, h * .82, 8), snowMat);
-            cap.position.set(0, 1.58 + tier * .72, .015);
-            cap.scale.set(1,.18,1); tree.add(cap);
-          }
-          treeGroup.add(tree);
-        }
-        for (let i = 0; i < 36; i++) {
-          const x = (Math.random() - .5) * 38;
-          const z = -7 - Math.random() * 23;
-          makeTree(x, z, .72 + Math.random() * 1.0);
-        }
-        // A few closer silhouettes frame the clearing.
-        [-8,-6.5,6.5,8].forEach((x, i) => makeTree(x, -2.8 - (i%2), 1.15 + (i%2)*.2));
+        window.addEventListener('resize', cover);
+        scene.background = backdrop;
 
         // Distant, restrained pinpoints in the muted grey-green sky.
         const starPositions = [];
@@ -150,6 +110,7 @@ import { ClientRouter } from 'astro:transitions';
         const starGeometry = new THREE.BufferGeometry();
         starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starPositions, 3));
         const stars = new THREE.Points(starGeometry, new THREE.PointsMaterial({ color: '#edf0e8', size: .075, transparent: true, opacity: .58, sizeAttenuation: true }));
+        // Stars are kept but light, over the photo.
         scene.add(stars);
 
         // A temporary, fully 3D stand-in: hood, face covering, winter coat and gloves.
@@ -213,6 +174,29 @@ import { ClientRouter } from 'astro:transitions';
         box(headRig,.31,.12,.025,fabricMat,0,-.11,.43);
         box(headRig,.28,.035,.026,blackMat,0,-.18,.44);
 
+
+        // Game-style Toren: add public/images/toren-character.png and it replaces the stand-in.
+        new THREE.TextureLoader().load('/images/toren-video-2.png', (texture) => {
+          texture.colorSpace = THREE.SRGBColorSpace;
+          const height = 2.9, width = height * texture.image.width / texture.image.height;
+          const figure = new THREE.Mesh(new THREE.PlaneGeometry(width, height),
+            new THREE.MeshBasicMaterial({ map: texture, transparent: true, alphaTest: .05, toneMapped: false }));
+          figure.position.y = height / 2 - .04;
+          const shade = new THREE.Mesh(new THREE.CircleGeometry(.6, 32),
+            new THREE.MeshBasicMaterial({ color: '#2b302c', transparent: true, opacity: .22, depthWrite: false }));
+          shade.rotation.x = -Math.PI / 2; shade.scale.y = .35; shade.position.y = -.02;
+          character.visible = false;
+          toren.add(shade, figure);
+          breathing = figure;
+          // Frames from the recording: he turns slightly as the cursor moves.
+          const views = [1, 2, 3].map((n) => n === 2 ? texture : new THREE.TextureLoader().load(`/images/toren-video-${n}.png`, (t) => { t.colorSpace = THREE.SRGBColorSpace; }));
+          window.addEventListener('pointermove', (event) => {
+            const view = views[Math.min(2, Math.floor(event.clientX / window.innerWidth * 3))];
+            if (view.image) figure.material.map = view;
+          });
+        });
+        let breathing = null;
+
         // Clickable music relic: a small cassette player resting near the clearing edge.
         const relic = new THREE.Group();
         relic.position.set(2.35,.24,-.1);
@@ -226,7 +210,7 @@ import { ClientRouter } from 'astro:transitions';
         const relicLight = new THREE.PointLight('#d6dfd2',.35,2.5); relicLight.position.set(0,.55,0); relic.add(relicLight);
 
         // Falling snow in several depths.
-        const flakes = 950;
+        const flakes = 2400;
         const snowPositions = new Float32Array(flakes * 3);
         const snowSpeeds = new Float32Array(flakes);
         for (let i=0;i<flakes;i++) {
@@ -237,7 +221,7 @@ import { ClientRouter } from 'astro:transitions';
         }
         const snowGeometry = new THREE.BufferGeometry();
         snowGeometry.setAttribute('position',new THREE.BufferAttribute(snowPositions,3));
-        const snow = new THREE.Points(snowGeometry,new THREE.PointsMaterial({color:'#f4f5ef',size:.055,transparent:true,opacity:.72,depthWrite:false}));
+        const snow = new THREE.Points(snowGeometry,new THREE.PointsMaterial({color:'#ffffff',size:.075,transparent:true,opacity:.95,depthWrite:false}));
         scene.add(snow);
 
         const raycaster = new THREE.Raycaster();
@@ -270,6 +254,7 @@ import { ClientRouter } from 'astro:transitions';
           character.rotation.y = Math.sin(t*.32)*.012;
           leftArm.rotation.z = -.015 + Math.sin(t*.8)*.012;
           rightArm.rotation.z = .015 - Math.sin(t*.8)*.012;
+          if (breathing) breathing.scale.set(1 + Math.sin(t*1.25)*.003, 1 + Math.sin(t*1.25)*.005, 1);
           relic.rotation.y = -.3 + Math.sin(t*.55)*.025;
           const positions=snow.geometry.attributes.position.array;
           for(let i=0;i<flakes;i++){
