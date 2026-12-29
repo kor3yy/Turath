@@ -1,0 +1,303 @@
+---
+import '../../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#87958a" />
+    <meta name="description" content="Enter Toren's winter world — a Turath interactive scene." />
+    <title>Toren's World — Turath</title>
+    <ClientRouter />
+    <style is:global>
+      :root { color-scheme: dark; }
+      html, body { margin: 0; width: 100%; min-height: 100%; overflow: hidden; background: #87958a; }
+      body { font-family: inherit; }
+      .toren-world { position: fixed; inset: 0; overflow: hidden; background: linear-gradient(#89978c 0%, #a9b2a7 54%, #d7dcd5 100%); }
+      #toren-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      .world-vignette { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(31,43,37,.12), transparent 30%, transparent 72%, rgba(28,37,32,.25)), radial-gradient(ellipse at 50% 45%, transparent 42%, rgba(24,34,29,.22) 100%); }
+      .world-header { position: absolute; z-index: 3; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: clamp(18px,3vw,38px); color: #f4f4ee; text-shadow: 0 1px 12px rgba(20,30,25,.25); }
+      .world-brand { font-size: 12px; letter-spacing: .32em; text-transform: uppercase; text-decoration: none; color: inherit; }
+      .world-exit { border: 1px solid rgba(255,255,255,.5); border-radius: 999px; padding: 10px 16px; color: inherit; text-decoration: none; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; background: rgba(35,47,40,.12); backdrop-filter: blur(8px); }
+      .world-copy { position: absolute; z-index: 2; left: 50%; bottom: clamp(28px,7vh,76px); transform: translateX(-50%); width: min(90vw,620px); text-align: center; color: #f6f6f0; pointer-events: none; text-shadow: 0 2px 18px rgba(22,31,26,.45); }
+      .world-kicker { margin: 0 0 10px; font-size: 10px; letter-spacing: .34em; text-transform: uppercase; opacity: .8; }
+      .world-title { margin: 0; font-family: Georgia,serif; font-size: clamp(34px,6vw,66px); font-weight: 400; letter-spacing: -.045em; }
+      .world-subtitle { margin: 10px 0 20px; font-size: 12px; letter-spacing: .08em; opacity: .85; }
+      .world-enter { display: inline-block; pointer-events: auto; padding: 12px 20px; border: 1px solid rgba(255,255,255,.65); border-radius: 999px; color: #fff; background: rgba(38,49,42,.2); backdrop-filter: blur(8px); text-decoration: none; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; transition: background .2s ease, transform .2s ease; }
+      .world-enter:hover { background: rgba(38,49,42,.42); transform: translateY(-2px); }
+      .world-hint { position: absolute; z-index: 2; right: clamp(18px,3vw,38px); bottom: 34px; color: rgba(255,255,255,.78); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; writing-mode: vertical-rl; }
+      .world-loading { position: absolute; z-index: 5; inset: 0; display: grid; place-items: center; color: #f4f4ee; background: #87958a; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; transition: opacity .5s ease; }
+      .world-loading.is-ready { opacity: 0; pointer-events: none; }
+      .world-error { position: absolute; z-index: 6; inset: auto 20px 20px; text-align: center; color: white; font-size: 12px; }
+      @media (max-width: 600px) { .world-copy { bottom: 8vh; } .world-hint { display:none; } }
+      @media (prefers-reduced-motion: reduce) { .world-enter { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <main class="toren-world">
+      <canvas id="toren-scene" aria-label="Interactive 3D snowy winter landscape with a hooded character"></canvas>
+      <div class="world-vignette"></div>
+      <header class="world-header">
+        <a class="world-brand" href="/">Turath</a>
+        <a class="world-exit" href="/">Exit world</a>
+      </header>
+      <section class="world-copy">
+        <p class="world-kicker">A Turath character study</p>
+        <h1 class="world-title">Toren Berios</h1>
+        <p class="world-subtitle">A jack of all trades.</p>
+        <a class="world-enter" href="/blog/toren-berios/">Explore his story</a>
+      </section>
+      <p class="world-hint">move your cursor to look around</p>
+      <div class="world-loading" id="world-loading">Entering the winter world</div>
+      <p class="world-error" id="world-error" hidden>the 3d scene could not load in this browser.</p>
+    </main>
+
+    <script>
+      import * as THREE from 'three';
+
+      const canvas = document.querySelector('#toren-scene');
+      const loading = document.querySelector('#world-loading');
+      const errorMessage = document.querySelector('#world-error');
+
+      try {
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color('#89978c');
+        scene.fog = new THREE.FogExp2('#aab4a9', 0.023);
+
+        const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 140);
+        camera.position.set(0, 2.15, 9.8);
+        camera.lookAt(0, 1.45, 0);
+
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.16;
+
+        const hemi = new THREE.HemisphereLight('#e5e9df', '#66736b', 2.0);
+        scene.add(hemi);
+        const sun = new THREE.DirectionalLight('#fff8e9', 2.35);
+        sun.position.set(-4, 8, 5);
+        sun.castShadow = true;
+        sun.shadow.mapSize.set(1024, 1024);
+        sun.shadow.camera.left = -8; sun.shadow.camera.right = 8;
+        sun.shadow.camera.top = 8; sun.shadow.camera.bottom = -8;
+        scene.add(sun);
+
+        const groundMat = new THREE.MeshStandardMaterial({ color: '#e2e5df', roughness: 1 });
+        const ground = new THREE.Mesh(new THREE.PlaneGeometry(180, 180), groundMat);
+        ground.rotation.x = -Math.PI / 2;
+        ground.position.y = -0.04;
+        ground.receiveShadow = true;
+        scene.add(ground);
+
+        // Soft drifts give the snow a little shape without making the scene busy.
+        const driftMat = new THREE.MeshStandardMaterial({ color: '#edf0e9', roughness: 1 });
+        for (let i = 0; i < 42; i++) {
+          const radius = 0.45 + Math.random() * 1.25;
+          const drift = new THREE.Mesh(new THREE.SphereGeometry(radius, 12, 8), driftMat);
+          drift.scale.set(1.8, 0.10 + Math.random() * 0.08, 1.1);
+          drift.position.set((Math.random() - .5) * 34, -0.02, -3 - Math.random() * 24);
+          drift.receiveShadow = true;
+          scene.add(drift);
+        }
+
+        const treeGroup = new THREE.Group();
+        scene.add(treeGroup);
+        const trunkMat = new THREE.MeshStandardMaterial({ color: '#4d554d', roughness: 1 });
+        const pineMats = [
+          new THREE.MeshStandardMaterial({ color: '#46564e', roughness: 1 }),
+          new THREE.MeshStandardMaterial({ color: '#536258', roughness: 1 }),
+          new THREE.MeshStandardMaterial({ color: '#606d61', roughness: 1 })
+        ];
+        const snowMat = new THREE.MeshStandardMaterial({ color: '#e7ebe4', roughness: 1 });
+        function makeTree(x, z, scale) {
+          const tree = new THREE.Group();
+          tree.position.set(x, 0, z);
+          tree.scale.setScalar(scale);
+          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.10,.16,1.35,7), trunkMat);
+          trunk.position.y = .65; trunk.castShadow = true; tree.add(trunk);
+          for (let tier = 0; tier < 3; tier++) {
+            const h = 1.65 - tier * .24;
+            const cone = new THREE.Mesh(new THREE.ConeGeometry(.72 - tier * .10, h, 8), pineMats[(tier + Math.round(x)) % pineMats.length]);
+            cone.position.y = 1.35 + tier * .72;
+            cone.castShadow = true; tree.add(cone);
+            const cap = new THREE.Mesh(new THREE.ConeGeometry(.58 - tier * .09, h * .82, 8), snowMat);
+            cap.position.set(0, 1.58 + tier * .72, .015);
+            cap.scale.set(1,.18,1); tree.add(cap);
+          }
+          treeGroup.add(tree);
+        }
+        for (let i = 0; i < 36; i++) {
+          const x = (Math.random() - .5) * 38;
+          const z = -7 - Math.random() * 23;
+          makeTree(x, z, .72 + Math.random() * 1.0);
+        }
+        // A few closer silhouettes frame the clearing.
+        [-8,-6.5,6.5,8].forEach((x, i) => makeTree(x, -2.8 - (i%2), 1.15 + (i%2)*.2));
+
+        // Distant, restrained pinpoints in the muted grey-green sky.
+        const starPositions = [];
+        for (let i = 0; i < 260; i++) {
+          starPositions.push((Math.random() - .5) * 75, 5 + Math.random() * 28, -18 - Math.random() * 32);
+        }
+        const starGeometry = new THREE.BufferGeometry();
+        starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starPositions, 3));
+        const stars = new THREE.Points(starGeometry, new THREE.PointsMaterial({ color: '#edf0e8', size: .075, transparent: true, opacity: .58, sizeAttenuation: true }));
+        scene.add(stars);
+
+        // A temporary, fully 3D stand-in: hood, face covering, winter coat and gloves.
+        // This is deliberately an asset placeholder until a likeness-matched model is made.
+        const toren = new THREE.Group();
+        toren.position.set(0, 0, 1.1);
+        scene.add(toren);
+        const character = new THREE.Group();
+        toren.add(character);
+
+        const coatMat = new THREE.MeshStandardMaterial({ color: '#252b29', roughness: .94 });
+        const coatLight = new THREE.MeshStandardMaterial({ color: '#3c4540', roughness: .96 });
+        const blackMat = new THREE.MeshStandardMaterial({ color: '#151a19', roughness: 1 });
+        const fabricMat = new THREE.MeshStandardMaterial({ color: '#59615a', roughness: 1 });
+        const skinMat = new THREE.MeshStandardMaterial({ color: '#8c8174', roughness: 1 });
+        const bootMat = new THREE.MeshStandardMaterial({ color: '#171b1a', roughness: 1 });
+
+        function box(parent, w,h,d, mat, x,y,z, rx=0,ry=0,rz=0) {
+          const mesh = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat);
+          mesh.position.set(x,y,z); mesh.rotation.set(rx,ry,rz); mesh.castShadow = true; mesh.receiveShadow = true; parent.add(mesh); return mesh;
+        }
+        function sphere(parent, r, mat, x,y,z, sx=1,sy=1,sz=1) {
+          const mesh = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 16), mat);
+          mesh.position.set(x,y,z); mesh.scale.set(sx,sy,sz); mesh.castShadow = true; parent.add(mesh); return mesh;
+        }
+
+        // Legs and boots
+        box(character,.28,.84,.34,blackMat,-.19,.56,0,-.04,0,.02);
+        box(character,.28,.84,.34,blackMat,.19,.56,0,-.04,0,-.02);
+        box(character,.34,.19,.53,bootMat,-.19,.13,.08);
+        box(character,.34,.19,.53,bootMat,.19,.13,.08);
+        // Long winter parka
+        const body = new THREE.Mesh(new THREE.CapsuleGeometry(.43,.82,8,16), coatMat);
+        body.position.set(0,1.55,0); body.scale.set(1,.94,.78); body.castShadow=true; character.add(body);
+        box(character,.72,.12,.59,coatLight,0,1.17,.01);
+        // Front zipper and pockets
+        box(character,.025,.92,.018,fabricMat,0,1.62,.34);
+        box(character,.24,.19,.025,coatLight,-.25,1.35,.31);
+        box(character,.24,.19,.025,coatLight,.25,1.35,.31);
+        // Arms, slightly relaxed
+        const leftArm = new THREE.Group(); leftArm.position.set(-.43,1.95,0); character.add(leftArm);
+        const rightArm = new THREE.Group(); rightArm.position.set(.43,1.95,0); character.add(rightArm);
+        box(leftArm,.25,.76,.29,coatMat,-.02,-.34,0,0,0,-.12);
+        box(rightArm,.25,.76,.29,coatMat,.02,-.34,0,0,0,.12);
+        sphere(leftArm,.16,blackMat,-.08,-.78,.03,.95,.8,.9);
+        sphere(rightArm,.16,blackMat,.08,-.78,.03,.95,.8,.9);
+        // Neck, head and hood; hood frames a dark face covering.
+        const headRig = new THREE.Group(); headRig.position.set(0,2.55,.015); character.add(headRig);
+        sphere(headRig,.39,coatMat,0,.04,-.035,1.12,1.12,.95);
+        sphere(headRig,.275,skinMat,0,.04,.14,.9,1.05,.82);
+        box(headRig,.43,.25,.16,blackMat,0,-.12,.34);
+        box(headRig,.44,.16,.15,blackMat,0,.08,.34);
+        // Hood rim
+        const hood = new THREE.Mesh(new THREE.TorusGeometry(.34,.095,10,28,Math.PI), coatLight);
+        hood.rotation.set(Math.PI/2,0,Math.PI);
+        hood.position.set(0,.12,.13); hood.scale.set(1,1.22,1); hood.castShadow=true; headRig.add(hood);
+        // Hood crown and shoulders
+        sphere(headRig,.34,coatMat,0,.28,-.03,1.08,.85,.96);
+        box(character,.86,.22,.46,coatMat,0,2.12,-.005);
+        // Face covering folds
+        box(headRig,.31,.12,.025,fabricMat,0,-.11,.43);
+        box(headRig,.28,.035,.026,blackMat,0,-.18,.44);
+
+        // Clickable music relic: a small cassette player resting near the clearing edge.
+        const relic = new THREE.Group();
+        relic.position.set(2.35,.24,-.1);
+        relic.rotation.y = -.3;
+        scene.add(relic);
+        const playerMat = new THREE.MeshStandardMaterial({ color: '#333b35', metalness: .28, roughness: .65 });
+        const player = new THREE.Mesh(new THREE.BoxGeometry(.52,.18,.34), playerMat);
+        player.position.y=.12; player.castShadow=true; relic.add(player);
+        const cassette = new THREE.Mesh(new THREE.BoxGeometry(.25,.025,.16), new THREE.MeshStandardMaterial({color:'#b8bcb1',roughness:.8}));
+        cassette.position.set(0,.22,0); relic.add(cassette);
+        const relicLight = new THREE.PointLight('#d6dfd2',.35,2.5); relicLight.position.set(0,.55,0); relic.add(relicLight);
+
+        // Falling snow in several depths.
+        const flakes = 950;
+        const snowPositions = new Float32Array(flakes * 3);
+        const snowSpeeds = new Float32Array(flakes);
+        for (let i=0;i<flakes;i++) {
+          snowPositions[i*3]=(Math.random()-.5)*28;
+          snowPositions[i*3+1]=Math.random()*18;
+          snowPositions[i*3+2]=(Math.random()-.5)*32-3;
+          snowSpeeds[i]=.35+Math.random()*.7;
+        }
+        const snowGeometry = new THREE.BufferGeometry();
+        snowGeometry.setAttribute('position',new THREE.BufferAttribute(snowPositions,3));
+        const snow = new THREE.Points(snowGeometry,new THREE.PointsMaterial({color:'#f4f5ef',size:.055,transparent:true,opacity:.72,depthWrite:false}));
+        scene.add(snow);
+
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2(5,5);
+        let hover = false;
+        window.addEventListener('pointermove', (event) => {
+          pointer.x=(event.clientX/window.innerWidth)*2-1;
+          pointer.y=-(event.clientY/window.innerHeight)*2+1;
+          const targetY = (pointer.x * .18);
+          headRig.rotation.y += (targetY-headRig.rotation.y)*.08;
+          headRig.rotation.x += ((-pointer.y*.08)-headRig.rotation.x)*.06;
+          camera.position.x += (pointer.x*.22-camera.position.x)*.018;
+          camera.position.y += (2.15 + pointer.y*.08-camera.position.y)*.018;
+        });
+        canvas.addEventListener('pointermove', () => {
+          raycaster.setFromCamera(pointer,camera);
+          hover = raycaster.intersectObject(player,false).length>0;
+          canvas.style.cursor=hover?'pointer':'grab';
+        });
+        canvas.addEventListener('click', () => {
+          raycaster.setFromCamera(pointer,camera);
+          if (raycaster.intersectObject(player,false).length) window.location.href='/blog/toren-berios/';
+        });
+
+        const clock = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          const t=clock.getElapsedTime();
+          character.position.y = Math.sin(t*1.25)*.018;
+          character.rotation.y = Math.sin(t*.32)*.012;
+          leftArm.rotation.z = -.015 + Math.sin(t*.8)*.012;
+          rightArm.rotation.z = .015 - Math.sin(t*.8)*.012;
+          relic.rotation.y = -.3 + Math.sin(t*.55)*.025;
+          const positions=snow.geometry.attributes.position.array;
+          for(let i=0;i<flakes;i++){
+            const j=i*3;
+            positions[j+1]-=snowSpeeds[i]*.018;
+            positions[j]+=.004*Math.sin(t*.5+i);
+            if(positions[j+1]<-.2){
+              positions[j+1]=17+Math.random()*2;
+              positions[j]=(Math.random()-.5)*28;
+            }
+          }
+          snow.geometry.attributes.position.needsUpdate=true;
+          renderer.render(scene,camera);
+          if(!loading.classList.contains('is-ready')) loading.classList.add('is-ready');
+        }
+        animate();
+
+        window.addEventListener('resize',()=>{
+          camera.aspect=window.innerWidth/window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth,window.innerHeight);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.7));
+        });
+      } catch (error) {
+        console.error(error);
+        errorMessage.hidden=false;
+        loading.classList.add('is-ready');
+      }
+    </script>
+  </body>
+</html>
