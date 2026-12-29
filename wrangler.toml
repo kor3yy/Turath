@@ -7,3 +7,5 @@ directory = "./dist"
 [[routes]]
 pattern = "tturatth.com"
 custom_domain = true
+
+[previews]
