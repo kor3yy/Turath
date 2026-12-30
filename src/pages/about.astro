@@ -14,7 +14,7 @@ import BackgroundPhotoFlash from '../components/backgroundphotoflash.astro';
     <ClientRouter />
     <title>About — Turath</title>
     <link rel="stylesheet" href="/styles/global.css" />
-    <link rel="icon" type="image/png" href="/images/newfavicon2.png" />
+    <link rel="icon" type="image/png" href="/preview%20(62).png" />
 
     <style is:global>
       header {
@@ -48,26 +48,9 @@ import BackgroundPhotoFlash from '../components/backgroundphotoflash.astro';
     </style>
 
     <script is:inline>
-      function updateFavicon() {
-        const theme = document.documentElement.getAttribute('data-theme');
-        const favicon = document.querySelector('link[rel="icon"]');
-
-        if (favicon) {
-          favicon.href =
-            theme === 'dark'
-              ? '/images/newfavicon.png'
-              : '/images/newfavicon2.png';
-        }
-      }
-
-      updateFavicon();
-
-      const observer = new MutationObserver(updateFavicon);
-
-      observer.observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ['data-theme']
-      });
+      // Keep the same favicon across every theme and page.
+      const favicon = document.querySelector('link[rel="icon"]');
+      if (favicon) favicon.href = '/preview%20(62).png';
     </script>
   </head>
 
