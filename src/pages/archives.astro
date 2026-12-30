@@ -63,7 +63,10 @@
     <header class="moodboard-header">
       <h2>moodboard</h2>
     </header>
-    <div class="moodboard-space"></div>
+    <div class="moodboard-space">
+      <img src="/images/heliman1.png" alt="Heliman moodboard image one" loading="lazy" decoding="async" />
+      <img src="/images/heliman2.png" alt="Heliman moodboard image two" loading="lazy" decoding="async" />
+    </div>
   </section>
 </div>
 
@@ -873,7 +876,7 @@ processNavigation();
 .moodboard-section {
   position: relative;
   min-height: 100svh;
-  padding: 90px 7vw;
+  padding: 90px 0 0;
   box-sizing: border-box;
   background: #080808;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -896,9 +899,16 @@ processNavigation();
 
 .moodboard-space {
   width: 100%;
-  max-width: 1400px;
-  min-height: 65vh;
   margin: 35px auto 0;
+}
+
+.moodboard-space img {
+  display: block;
+  width: 100%;
+  height: 100svh;
+  object-fit: contain;
+  object-position: center;
+  background: #080808;
 }
 
 @media (min-width: 1500px) {
