@@ -95,29 +95,12 @@ const sections = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
     <meta name="description" content="Turath — culture, art, expression, history, and the people behind them." />
-    <link rel="icon" type="image/png" href="/images/newfavicon.png" />
+    <link rel="icon" type="image/png" href="/preview%20(62).png" />
 
     <script is:inline>
-      function updateFavicon() {
-        const theme = document.documentElement.getAttribute('data-theme');
-        const favicon = document.querySelector('link[rel="icon"]');
-
-        if (favicon) {
-          favicon.href =
-            theme === 'dark'
-              ? '/images/newfavicon.png'
-              : '/images/newfavicon2.png';
-        }
-      }
-
-      updateFavicon();
-
-      const observer = new MutationObserver(updateFavicon);
-
-      observer.observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ['data-theme']
-      });
+      // Keep the same favicon across every theme and page.
+      const favicon = document.querySelector('link[rel="icon"]');
+      if (favicon) favicon.href = '/preview%20(62).png';
     </script>
 
     <title>Turath</title>
