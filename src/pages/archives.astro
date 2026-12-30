@@ -719,6 +719,15 @@ processNavigation();
     0 0 0 1px rgba(255, 255, 255, 0.09);
 }
 
+.album-frame::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+}
+
 .archive-video {
   position: absolute;
   inset: 0;
