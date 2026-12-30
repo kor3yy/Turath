@@ -64,6 +64,16 @@
       <h2>moodboard</h2>
     </header>
     <div class="moodboard-space">
+      <video
+        class="moodboard-video"
+        src="/videos/demon%20time%20(1)%20(1).mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-label="Demon Time moodboard video"
+      ></video>
       <img src="/images/heliman1.png" alt="Heliman moodboard image one" loading="lazy" decoding="async" />
       <img src="/images/heliman2.png" alt="Heliman moodboard image two" loading="lazy" decoding="async" />
       <img src="/images/dinner.png" alt="Dinner moodboard image" loading="lazy" decoding="async" />
@@ -920,13 +930,18 @@ processNavigation();
   margin: 0;
 }
 
-.moodboard-space img {
+.moodboard-space img,
+.moodboard-space video {
   display: block;
   width: 100%;
   height: 100svh;
   object-fit: cover;
   object-position: center;
   background: #080808;
+}
+
+.moodboard-space video {
+  pointer-events: none;
 }
 
 @media (min-width: 1500px) {
