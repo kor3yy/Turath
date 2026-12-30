@@ -404,29 +404,12 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
       }
     </style>
 
-    <link rel="icon" type="image/png" href="/images/favicon2.png" />
+    <link rel="icon" type="image/png" href="/preview%20(62).png" />
 
     <script is:inline>
-      function updateFavicon() {
-        const theme = document.documentElement.getAttribute('data-theme');
-        const favicon = document.querySelector('link[rel="icon"]');
-
-        if (favicon) {
-          favicon.href =
-            theme === 'dark'
-              ? '/images/favicon1.png'
-              : '/images/favicon2.png';
-        }
-      }
-
-      updateFavicon();
-
-      const observer = new MutationObserver(updateFavicon);
-
-      observer.observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ['data-theme']
-      });
+      // Keep the same favicon across every theme and page.
+      const favicon = document.querySelector('link[rel="icon"]');
+      if (favicon) favicon.href = '/preview%20(62).png';
     </script>
   </head>
 
